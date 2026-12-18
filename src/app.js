@@ -186,16 +186,23 @@ function rowHTML(it,sep){
   <td class="num">${fD(it)}</td>
   <td class="num pr">${fP(it.price)}</td></tr>`;
 }
+const TLAB={brand:'廠牌',model:'型號',fw:'焦段',aw:'光圈',w:'重量',L:'長度',filter:'濾鏡',close:'最近對焦',mag:'倍率',feat:'功能數',ym:'發表時間',price:'上市價'};
+const TDESC={brand:['A→Z','Z→A'],model:['A→Z','Z→A'],fw:['廣→望','望→廣'],aw:['大光圈優先','小光圈優先'],ym:['舊→新','新→舊'],feat:['少→多','多→少']};
+const TFIRST={mag:-1,feat:-1,ym:-1};
+const tval=(it,k)=>k==='feat'?(it.ois+it.ip+it.ring+it.btn):k==='ym'?(it.ym||null):it[k];
 const TCOLS=[['','cb'],['廠牌','brand'],['型號','model'],['焦段','fw'],['光圈','aw'],['重量','w',1],['長度','L',1],['濾鏡','filter',1],['對焦','close',1],['倍率','mag',1],['震/滴/環/鍵','feat'],['發表','ym',1],['上市價','price',1]];
 function tableHTML(){
-  const th=TCOLS.map(([t,k,n])=>`<th class="${n?'num':''}" data-k="${k}"${S.tsort===k?` aria-sort="${S.tdir>0?'ascending':'descending'}"`:''}>${t}${S.tsort===k?(S.tdir>0?' ▲':' ▼'):''}</th>`).join('');
+  const th=TCOLS.map(([t,k,n])=>{if(k==='cb')return '<th data-k="cb"></th>';const on=S.tsort===k,lab=TLAB[k]||t;
+    return `<th class="${n?'num':''}${on?' on':''}" data-k="${k}"${on?` aria-sort="${S.tdir>0?'ascending':'descending'}"`:''}><button type="button" class="thb" title="依${lab}排序">${t}<span class="si" aria-hidden="true">${on?(S.tdir>0?'▲':'▼'):'⇅'}</span></button></th>`}).join('');
+  const k=S.tsort,hint=k?`<div class="thint on"><span>目前依 <b>${TLAB[k]}</b> ${TDESC[k]?TDESC[k][S.tdir>0?0:1]:(S.tdir>0?'由小到大':'由大到小')}排序。再點一次同欄位反向，第三次恢復焦段分組。</span><button type="button" class="linkbtn" id="tsreset">恢復焦段分組</button></div>`
+    :`<div class="thint"><span>點任一欄位標題就能排序，再點一次反向。</span></div>`;
   let body='',pb=-1,pf=null;
   const g=grouped(),bc=g?BANDS.map(b=>RES.filter(x=>x.band===BANDS.indexOf(b)).length):null;
   for(const it of RES){
     if(g&&it.band!==pb){const b=BANDS[it.band];body+=`<tr class="grp" style="--band:${b.c}"><td colspan="${TCOLS.length}"><b>${b.n}</b>${b.d}・${bc[it.band]} 顆</td></tr>`;pb=it.band;pf=it.fw;body+=rowHTML(it,false);continue}
     body+=rowHTML(it,g&&it.fw!==pf);pf=it.fw;
   }
-  return `<div class="tblwrap"><table><thead><tr>${th}</tr></thead><tbody>${body}</tbody></table></div>`;
+  return hint+`<div class="tblwrap"><table><thead><tr>${th}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 function cardHTML(it){
   const b=BANDS[it.band],c=col(it.brand),sel=CMP.has(it.key);
@@ -219,11 +226,14 @@ $('out').addEventListener('click',e=>{
   const a=e.target.closest('.add');if(a){toggleCmp(a.dataset.k);return}
   if(e.target.id==='more'){S.shown+=60;render();return}
   const th=e.target.closest('th[data-k]');
-  if(th&&!['cb','feat'].includes(th.dataset.k)){const k=th.dataset.k;if(S.tsort===k)S.tdir*=-1;else{S.tsort=k;S.tdir=1}sortRes();render()}
+  if(e.target.id==='tsreset'){S.tsort=null;sortRes();render();return}
+  if(th&&th.dataset.k!=='cb'){const k=th.dataset.k,f=TFIRST[k]||1;
+    if(S.tsort!==k){S.tsort=k;S.tdir=f}else if(S.tdir===f)S.tdir=-f;else S.tsort=null;
+    sortRes();render();const nb=$('out').querySelector(`th[data-k="${k}"] .thb`);if(nb)nb.focus({preventScroll:true})}
 });
 $('out').addEventListener('change',e=>{if(e.target.matches('input[type=checkbox][data-k]'))toggleCmp(e.target.dataset.k)});
 function sortRes(){
-  if(S.tsort){const k=S.tsort,d=S.tdir;RES.sort((a,b)=>{const x=a[k],y=b[k];if(x==null)return 1;if(y==null)return -1;return (typeof x==='string'?x.localeCompare(y):x-y)*d})}
+  if(S.tsort){const k=S.tsort,d=S.tdir;RES.sort((a,b)=>{const x=tval(a,k),y=tval(b,k);if(x==null&&y==null)return SORTS.focal(a,b);if(x==null)return 1;if(y==null)return -1;return ((typeof x==='string'?x.localeCompare(y):x-y)*d)||SORTS.focal(a,b)})}
   else RES.sort(SORTS[S.sort]);
 }
 function refresh(keep){

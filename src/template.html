@@ -118,7 +118,19 @@ table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:ta
 th,td{padding:7px 7px;text-align:left;vertical-align:middle}
 td{border-top:1px solid var(--line)}
 th{background:var(--bg2);font-size:12px;color:var(--mut);cursor:pointer;user-select:none;white-space:nowrap;font-weight:700}
-th[aria-sort]{color:var(--acc)}
+th{padding:0}
+th[data-k=cb]{cursor:default}
+.thb{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:4px;width:100%;padding:9px 7px;cursor:pointer;border-radius:8px;white-space:nowrap}
+th.num .thb{justify-content:flex-end}
+.thb:hover{color:var(--ink);background:color-mix(in srgb,var(--acc) 8%,transparent)}
+.thb:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.si{font-size:10px;opacity:.45;font-weight:400}
+.thb:hover .si{opacity:.9}
+th.on{color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--bg2));box-shadow:inset 0 -2px 0 var(--acc)}
+th.on .si{opacity:1;font-size:11px}
+.thint{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--mut)}
+.thint.on{color:var(--ink)}
+.thint b{color:var(--acc)}
 th.num,td.num{text-align:right}
 tbody tr:hover td{background:var(--hov)}
 tr.grp td{background:color-mix(in srgb,var(--band) 9%,var(--card));border-top:2px solid var(--band);padding:10px 12px 8px;font-size:13px;color:var(--mut)}
