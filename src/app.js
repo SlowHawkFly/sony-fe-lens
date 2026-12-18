@@ -261,7 +261,7 @@ function cardsHTML(){
 }
 function luOrder(){
   const bc={};L.forEach(x=>bc[x.brand]=(bc[x.brand]||0)+1);
-  return RES.slice().sort((a,b)=>(bc[b.brand]-bc[a.brand])||a.brand.localeCompare(b.brand)||(a.aw??99)-(b.aw??99)||b.ym-a.ym);
+  return RES.slice().sort((a,b)=>(bc[b.brand]-bc[a.brand])||a.brand.localeCompare(b.brand)||a.fw-b.fw||(a.ft||a.fw)-(b.ft||b.fw)||(a.aw??99)-(b.aw??99)||a.ym-b.ym);
 }
 function lineupHTML(){
   if(!S.preset||RES.length<2)return '';
@@ -287,7 +287,7 @@ function lineupHTML(){
       ${sil}<div class="lud">${x.L!=null&&x.D!=null?`${x.L} × ${x.D} mm`:'&nbsp;'}</div>
       ${M.map(m=>{const v=m.g(x),b=v!=null&&v===m.b;return `<div class="lum"><span>${m.l}</span><b class="${b?'best':''}">${v==null?'—':m.f(v)}${b?' ★':''}</b>${v!=null&&m.mx?`<div class="bar"><i style="width:${Math.max(4,v/m.mx*100)}%;background:${col(x.brand)}"></i></div>`:'<div class="bar"></div>'}</div>`}).join('')}
     </div>`}).join('');
-  return `<section class="lineup" style="--qc:${pr[3]}"><div class="luh"><h3><i></i>${pr[1]} 對決 <em>${RES.length} 顆</em></h3><span class="mut">同一比例尺，★ 是該項最優。左右滑動看全部，依廠牌收錄數排序，勾選 2～4 顆可以並排比較、產生 IG 圖卡。</span><span class="sp"></span><button type="button" class="pbtn ig" id="luig">${ICON.ig}前 4 顆做成 IG 圖卡</button></div><div class="lux">${cols}</div>${RES.length>40?'<p class="mut" style="font-size:12px;margin:6px 0 0">只畫出前 40 顆。</p>':''}</section>`;
+  return `<section class="lineup" style="--qc:${pr[3]}"><div class="luh"><h3><i></i>${pr[1]} 對決 <em>${RES.length} 顆</em></h3><span class="mut">同一比例尺，★ 是該項最優。左右滑動看全部，依廠牌收錄數、再依焦段排序，勾選 2～4 顆可以並排比較、產生 IG 圖卡。</span><span class="sp"></span><button type="button" class="pbtn ig" id="luig">${ICON.ig}前 4 顆做成 IG 圖卡</button></div><div class="lux">${cols}</div>${RES.length>40?'<p class="mut" style="font-size:12px;margin:6px 0 0">只畫出前 40 顆。</p>':''}</section>`;
 }
 function render(){
   $('out').innerHTML=!RES.length?'<div class="empty">沒有符合條件的鏡頭，試著放寬篩選。</div>':lineupHTML()+(S.view==='table'?tableHTML():cardsHTML());
