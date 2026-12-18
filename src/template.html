@@ -290,9 +290,21 @@ footer li{margin:3px 0}
 .igprev{display:flex;flex-direction:column;align-items:center;gap:10px}
 .igprev img{width:min(100%,460px);height:auto;border-radius:14px;box-shadow:0 20px 50px rgba(15,23,42,.25);border:1px solid var(--line)}
 .igprev p{font-size:13px;margin:0;text-align:center}
+/* 卡片剪影 */
+.csil{display:flex;align-items:flex-end;gap:8px;height:80px;padding:2px 0;border-bottom:1px dashed var(--line);overflow:hidden}
+.csil svg{flex:0 1 auto;min-width:0;max-width:calc(100% - 52px);height:auto}
+.csil span{font-size:11px;line-height:1.25;color:var(--mut);white-space:nowrap;margin-left:auto;text-align:right;flex:none;font-variant-numeric:tabular-nums}
+.csil.none{height:auto;padding:4px 0}
+.csil.none span{margin:0}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="hgb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050608"/><stop offset=".28" stop-color="#3b414d"/><stop offset=".55" stop-color="#1b1f27"/><stop offset="1" stop-color="#050608"/></linearGradient>
+<linearGradient id="hgm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b5563"/><stop offset=".4" stop-color="#e5e7eb"/><stop offset="1" stop-color="#4b5563"/></linearGradient>
+<radialGradient id="hgg" cx=".35" cy=".35" r=".9"><stop offset="0" stop-color="#c7d2fe"/><stop offset=".4" stop-color="#6366f1"/><stop offset="1" stop-color="#1e1b4b"/></radialGradient>
+<pattern id="hrib" width="2.6" height="10" patternUnits="userSpaceOnUse"><rect width="1.1" height="10" fill="#fff" opacity=".22"/></pattern>
+</defs></svg>
 <header class="top"><div class="wrap">
   <div class="logo"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset=".5" stop-color="#3b82f6"/><stop offset="1" stop-color="#10b981"/></linearGradient></defs><circle cx="15" cy="15" r="13" fill="none" stroke="url(#lg)" stroke-width="3.5"/><circle cx="15" cy="15" r="6.5" fill="var(--ink)"/><circle cx="12.8" cy="12.8" r="1.8" fill="#fff" opacity=".85"/></svg>Sony FE 鏡頭資料庫 <small>by 月月羊</small></div>
   <div class="sp"></div>

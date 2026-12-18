@@ -216,8 +216,22 @@ function cardHTML(it){
   <div class="c1"><span class="bn"><i style="background:${c}"></i>${esc(it.brand)}</span>${it.series?`<span class="sr" style="background:color-mix(in srgb,${c} 14%,var(--card));color:${c};margin:0">${esc(it.series)}</span>`:''}${isNew(it)?'<span class="new" style="margin:0">NEW</span>':''}<span class="sp"></span><span class="mut" style="font-size:12px">${subOf(it)}</span></div>
   <div class="mdl"><button type="button" class="mbtn" data-lens="${esc(it.key)}" title="看同級對手">${esc(it.model)}</button></div>
   <div class="c1">${bandPill(it)}${apPill(it)}${it.mag!=null&&it.mag>=.5?'<button type="button" class="mac" data-spec="macro" title="只看微距鏡">微距</button>':''}</div>
+  ${cardSil(it)}
   <div class="cg"><div><b>${fW(it.w)}</b>重量${it.w!=null?bar(Math.sqrt(it.w/4000)*100,wCol(it.w)):''}</div><div><b>${it.L!=null?it.L+'mm':'—'}</b>長度${it.L!=null?bar(it.L/300*100,'var(--w)'):''}</div><div><b>${fP(it.price)}</b>上市價</div><div><b>${it.filter!=null?it.filter+'mm':'無'}</b>濾鏡</div><div><b>${it.close!=null?it.close+'cm':'—'}</b>最近對焦</div><div><b>${it.mag!=null?it.mag.toFixed(2)+'x':'—'}</b>倍率${it.mag!=null?bar(it.mag*100,'var(--acc2)'):''}</div></div>
   <div class="cf">${feats(it)}<span class="mut" style="font-size:12px">${fD(it)}</span><button class="add" type="button" data-k="${esc(it.key)}" aria-pressed="${sel}">${sel?'已加入':'＋ 比較'}</button></div></article>`;
+}
+/* ---------- 卡片用小剪影（所有卡片同一比例尺） ---------- */
+const CS=0.45,CSW=262,CSH=76;
+function cardSil(x){
+  if(x.L==null||x.D==null)return `<div class="csil none"><span>無尺寸資料</span></div>`;
+  const MT=5,h=x.D*CS,len=x.L*CS,mt=MT*CS,mh=Math.min(x.D,62)*CS*.92,top=CSH-2-h,x0=2+mt,cy=top+h/2;
+  return `<div class="csil" title="側面剪影，所有卡片同一比例"><svg width="${CSW}" height="${CSH}" viewBox="0 0 ${CSW} ${CSH}" aria-hidden="true">
+    <rect x="2" y="${cy-mh/2}" width="${mt}" height="${mh}" rx="1" fill="url(#hgm)"/>
+    <rect x="${x0}" y="${top}" width="${len}" height="${h}" rx="${Math.min(3,h/5)}" fill="url(#hgb)" stroke="rgba(255,255,255,.14)"/>
+    <rect x="${x0+len*.44}" y="${top+.5}" width="${len*.28}" height="${h-1}" fill="url(#hrib)"/>
+    <rect x="${x0+len*.15}" y="${top}" width="${Math.max(1.5,1.8*CS)}" height="${h}" fill="${col(x.brand)}"/>
+    <ellipse cx="${x0+len}" cy="${cy}" rx="${Math.max(1.5,Math.min(1.4,len*.06))}" ry="${h*.42}" fill="url(#hgg)"/>
+  </svg><span>長 ${x.L}<br>徑 ${x.D}<br>mm</span></div>`;
 }
 function cardsHTML(){
   const n=Math.min(S.shown,RES.length),g=grouped();let h='',pb=-1;
