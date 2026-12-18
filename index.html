@@ -160,7 +160,8 @@ td .mdl{min-width:170px}
 .mb{display:inline-flex;flex-direction:column;align-items:flex-end;gap:3px}
 .mb .bar{width:46px;height:5px;border-radius:3px;background:var(--chip);overflow:hidden}
 .mb .bar i{display:block;height:100%;border-radius:3px}
-.mac{font-size:10px;font-weight:800;color:#fff;background:var(--acc2);border-radius:999px;padding:1px 6px;margin-right:4px}
+.mac{font:inherit;font-size:10px;font-weight:800;line-height:1.5;color:#fff;background:var(--acc2);border:0;border-radius:999px;padding:1px 6px;margin-right:4px;cursor:pointer;vertical-align:1px}
+.mac:hover{filter:brightness(1.12);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc2) 25%,transparent)}
 .ft{display:flex;gap:3px;flex-wrap:nowrap}
 .ft span{font-size:12px;font-weight:800;width:22px;height:22px;display:grid;place-items:center;border-radius:7px;background:var(--chip);color:color-mix(in srgb,var(--mut) 50%,transparent);white-space:nowrap}
 .ft span.y{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
@@ -262,6 +263,7 @@ footer li{margin:3px 0}
       <div class="fg"><h4>最大光圈</h4><div class="chips" id="fAp"></div></div>
       <div class="fg"><h4>上市價（新台幣）</h4><div class="chips" id="fPrice"></div></div>
       <div class="fg"><h4>重量上限</h4><div class="rng"><input type="range" id="wmax" min="0" max="11" step="1" value="11" aria-label="重量上限"><output id="wout">不限</output></div></div>
+      <div class="fg"><h4>特色</h4><div class="chips" id="fSpec"></div></div>
       <div class="fg"><h4>功能（手動鏡不適用）</h4><div class="chips" id="fFeat"></div></div>
       <div class="fg"><h4>發表時間</h4><div class="chips" id="fAge"></div></div>
       <div class="fg" style="grid-column:1/-1"><h4>廠牌</h4><div class="chips" id="fBrand"></div></div>
@@ -763,6 +765,7 @@ BANDS.forEach(b=>b.c=`var(--${b.k})`);
 const AB=[{n:'f/1.4 以上',s:'≤1.4',lo:0,hi:1.4},{n:'f/1.6–2',s:'1.6–2',lo:1.41,hi:2},{n:'f/2.2–2.8',s:'2.2–2.8',lo:2.01,hi:2.8},{n:'f/3.5–4',s:'3.5–4',lo:2.81,hi:4},{n:'f/4.5 以下',s:'4.5+',lo:4.01,hi:99}];
 const PB=[{n:'1 萬以下',lo:0,hi:10000},{n:'1–2 萬',lo:10000,hi:20000},{n:'2–3 萬',lo:20000,hi:30000},{n:'3–5 萬',lo:30000,hi:50000},{n:'5–8 萬',lo:50000,hi:80000},{n:'8 萬以上',lo:80000,hi:1e9}];
 const WSTEPS=[200,300,400,500,600,800,1000,1300,1600,2000,3000,Infinity];
+const SPECS=[['macro','微距（0.5x 以上）',it=>it.mag!=null&&it.mag>=.5],['ultra','✦ 超大光圈',it=>isUltra(it)]];
 const FEATS=[['ois','防手震','震'],['ip','防塵滴','滴'],['ring','光圈環','環'],['btn','自訂鍵','鍵']];
 const AGES=[['all','不限'],['12','近 12 個月'],['36','近 3 年']];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -807,7 +810,7 @@ const apPill=it=>isUltra(it)?`<span class="pill ultra" title="${it.zoom?'f/2 以
 const subOf=it=>it.cat==='Z'&&it.type?ZTYPE[it.type]:CATN[it.cat];
 
 /* ---------- 狀態 ---------- */
-const S={cat:'all',q:'',band:null,ab:null,pb:null,wmax:11,feat:new Set(),age:'all',yr:null,brands:new Set(),sort:'focal',view:null,tsort:null,tdir:1,shown:60,viz:true};
+const S={cat:'all',q:'',band:null,ab:null,pb:null,wmax:11,feat:new Set(),spec:new Set(),age:'all',yr:null,brands:new Set(),sort:'focal',view:null,tsort:null,tdir:1,shown:60,viz:true};
 const CMP=new Set();
 try{const v=JSON.parse(localStorage.getItem('lensState2')||'{}');if(v.view)S.view=v.view;(v.cmp||[]).forEach(k=>CMP.add(k))}catch(e){}
 if(!S.view)S.view=innerWidth<760?'card':'table';
@@ -822,6 +825,7 @@ function match(it){
   if(S.pb!=null){const b=PB[S.pb];if(it.price==null||it.price<=b.lo&&b.lo>0||it.price>b.hi)return false}
   if(S.wmax<11&&(it.w==null||it.w>WSTEPS[S.wmax]))return false;
   for(const f of S.feat)if(!it[f])return false;
+  for(const f of S.spec)if(!SPECS.find(x=>x[0]===f)[2](it))return false;
   if(S.age!=='all'&&(it.age==null||it.age>+S.age))return false;
   if(S.yr!=null&&it.y!==S.yr)return false;
   if(S.brands.size&&!S.brands.has(it.brand))return false;
@@ -879,13 +883,14 @@ function buildPanel(){
   chips($('fAp'),AB.map((a,i)=>[i,a.n]),v=>S.ab===+v,v=>{S.ab=S.ab===+v?null:+v;refresh()});
   chips($('fPrice'),PB.map((p,i)=>[i,p.n]),v=>S.pb===+v,v=>{S.pb=S.pb===+v?null:+v;refresh()});
   chips($('fFeat'),FEATS.map(f=>[f[0],f[1]]),v=>S.feat.has(v),v=>{S.feat.has(v)?S.feat.delete(v):S.feat.add(v);refresh()});
+  chips($('fSpec'),SPECS.map(([k,t,fn])=>[k,`${t} <em>${L.filter(fn).length}</em>`]),v=>S.spec.has(v),v=>{S.spec.has(v)?S.spec.delete(v):S.spec.add(v);refresh()});
   chips($('fAge'),AGES,v=>S.age===v,v=>{S.age=v;refresh()});
   const cnt={};L.forEach(x=>cnt[x.brand]=(cnt[x.brand]||0)+1);
   chips($('fBrand'),Object.entries(cnt).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([b,n])=>[b,`<i style="background:${col(b)}"></i>${esc(b)} <em>${n}</em>`]),v=>S.brands.has(v),v=>{S.brands.has(v)?S.brands.delete(v):S.brands.add(v);refresh()});
 }
 function sync(){
   const set=(id,fn)=>$(id).querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',fn(b.dataset.v)));
-  set('fFocal',v=>S.band===+v);set('fAp',v=>S.ab===+v);set('fPrice',v=>S.pb===+v);set('fFeat',v=>S.feat.has(v));set('fAge',v=>S.age===v);set('fBrand',v=>S.brands.has(v));
+  set('fFocal',v=>S.band===+v);set('fAp',v=>S.ab===+v);set('fPrice',v=>S.pb===+v);set('fFeat',v=>S.feat.has(v));set('fSpec',v=>S.spec.has(v));set('fAge',v=>S.age===v);set('fBrand',v=>S.brands.has(v));
   set('cat',v=>S.cat===v);set('view',v=>S.view===v);
   $('wout').textContent=S.wmax<11?'≤ '+fW(WSTEPS[S.wmax]):'不限';
   const tags=[];
@@ -894,6 +899,7 @@ function sync(){
   if(S.pb!=null)tags.push(['上市價 '+PB[S.pb].n,()=>S.pb=null]);
   if(S.yr!=null)tags.push([S.yr+' 年發表',()=>S.yr=null]);
   if(S.wmax<11)tags.push(['重量 ≤ '+fW(WSTEPS[S.wmax]),()=>{S.wmax=11;$('wmax').value=11}]);
+  S.spec.forEach(f=>tags.push([SPECS.find(x=>x[0]===f)[1],()=>S.spec.delete(f)]));
   S.feat.forEach(f=>tags.push(['有'+FEATS.find(x=>x[0]===f)[1],()=>S.feat.delete(f)]));
   if(S.age!=='all')tags.push([AGES.find(a=>a[0]===S.age)[1]+'發表',()=>S.age='all']);
   S.brands.forEach(b=>tags.push([b,()=>S.brands.delete(b)]));
@@ -905,7 +911,7 @@ function sync(){
 let TAGS=[];
 $('act').onclick=e=>{
   const t=e.target.closest('.tag');if(t){TAGS[+t.dataset.i][1]();refresh();return}
-  if(e.target.id==='reset'){Object.assign(S,{cat:'all',q:'',band:null,ab:null,pb:null,wmax:11,age:'all',yr:null});S.feat.clear();S.brands.clear();$('q').value='';$('wmax').value=11;refresh()}
+  if(e.target.id==='reset'){Object.assign(S,{cat:'all',q:'',band:null,ab:null,pb:null,wmax:11,age:'all',yr:null});S.feat.clear();S.spec.clear();S.brands.clear();$('q').value='';$('wmax').value=11;refresh()}
 };
 function seg(id,fn){$(id).onclick=e=>{const b=e.target.closest('button[data-v]');if(b)fn(b.dataset.v)}}
 seg('cat',v=>{S.cat=v;refresh()});
@@ -933,7 +939,7 @@ function rowHTML(it,sep){
   <td class="num"><div class="mb"><b>${it.L!=null?it.L+'mm':'—'}</b>${it.L!=null?bar(it.L/300*100,'var(--w)'):''}</div></td>
   <td class="num">${it.filter!=null?it.filter+'mm':'<span class="mut">無</span>'}</td>
   <td class="num">${it.close!=null?it.close+'cm':'—'}</td>
-  <td class="num"><div class="mb"><b>${it.mag!=null&&it.mag>=.5?'<span class="mac">微距</span>':''}${it.mag!=null?it.mag.toFixed(2)+'x':'—'}</b>${it.mag!=null?bar(it.mag/1*100,'var(--acc2)'):''}</div></td>
+  <td class="num"><div class="mb"><b>${it.mag!=null&&it.mag>=.5?'<button type="button" class="mac" data-spec="macro" title="只看微距鏡">微距</button>':''}${it.mag!=null?it.mag.toFixed(2)+'x':'—'}</b>${it.mag!=null?bar(it.mag/1*100,'var(--acc2)'):''}</div></td>
   <td>${feats(it)}</td>
   <td class="num">${fD(it)}</td>
   <td class="num pr">${fP(it.price)}</td></tr>`;
@@ -961,7 +967,7 @@ function cardHTML(it){
   return `<article class="card${sel?' sel':''}" style="--band:${b.c}" data-k="${esc(it.key)}">
   <div class="c1"><span class="bn"><i style="background:${c}"></i>${esc(it.brand)}</span>${it.series?`<span class="sr" style="background:color-mix(in srgb,${c} 14%,var(--card));color:${c};margin:0">${esc(it.series)}</span>`:''}${isNew(it)?'<span class="new" style="margin:0">NEW</span>':''}<span class="sp"></span><span class="mut" style="font-size:12px">${subOf(it)}</span></div>
   <div class="mdl">${esc(it.model)}</div>
-  <div class="c1">${bandPill(it)}${apPill(it)}${it.mag!=null&&it.mag>=.5?'<span class="mac">微距</span>':''}</div>
+  <div class="c1">${bandPill(it)}${apPill(it)}${it.mag!=null&&it.mag>=.5?'<button type="button" class="mac" data-spec="macro" title="只看微距鏡">微距</button>':''}</div>
   <div class="cg"><div><b>${fW(it.w)}</b>重量${it.w!=null?bar(Math.sqrt(it.w/4000)*100,wCol(it.w)):''}</div><div><b>${it.L!=null?it.L+'mm':'—'}</b>長度${it.L!=null?bar(it.L/300*100,'var(--w)'):''}</div><div><b>${fP(it.price)}</b>上市價</div><div><b>${it.filter!=null?it.filter+'mm':'無'}</b>濾鏡</div><div><b>${it.close!=null?it.close+'cm':'—'}</b>最近對焦</div><div><b>${it.mag!=null?it.mag.toFixed(2)+'x':'—'}</b>倍率${it.mag!=null?bar(it.mag*100,'var(--acc2)'):''}</div></div>
   <div class="cf">${feats(it)}<span class="mut" style="font-size:12px">${fD(it)}</span><button class="add" type="button" data-k="${esc(it.key)}" aria-pressed="${sel}">${sel?'已加入':'＋ 比較'}</button></div></article>`;
 }
@@ -977,6 +983,7 @@ function render(){
 $('out').addEventListener('click',e=>{
   const a=e.target.closest('.add');if(a){toggleCmp(a.dataset.k);return}
   if(e.target.id==='more'){S.shown+=60;render();return}
+  const sp=e.target.closest('[data-spec]');if(sp){const v=sp.dataset.spec;S.spec.has(v)?S.spec.delete(v):S.spec.add(v);refresh();return}
   const th=e.target.closest('th[data-k]');
   if(e.target.id==='tsreset'){S.tsort=null;sortRes();render();return}
   if(th&&th.dataset.k!=='cb'){const k=th.dataset.k,f=TFIRST[k]||1;

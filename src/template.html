@@ -160,7 +160,8 @@ td .mdl{min-width:170px}
 .mb{display:inline-flex;flex-direction:column;align-items:flex-end;gap:3px}
 .mb .bar{width:46px;height:5px;border-radius:3px;background:var(--chip);overflow:hidden}
 .mb .bar i{display:block;height:100%;border-radius:3px}
-.mac{font-size:10px;font-weight:800;color:#fff;background:var(--acc2);border-radius:999px;padding:1px 6px;margin-right:4px}
+.mac{font:inherit;font-size:10px;font-weight:800;line-height:1.5;color:#fff;background:var(--acc2);border:0;border-radius:999px;padding:1px 6px;margin-right:4px;cursor:pointer;vertical-align:1px}
+.mac:hover{filter:brightness(1.12);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc2) 25%,transparent)}
 .ft{display:flex;gap:3px;flex-wrap:nowrap}
 .ft span{font-size:12px;font-weight:800;width:22px;height:22px;display:grid;place-items:center;border-radius:7px;background:var(--chip);color:color-mix(in srgb,var(--mut) 50%,transparent);white-space:nowrap}
 .ft span.y{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
@@ -262,6 +263,7 @@ footer li{margin:3px 0}
       <div class="fg"><h4>最大光圈</h4><div class="chips" id="fAp"></div></div>
       <div class="fg"><h4>上市價（新台幣）</h4><div class="chips" id="fPrice"></div></div>
       <div class="fg"><h4>重量上限</h4><div class="rng"><input type="range" id="wmax" min="0" max="11" step="1" value="11" aria-label="重量上限"><output id="wout">不限</output></div></div>
+      <div class="fg"><h4>特色</h4><div class="chips" id="fSpec"></div></div>
       <div class="fg"><h4>功能（手動鏡不適用）</h4><div class="chips" id="fFeat"></div></div>
       <div class="fg"><h4>發表時間</h4><div class="chips" id="fAge"></div></div>
       <div class="fg" style="grid-column:1/-1"><h4>廠牌</h4><div class="chips" id="fBrand"></div></div>
