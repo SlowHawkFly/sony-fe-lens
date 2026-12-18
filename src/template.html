@@ -300,9 +300,8 @@ footer li{margin:3px 0}
 .quick{flex-basis:100%;display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:6px 2px 4px;margin:0 -2px}
 .quick::-webkit-scrollbar{display:none}
 .qlab{flex:none;font-size:13px;font-weight:700;color:var(--mut);white-space:nowrap;margin-right:2px}
-@media(min-width:760px){.quick{flex-wrap:wrap;overflow:visible}}
-@media(max-width:759px){.quick{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:24px}}
-.qchip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px 0 12px;border-radius:999px;cursor:pointer;white-space:nowrap;font-size:14px;
+@media(max-width:899px){.quick{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:24px}}
+.qchip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px 0 11px;border-radius:999px;cursor:pointer;white-space:nowrap;font-size:14px;
   border:1.5px solid color-mix(in srgb,var(--qc) 45%,var(--line));background:color-mix(in srgb,var(--qc) 8%,var(--card));color:var(--ink);transition:transform .15s,box-shadow .15s,background .15s}
 .qchip:hover{transform:translateY(-1px);box-shadow:0 6px 16px -6px color-mix(in srgb,var(--qc) 60%,transparent)}
 .qchip i{width:9px;height:9px;border-radius:50%;background:var(--qc);box-shadow:0 0 0 3px color-mix(in srgb,var(--qc) 22%,transparent)}
@@ -313,6 +312,33 @@ footer li{margin:3px 0}
 .qchip[aria-pressed=true] small{color:rgba(255,255,255,.85)}
 .qchip[aria-pressed=true] i{background:#fff;box-shadow:none}
 .qchip[aria-pressed=true] em{background:rgba(255,255,255,.25);color:#fff}
+.qsep{flex:none;width:1px;height:24px;background:var(--line);margin:0 2px}
+.qlab small{display:block;font-size:10px;font-weight:500;line-height:1.2}
+.qlab{line-height:1.25}
+/* 快速比較對決圖 */
+.lineup{margin-top:12px;border:1px solid color-mix(in srgb,var(--qc) 35%,var(--line));border-radius:18px;padding:14px 0 12px;background:linear-gradient(180deg,color-mix(in srgb,var(--qc) 7%,var(--card)),var(--card) 140px)}
+.luh{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;padding:0 16px 10px}
+.luh h3{margin:0;font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
+.luh h3 i{width:11px;height:11px;border-radius:50%;background:var(--qc);box-shadow:0 0 0 4px color-mix(in srgb,var(--qc) 22%,transparent)}
+.luh h3 em{font-style:normal;font-size:14px;color:var(--qc)}
+.luh .mut{font-size:13px}
+.lux{display:grid;grid-auto-flow:column;grid-auto-columns:158px;gap:10px;overflow-x:auto;padding:4px 16px 8px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.lu{scroll-snap-align:start;display:flex;flex-direction:column;gap:5px;padding:10px;border-radius:14px;border:1px solid var(--line);background:var(--card);border-top:3px solid var(--bc)}
+.lu.sel{box-shadow:0 0 0 2px var(--acc)}
+.lut{display:flex;align-items:center;justify-content:space-between;font-size:13px}
+.lucb input{width:18px;height:18px;accent-color:var(--acc);cursor:pointer;display:block}
+.lun{font-size:14px;line-height:1.25;min-height:2.5em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lup .pill{font-size:12px}
+.lus{display:block;width:100%;height:auto;margin-top:2px}
+.lus.none{height:120px;display:grid;place-items:center;font-size:12px;color:var(--mut)}
+.lud{font-size:11px;color:var(--mut);text-align:center;font-variant-numeric:tabular-nums}
+.lum{display:flex;flex-direction:column;font-variant-numeric:tabular-nums;padding-top:4px;border-top:1px solid var(--line)}
+.lum span{font-size:11px;color:var(--mut)}
+.lum b{font-size:14px}
+.lum b.best{color:var(--ok)}
+.lum .bar{height:5px;border-radius:3px;background:var(--chip);margin-top:3px;overflow:hidden}
+.lum .bar i{display:block;height:100%;border-radius:3px}
+@media(max-width:600px){.luh #luig{width:100%;justify-content:center}.lux{grid-auto-columns:142px}}
 </style>
 </head>
 <body>
@@ -320,6 +346,10 @@ footer li{margin:3px 0}
 <linearGradient id="hgb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050608"/><stop offset=".28" stop-color="#3b414d"/><stop offset=".55" stop-color="#1b1f27"/><stop offset="1" stop-color="#050608"/></linearGradient>
 <linearGradient id="hgm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b5563"/><stop offset=".4" stop-color="#e5e7eb"/><stop offset="1" stop-color="#4b5563"/></linearGradient>
 <radialGradient id="hgg" cx=".35" cy=".35" r=".9"><stop offset="0" stop-color="#c7d2fe"/><stop offset=".4" stop-color="#6366f1"/><stop offset="1" stop-color="#1e1b4b"/></radialGradient>
+<linearGradient id="vgb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#050608"/><stop offset=".28" stop-color="#3b414d"/><stop offset=".55" stop-color="#1b1f27"/><stop offset="1" stop-color="#050608"/></linearGradient>
+<linearGradient id="vgm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4b5563"/><stop offset=".4" stop-color="#e5e7eb"/><stop offset="1" stop-color="#4b5563"/></linearGradient>
+<radialGradient id="vgg" cx=".38" cy=".3" r=".9"><stop offset="0" stop-color="#c7d2fe"/><stop offset=".4" stop-color="#6366f1"/><stop offset="1" stop-color="#1e1b4b"/></radialGradient>
+<pattern id="vrib" width="10" height="3" patternUnits="userSpaceOnUse"><rect width="10" height="1.2" fill="#fff" opacity=".2"/></pattern>
 <pattern id="hrib" width="2.6" height="10" patternUnits="userSpaceOnUse"><rect width="1.1" height="10" fill="#fff" opacity=".22"/></pattern>
 </defs></svg>
 <header class="top"><div class="wrap">

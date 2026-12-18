@@ -13,15 +13,15 @@ const AB=[{n:'f/1.4 以上',s:'≤1.4',lo:0,hi:1.4},{n:'f/1.6–2',s:'1.6–2',l
 const PB=[{n:'1 萬以下',lo:0,hi:10000},{n:'1–2 萬',lo:10000,hi:20000},{n:'2–3 萬',lo:20000,hi:30000},{n:'3–5 萬',lo:30000,hi:50000},{n:'5–8 萬',lo:50000,hi:80000},{n:'8 萬以上',lo:80000,hi:1e9}];
 const WSTEPS=[200,300,400,500,600,800,1000,1300,1600,2000,3000,Infinity];
 const SPECS=[['macro','微距（0.5x 以上）',it=>it.mag!=null&&it.mag>=.5],['ultra','✦ 超大光圈',it=>isUltra(it)]];
+const zBright=it=>it.aw!=null&&Math.max(it.aw,it.at||0)<=2.8,pBright=it=>it.aw!=null&&it.aw<=1.4;
 const PRESETS=[
-  ['wp','廣角定焦','14–24mm','var(--uw)',it=>it.af&&!it.zoom&&it.fw>=14&&it.fw<=24],
-  ['wz','廣角變焦','16–35mm','var(--w)',it=>it.af&&it.zoom&&it.fw>=12&&it.fw<=17&&it.ft>=24&&it.ft<=40],
-  ['35','35mm','定焦','var(--w)',it=>it.af&&!it.zoom&&it.fw>=33&&it.fw<=36],
-  ['50','50mm','定焦','var(--std)',it=>it.af&&!it.zoom&&it.fw>=45&&it.fw<=58],
-  ['85','85mm','定焦','var(--mt)',it=>it.af&&!it.zoom&&it.fw>=75&&it.fw<=90],
-  ['2470','24-70mm','標準變焦','var(--std)',it=>it.af&&it.zoom&&it.fw>=24&&it.fw<=28&&it.ft>=70&&it.ft<=75],
-  ['70200','70-200mm','望遠變焦','var(--t)',it=>it.af&&it.zoom&&it.fw===70&&it.ft>=180&&it.ft<=200],
-  ['mac','微距','0.5x 以上','var(--acc2)',it=>it.af&&it.mag!=null&&it.mag>=.5]];
+  ['35','35mm','','var(--w)',it=>it.af&&!it.zoom&&pBright(it)&&it.fw>=33&&it.fw<=36],
+  ['50','50mm','','var(--std)',it=>it.af&&!it.zoom&&pBright(it)&&it.fw>=45&&it.fw<=58],
+  ['85','85mm','','var(--mt)',it=>it.af&&!it.zoom&&pBright(it)&&it.fw>=75&&it.fw<=90],
+  ['wz','16-35mm','','var(--w)',it=>it.af&&it.zoom&&zBright(it)&&it.fw>=12&&it.fw<=17&&it.ft>=24&&it.ft<=40],
+  ['2470','24-70mm','','var(--std)',it=>it.af&&it.zoom&&zBright(it)&&it.fw>=24&&it.fw<=28&&it.ft>=70&&it.ft<=75],
+  ['70200','70-200mm','','var(--t)',it=>it.af&&it.zoom&&zBright(it)&&it.fw===70&&it.ft>=180&&it.ft<=200],
+  ['mac','微距','0.5x+','var(--acc2)',it=>it.af&&it.mag!=null&&it.mag>=.5]];
 const FEATS=[['ois','防手震','震'],['ip','防塵滴','滴'],['ring','光圈環','環'],['btn','自訂鍵','鍵']];
 const AGES=[['all','不限'],['12','近 12 個月'],['36','近 3 年']];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -97,7 +97,7 @@ const SORTS={
 
 /* ---------- 頂部數字 ---------- */
 function quick(){
-  $('quick').innerHTML='<span class="qlab">快速比較</span>'+PRESETS.map(([k,n,d,c,fn])=>`<button type="button" class="qchip" data-v="${k}" aria-pressed="${S.preset===k}" style="--qc:${c}"><i></i><b>${n}</b><small>${d}</small><em>${L.filter(fn).length}</em></button>`).join('');
+  $('quick').innerHTML='<span class="qlab">快速比較<small>定焦 f/1.4、變焦 f/2.8 以上</small></span>'+PRESETS.map(([k,n,d,c,fn])=>(k==='wz'||k==='mac'?'<span class="qsep" aria-hidden="true"></span>':'')+`<button type="button" class="qchip" data-v="${k}" aria-pressed="${S.preset===k}" style="--qc:${c}"><i></i><b>${n}</b>${d?`<small>${d}</small>`:''}<em>${L.filter(fn).length}</em></button>`).join('');
 }
 $('quick').onclick=e=>{const b=e.target.closest('.qchip');if(!b)return;const k=b.dataset.v;
   if(S.preset===k)S.preset=null;
@@ -164,7 +164,7 @@ function sync(){
   if(S.pb!=null)tags.push(['上市價 '+PB[S.pb].n,()=>S.pb=null]);
   if(S.yr!=null)tags.push([S.yr+' 年發表',()=>S.yr=null]);
   if(S.wmax<11)tags.push(['重量 ≤ '+fW(WSTEPS[S.wmax]),()=>{S.wmax=11;$('wmax').value=11}]);
-  if(S.preset){const pr=PRESETS.find(x=>x[0]===S.preset);tags.push(['快速：'+pr[1]+(pr[0]==='mac'?'':' '+pr[2]),()=>S.preset=null])}
+  if(S.preset){const pr=PRESETS.find(x=>x[0]===S.preset);tags.push(['快速：'+pr[1],()=>S.preset=null])}
   S.spec.forEach(f=>tags.push([SPECS.find(x=>x[0]===f)[1],()=>S.spec.delete(f)]));
   S.feat.forEach(f=>tags.push(['有'+FEATS.find(x=>x[0]===f)[1],()=>S.feat.delete(f)]));
   if(S.age!=='all')tags.push([AGES.find(a=>a[0]===S.age)[1]+'發表',()=>S.age='all']);
@@ -259,12 +259,43 @@ function cardsHTML(){
   for(const it of RES.slice(0,n)){if(g&&it.band!==pb){const b=BANDS[it.band];h+=`<div class="gh" style="--band:${b.c}"><b>${b.n}</b>${b.d}・${bc[it.band]} 顆</div>`;pb=it.band}h+=cardHTML(it)}
   return `<div class="grid">${h}</div>`+(n<RES.length?`<button class="more" id="more" type="button">顯示更多（還有 ${RES.length-n} 顆）</button>`:'');
 }
+function luOrder(){
+  const bc={};L.forEach(x=>bc[x.brand]=(bc[x.brand]||0)+1);
+  return RES.slice().sort((a,b)=>(bc[b.brand]-bc[a.brand])||a.brand.localeCompare(b.brand)||(a.aw??99)-(b.aw??99)||b.ym-a.ym);
+}
+function lineupHTML(){
+  if(!S.preset||RES.length<2)return '';
+  const pr=PRESETS.find(x=>x[0]===S.preset);if(!pr)return '';
+  const it=luOrder().slice(0,40),ok=it.filter(x=>x.L!=null&&x.D!=null);
+  const VW=140,VH=190,MT=5,base=VH-3;
+  const maxL=ok.length?Math.max(...ok.map(x=>x.L))+MT:1,maxD=ok.length?Math.max(...ok.map(x=>x.D)):1;
+  const s=Math.min((VH-10)/maxL,(VW-16)/maxD);
+  const M=[['重量',x=>x.w,fW,1],['長度',x=>x.L,v=>v+'mm',1],['倍率',x=>x.mag,v=>v.toFixed(2)+'x',0],['上市價',x=>x.price,fP,1]].map(([l,g,f,low])=>{const v=it.map(g).filter(v=>v!=null);return {l,g,f,b:v.length>1?(low?Math.min(...v):Math.max(...v)):null,mx:Math.max(0,...v)}});
+  const cols=it.map(x=>{
+    let sil='<div class="lus none">無尺寸資料</div>';
+    if(x.L!=null&&x.D!=null){const w=x.D*s,h=x.L*s,mt=MT*s,mw=Math.min(x.D,62)*s*.92,c=VW/2,l=c-w/2,top=base-mt-h;
+      sil=`<svg class="lus" viewBox="0 0 ${VW} ${VH}" aria-hidden="true"><line x1="0" x2="${VW}" y1="${base}" y2="${base}" stroke="var(--line)" stroke-width="1.5"/>
+        <rect x="${c-mw/2}" y="${base-mt}" width="${mw}" height="${mt}" rx="1" fill="url(#vgm)"/>
+        <rect x="${l}" y="${top}" width="${w}" height="${h}" rx="${Math.min(5,w/6)}" fill="url(#vgb)" stroke="rgba(255,255,255,.14)"/>
+        <rect x="${l+.5}" y="${top+h*.3}" width="${w-1}" height="${h*.26}" fill="url(#vrib)"/>
+        <rect x="${l}" y="${top+h*.82}" width="${w}" height="${Math.max(2,1.8*s)}" fill="${col(x.brand)}"/>
+        <ellipse cx="${c}" cy="${top}" rx="${w*.42}" ry="${Math.max(2,Math.min(3*s,h*.06))}" fill="url(#vgg)"/></svg>`}
+    return `<div class="lu${CMP.has(x.key)?' sel':''}" style="--bc:${col(x.brand)}">
+      <div class="lut"><span class="bn"><i style="background:${col(x.brand)}"></i>${esc(x.brand)}</span><label class="lucb" title="加入比較"><input type="checkbox" data-k="${esc(x.key)}" ${CMP.has(x.key)?'checked':''} aria-label="加入比較"></label></div>
+      <button type="button" class="mbtn lun" data-lens="${esc(x.key)}" title="看同級對手">${esc(x.model)}</button>
+      <div class="lup">${apPill(x)}</div>
+      ${sil}<div class="lud">${x.L!=null&&x.D!=null?`${x.L} × ${x.D} mm`:'&nbsp;'}</div>
+      ${M.map(m=>{const v=m.g(x),b=v!=null&&v===m.b;return `<div class="lum"><span>${m.l}</span><b class="${b?'best':''}">${v==null?'—':m.f(v)}${b?' ★':''}</b>${v!=null&&m.mx?`<div class="bar"><i style="width:${Math.max(4,v/m.mx*100)}%;background:${col(x.brand)}"></i></div>`:'<div class="bar"></div>'}</div>`}).join('')}
+    </div>`}).join('');
+  return `<section class="lineup" style="--qc:${pr[3]}"><div class="luh"><h3><i></i>${pr[1]} 對決 <em>${RES.length} 顆</em></h3><span class="mut">同一比例尺，★ 是該項最優。左右滑動看全部，依廠牌收錄數排序，勾選 2～4 顆可以並排比較、產生 IG 圖卡。</span><span class="sp"></span><button type="button" class="pbtn ig" id="luig">${ICON.ig}前 4 顆做成 IG 圖卡</button></div><div class="lux">${cols}</div>${RES.length>40?'<p class="mut" style="font-size:12px;margin:6px 0 0">只畫出前 40 顆。</p>':''}</section>`;
+}
 function render(){
-  $('out').innerHTML=!RES.length?'<div class="empty">沒有符合條件的鏡頭，試著放寬篩選。</div>':S.view==='table'?tableHTML():cardsHTML();
+  $('out').innerHTML=!RES.length?'<div class="empty">沒有符合條件的鏡頭，試著放寬篩選。</div>':lineupHTML()+(S.view==='table'?tableHTML():cardsHTML());
 }
 $('out').addEventListener('click',e=>{
   const a=e.target.closest('.add');if(a){toggleCmp(a.dataset.k);return}
   const lb=e.target.closest('[data-lens]');if(lb){openLens(lb.dataset.lens);return}
+  if(e.target.closest('#luig')){CMP.clear();luOrder().slice(0,4).forEach(x=>CMP.add(x.key));save();updCmp();document.querySelectorAll('input[type=checkbox][data-k]').forEach(c=>c.checked=CMP.has(c.dataset.k));openCmp();igCard();return}
   if(e.target.id==='more'){S.shown+=60;render();return}
   const sp=e.target.closest('[data-spec]');if(sp){const v=sp.dataset.spec;S.spec.has(v)?S.spec.delete(v):S.spec.add(v);refresh();return}
   const th=e.target.closest('th[data-k]');
@@ -289,7 +320,7 @@ function toggleCmp(k){
   if(CMP.has(k))CMP.delete(k);else{if(CMP.size>=4)CMP.delete([...CMP][0]);CMP.add(k)}
   save();updCmp();
   document.querySelectorAll('.card[data-k]').forEach(c=>{const s=CMP.has(c.dataset.k);c.classList.toggle('sel',s);const b=c.querySelector('.add');b.textContent=s?'已加入':'＋ 比較';b.setAttribute('aria-pressed',s)});
-  document.querySelectorAll('input[type=checkbox][data-k]').forEach(c=>c.checked=CMP.has(c.dataset.k));
+  document.querySelectorAll('input[type=checkbox][data-k]').forEach(c=>{c.checked=CMP.has(c.dataset.k);const lu=c.closest('.lu');if(lu)lu.classList.toggle('sel',c.checked)});
 }
 const cmpItems=()=>[...CMP].map(k=>L.find(it=>it.key===k)).filter(Boolean);
 function updCmp(){

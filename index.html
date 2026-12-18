@@ -300,9 +300,8 @@ footer li{margin:3px 0}
 .quick{flex-basis:100%;display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:6px 2px 4px;margin:0 -2px}
 .quick::-webkit-scrollbar{display:none}
 .qlab{flex:none;font-size:13px;font-weight:700;color:var(--mut);white-space:nowrap;margin-right:2px}
-@media(min-width:760px){.quick{flex-wrap:wrap;overflow:visible}}
-@media(max-width:759px){.quick{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:24px}}
-.qchip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px 0 12px;border-radius:999px;cursor:pointer;white-space:nowrap;font-size:14px;
+@media(max-width:899px){.quick{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:24px}}
+.qchip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px 0 11px;border-radius:999px;cursor:pointer;white-space:nowrap;font-size:14px;
   border:1.5px solid color-mix(in srgb,var(--qc) 45%,var(--line));background:color-mix(in srgb,var(--qc) 8%,var(--card));color:var(--ink);transition:transform .15s,box-shadow .15s,background .15s}
 .qchip:hover{transform:translateY(-1px);box-shadow:0 6px 16px -6px color-mix(in srgb,var(--qc) 60%,transparent)}
 .qchip i{width:9px;height:9px;border-radius:50%;background:var(--qc);box-shadow:0 0 0 3px color-mix(in srgb,var(--qc) 22%,transparent)}
@@ -313,6 +312,33 @@ footer li{margin:3px 0}
 .qchip[aria-pressed=true] small{color:rgba(255,255,255,.85)}
 .qchip[aria-pressed=true] i{background:#fff;box-shadow:none}
 .qchip[aria-pressed=true] em{background:rgba(255,255,255,.25);color:#fff}
+.qsep{flex:none;width:1px;height:24px;background:var(--line);margin:0 2px}
+.qlab small{display:block;font-size:10px;font-weight:500;line-height:1.2}
+.qlab{line-height:1.25}
+/* 快速比較對決圖 */
+.lineup{margin-top:12px;border:1px solid color-mix(in srgb,var(--qc) 35%,var(--line));border-radius:18px;padding:14px 0 12px;background:linear-gradient(180deg,color-mix(in srgb,var(--qc) 7%,var(--card)),var(--card) 140px)}
+.luh{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;padding:0 16px 10px}
+.luh h3{margin:0;font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
+.luh h3 i{width:11px;height:11px;border-radius:50%;background:var(--qc);box-shadow:0 0 0 4px color-mix(in srgb,var(--qc) 22%,transparent)}
+.luh h3 em{font-style:normal;font-size:14px;color:var(--qc)}
+.luh .mut{font-size:13px}
+.lux{display:grid;grid-auto-flow:column;grid-auto-columns:158px;gap:10px;overflow-x:auto;padding:4px 16px 8px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.lu{scroll-snap-align:start;display:flex;flex-direction:column;gap:5px;padding:10px;border-radius:14px;border:1px solid var(--line);background:var(--card);border-top:3px solid var(--bc)}
+.lu.sel{box-shadow:0 0 0 2px var(--acc)}
+.lut{display:flex;align-items:center;justify-content:space-between;font-size:13px}
+.lucb input{width:18px;height:18px;accent-color:var(--acc);cursor:pointer;display:block}
+.lun{font-size:14px;line-height:1.25;min-height:2.5em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lup .pill{font-size:12px}
+.lus{display:block;width:100%;height:auto;margin-top:2px}
+.lus.none{height:120px;display:grid;place-items:center;font-size:12px;color:var(--mut)}
+.lud{font-size:11px;color:var(--mut);text-align:center;font-variant-numeric:tabular-nums}
+.lum{display:flex;flex-direction:column;font-variant-numeric:tabular-nums;padding-top:4px;border-top:1px solid var(--line)}
+.lum span{font-size:11px;color:var(--mut)}
+.lum b{font-size:14px}
+.lum b.best{color:var(--ok)}
+.lum .bar{height:5px;border-radius:3px;background:var(--chip);margin-top:3px;overflow:hidden}
+.lum .bar i{display:block;height:100%;border-radius:3px}
+@media(max-width:600px){.luh #luig{width:100%;justify-content:center}.lux{grid-auto-columns:142px}}
 </style>
 </head>
 <body>
@@ -320,6 +346,10 @@ footer li{margin:3px 0}
 <linearGradient id="hgb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050608"/><stop offset=".28" stop-color="#3b414d"/><stop offset=".55" stop-color="#1b1f27"/><stop offset="1" stop-color="#050608"/></linearGradient>
 <linearGradient id="hgm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b5563"/><stop offset=".4" stop-color="#e5e7eb"/><stop offset="1" stop-color="#4b5563"/></linearGradient>
 <radialGradient id="hgg" cx=".35" cy=".35" r=".9"><stop offset="0" stop-color="#c7d2fe"/><stop offset=".4" stop-color="#6366f1"/><stop offset="1" stop-color="#1e1b4b"/></radialGradient>
+<linearGradient id="vgb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#050608"/><stop offset=".28" stop-color="#3b414d"/><stop offset=".55" stop-color="#1b1f27"/><stop offset="1" stop-color="#050608"/></linearGradient>
+<linearGradient id="vgm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4b5563"/><stop offset=".4" stop-color="#e5e7eb"/><stop offset="1" stop-color="#4b5563"/></linearGradient>
+<radialGradient id="vgg" cx=".38" cy=".3" r=".9"><stop offset="0" stop-color="#c7d2fe"/><stop offset=".4" stop-color="#6366f1"/><stop offset="1" stop-color="#1e1b4b"/></radialGradient>
+<pattern id="vrib" width="10" height="3" patternUnits="userSpaceOnUse"><rect width="10" height="1.2" fill="#fff" opacity=".2"/></pattern>
 <pattern id="hrib" width="2.6" height="10" patternUnits="userSpaceOnUse"><rect width="1.1" height="10" fill="#fff" opacity=".22"/></pattern>
 </defs></svg>
 <header class="top"><div class="wrap">
@@ -878,15 +908,15 @@ const AB=[{n:'f/1.4 以上',s:'≤1.4',lo:0,hi:1.4},{n:'f/1.6–2',s:'1.6–2',l
 const PB=[{n:'1 萬以下',lo:0,hi:10000},{n:'1–2 萬',lo:10000,hi:20000},{n:'2–3 萬',lo:20000,hi:30000},{n:'3–5 萬',lo:30000,hi:50000},{n:'5–8 萬',lo:50000,hi:80000},{n:'8 萬以上',lo:80000,hi:1e9}];
 const WSTEPS=[200,300,400,500,600,800,1000,1300,1600,2000,3000,Infinity];
 const SPECS=[['macro','微距（0.5x 以上）',it=>it.mag!=null&&it.mag>=.5],['ultra','✦ 超大光圈',it=>isUltra(it)]];
+const zBright=it=>it.aw!=null&&Math.max(it.aw,it.at||0)<=2.8,pBright=it=>it.aw!=null&&it.aw<=1.4;
 const PRESETS=[
-  ['wp','廣角定焦','14–24mm','var(--uw)',it=>it.af&&!it.zoom&&it.fw>=14&&it.fw<=24],
-  ['wz','廣角變焦','16–35mm','var(--w)',it=>it.af&&it.zoom&&it.fw>=12&&it.fw<=17&&it.ft>=24&&it.ft<=40],
-  ['35','35mm','定焦','var(--w)',it=>it.af&&!it.zoom&&it.fw>=33&&it.fw<=36],
-  ['50','50mm','定焦','var(--std)',it=>it.af&&!it.zoom&&it.fw>=45&&it.fw<=58],
-  ['85','85mm','定焦','var(--mt)',it=>it.af&&!it.zoom&&it.fw>=75&&it.fw<=90],
-  ['2470','24-70mm','標準變焦','var(--std)',it=>it.af&&it.zoom&&it.fw>=24&&it.fw<=28&&it.ft>=70&&it.ft<=75],
-  ['70200','70-200mm','望遠變焦','var(--t)',it=>it.af&&it.zoom&&it.fw===70&&it.ft>=180&&it.ft<=200],
-  ['mac','微距','0.5x 以上','var(--acc2)',it=>it.af&&it.mag!=null&&it.mag>=.5]];
+  ['35','35mm','','var(--w)',it=>it.af&&!it.zoom&&pBright(it)&&it.fw>=33&&it.fw<=36],
+  ['50','50mm','','var(--std)',it=>it.af&&!it.zoom&&pBright(it)&&it.fw>=45&&it.fw<=58],
+  ['85','85mm','','var(--mt)',it=>it.af&&!it.zoom&&pBright(it)&&it.fw>=75&&it.fw<=90],
+  ['wz','16-35mm','','var(--w)',it=>it.af&&it.zoom&&zBright(it)&&it.fw>=12&&it.fw<=17&&it.ft>=24&&it.ft<=40],
+  ['2470','24-70mm','','var(--std)',it=>it.af&&it.zoom&&zBright(it)&&it.fw>=24&&it.fw<=28&&it.ft>=70&&it.ft<=75],
+  ['70200','70-200mm','','var(--t)',it=>it.af&&it.zoom&&zBright(it)&&it.fw===70&&it.ft>=180&&it.ft<=200],
+  ['mac','微距','0.5x+','var(--acc2)',it=>it.af&&it.mag!=null&&it.mag>=.5]];
 const FEATS=[['ois','防手震','震'],['ip','防塵滴','滴'],['ring','光圈環','環'],['btn','自訂鍵','鍵']];
 const AGES=[['all','不限'],['12','近 12 個月'],['36','近 3 年']];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -962,7 +992,7 @@ const SORTS={
 
 /* ---------- 頂部數字 ---------- */
 function quick(){
-  $('quick').innerHTML='<span class="qlab">快速比較</span>'+PRESETS.map(([k,n,d,c,fn])=>`<button type="button" class="qchip" data-v="${k}" aria-pressed="${S.preset===k}" style="--qc:${c}"><i></i><b>${n}</b><small>${d}</small><em>${L.filter(fn).length}</em></button>`).join('');
+  $('quick').innerHTML='<span class="qlab">快速比較<small>定焦 f/1.4、變焦 f/2.8 以上</small></span>'+PRESETS.map(([k,n,d,c,fn])=>(k==='wz'||k==='mac'?'<span class="qsep" aria-hidden="true"></span>':'')+`<button type="button" class="qchip" data-v="${k}" aria-pressed="${S.preset===k}" style="--qc:${c}"><i></i><b>${n}</b>${d?`<small>${d}</small>`:''}<em>${L.filter(fn).length}</em></button>`).join('');
 }
 $('quick').onclick=e=>{const b=e.target.closest('.qchip');if(!b)return;const k=b.dataset.v;
   if(S.preset===k)S.preset=null;
@@ -1029,7 +1059,7 @@ function sync(){
   if(S.pb!=null)tags.push(['上市價 '+PB[S.pb].n,()=>S.pb=null]);
   if(S.yr!=null)tags.push([S.yr+' 年發表',()=>S.yr=null]);
   if(S.wmax<11)tags.push(['重量 ≤ '+fW(WSTEPS[S.wmax]),()=>{S.wmax=11;$('wmax').value=11}]);
-  if(S.preset){const pr=PRESETS.find(x=>x[0]===S.preset);tags.push(['快速：'+pr[1]+(pr[0]==='mac'?'':' '+pr[2]),()=>S.preset=null])}
+  if(S.preset){const pr=PRESETS.find(x=>x[0]===S.preset);tags.push(['快速：'+pr[1],()=>S.preset=null])}
   S.spec.forEach(f=>tags.push([SPECS.find(x=>x[0]===f)[1],()=>S.spec.delete(f)]));
   S.feat.forEach(f=>tags.push(['有'+FEATS.find(x=>x[0]===f)[1],()=>S.feat.delete(f)]));
   if(S.age!=='all')tags.push([AGES.find(a=>a[0]===S.age)[1]+'發表',()=>S.age='all']);
@@ -1124,12 +1154,43 @@ function cardsHTML(){
   for(const it of RES.slice(0,n)){if(g&&it.band!==pb){const b=BANDS[it.band];h+=`<div class="gh" style="--band:${b.c}"><b>${b.n}</b>${b.d}・${bc[it.band]} 顆</div>`;pb=it.band}h+=cardHTML(it)}
   return `<div class="grid">${h}</div>`+(n<RES.length?`<button class="more" id="more" type="button">顯示更多（還有 ${RES.length-n} 顆）</button>`:'');
 }
+function luOrder(){
+  const bc={};L.forEach(x=>bc[x.brand]=(bc[x.brand]||0)+1);
+  return RES.slice().sort((a,b)=>(bc[b.brand]-bc[a.brand])||a.brand.localeCompare(b.brand)||(a.aw??99)-(b.aw??99)||b.ym-a.ym);
+}
+function lineupHTML(){
+  if(!S.preset||RES.length<2)return '';
+  const pr=PRESETS.find(x=>x[0]===S.preset);if(!pr)return '';
+  const it=luOrder().slice(0,40),ok=it.filter(x=>x.L!=null&&x.D!=null);
+  const VW=140,VH=190,MT=5,base=VH-3;
+  const maxL=ok.length?Math.max(...ok.map(x=>x.L))+MT:1,maxD=ok.length?Math.max(...ok.map(x=>x.D)):1;
+  const s=Math.min((VH-10)/maxL,(VW-16)/maxD);
+  const M=[['重量',x=>x.w,fW,1],['長度',x=>x.L,v=>v+'mm',1],['倍率',x=>x.mag,v=>v.toFixed(2)+'x',0],['上市價',x=>x.price,fP,1]].map(([l,g,f,low])=>{const v=it.map(g).filter(v=>v!=null);return {l,g,f,b:v.length>1?(low?Math.min(...v):Math.max(...v)):null,mx:Math.max(0,...v)}});
+  const cols=it.map(x=>{
+    let sil='<div class="lus none">無尺寸資料</div>';
+    if(x.L!=null&&x.D!=null){const w=x.D*s,h=x.L*s,mt=MT*s,mw=Math.min(x.D,62)*s*.92,c=VW/2,l=c-w/2,top=base-mt-h;
+      sil=`<svg class="lus" viewBox="0 0 ${VW} ${VH}" aria-hidden="true"><line x1="0" x2="${VW}" y1="${base}" y2="${base}" stroke="var(--line)" stroke-width="1.5"/>
+        <rect x="${c-mw/2}" y="${base-mt}" width="${mw}" height="${mt}" rx="1" fill="url(#vgm)"/>
+        <rect x="${l}" y="${top}" width="${w}" height="${h}" rx="${Math.min(5,w/6)}" fill="url(#vgb)" stroke="rgba(255,255,255,.14)"/>
+        <rect x="${l+.5}" y="${top+h*.3}" width="${w-1}" height="${h*.26}" fill="url(#vrib)"/>
+        <rect x="${l}" y="${top+h*.82}" width="${w}" height="${Math.max(2,1.8*s)}" fill="${col(x.brand)}"/>
+        <ellipse cx="${c}" cy="${top}" rx="${w*.42}" ry="${Math.max(2,Math.min(3*s,h*.06))}" fill="url(#vgg)"/></svg>`}
+    return `<div class="lu${CMP.has(x.key)?' sel':''}" style="--bc:${col(x.brand)}">
+      <div class="lut"><span class="bn"><i style="background:${col(x.brand)}"></i>${esc(x.brand)}</span><label class="lucb" title="加入比較"><input type="checkbox" data-k="${esc(x.key)}" ${CMP.has(x.key)?'checked':''} aria-label="加入比較"></label></div>
+      <button type="button" class="mbtn lun" data-lens="${esc(x.key)}" title="看同級對手">${esc(x.model)}</button>
+      <div class="lup">${apPill(x)}</div>
+      ${sil}<div class="lud">${x.L!=null&&x.D!=null?`${x.L} × ${x.D} mm`:'&nbsp;'}</div>
+      ${M.map(m=>{const v=m.g(x),b=v!=null&&v===m.b;return `<div class="lum"><span>${m.l}</span><b class="${b?'best':''}">${v==null?'—':m.f(v)}${b?' ★':''}</b>${v!=null&&m.mx?`<div class="bar"><i style="width:${Math.max(4,v/m.mx*100)}%;background:${col(x.brand)}"></i></div>`:'<div class="bar"></div>'}</div>`}).join('')}
+    </div>`}).join('');
+  return `<section class="lineup" style="--qc:${pr[3]}"><div class="luh"><h3><i></i>${pr[1]} 對決 <em>${RES.length} 顆</em></h3><span class="mut">同一比例尺，★ 是該項最優。左右滑動看全部，依廠牌收錄數排序，勾選 2～4 顆可以並排比較、產生 IG 圖卡。</span><span class="sp"></span><button type="button" class="pbtn ig" id="luig">${ICON.ig}前 4 顆做成 IG 圖卡</button></div><div class="lux">${cols}</div>${RES.length>40?'<p class="mut" style="font-size:12px;margin:6px 0 0">只畫出前 40 顆。</p>':''}</section>`;
+}
 function render(){
-  $('out').innerHTML=!RES.length?'<div class="empty">沒有符合條件的鏡頭，試著放寬篩選。</div>':S.view==='table'?tableHTML():cardsHTML();
+  $('out').innerHTML=!RES.length?'<div class="empty">沒有符合條件的鏡頭，試著放寬篩選。</div>':lineupHTML()+(S.view==='table'?tableHTML():cardsHTML());
 }
 $('out').addEventListener('click',e=>{
   const a=e.target.closest('.add');if(a){toggleCmp(a.dataset.k);return}
   const lb=e.target.closest('[data-lens]');if(lb){openLens(lb.dataset.lens);return}
+  if(e.target.closest('#luig')){CMP.clear();luOrder().slice(0,4).forEach(x=>CMP.add(x.key));save();updCmp();document.querySelectorAll('input[type=checkbox][data-k]').forEach(c=>c.checked=CMP.has(c.dataset.k));openCmp();igCard();return}
   if(e.target.id==='more'){S.shown+=60;render();return}
   const sp=e.target.closest('[data-spec]');if(sp){const v=sp.dataset.spec;S.spec.has(v)?S.spec.delete(v):S.spec.add(v);refresh();return}
   const th=e.target.closest('th[data-k]');
@@ -1154,7 +1215,7 @@ function toggleCmp(k){
   if(CMP.has(k))CMP.delete(k);else{if(CMP.size>=4)CMP.delete([...CMP][0]);CMP.add(k)}
   save();updCmp();
   document.querySelectorAll('.card[data-k]').forEach(c=>{const s=CMP.has(c.dataset.k);c.classList.toggle('sel',s);const b=c.querySelector('.add');b.textContent=s?'已加入':'＋ 比較';b.setAttribute('aria-pressed',s)});
-  document.querySelectorAll('input[type=checkbox][data-k]').forEach(c=>c.checked=CMP.has(c.dataset.k));
+  document.querySelectorAll('input[type=checkbox][data-k]').forEach(c=>{c.checked=CMP.has(c.dataset.k);const lu=c.closest('.lu');if(lu)lu.classList.toggle('sel',c.checked)});
 }
 const cmpItems=()=>[...CMP].map(k=>L.find(it=>it.key===k)).filter(Boolean);
 function updCmp(){
