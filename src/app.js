@@ -13,6 +13,15 @@ const AB=[{n:'f/1.4 以上',s:'≤1.4',lo:0,hi:1.4},{n:'f/1.6–2',s:'1.6–2',l
 const PB=[{n:'1 萬以下',lo:0,hi:10000},{n:'1–2 萬',lo:10000,hi:20000},{n:'2–3 萬',lo:20000,hi:30000},{n:'3–5 萬',lo:30000,hi:50000},{n:'5–8 萬',lo:50000,hi:80000},{n:'8 萬以上',lo:80000,hi:1e9}];
 const WSTEPS=[200,300,400,500,600,800,1000,1300,1600,2000,3000,Infinity];
 const SPECS=[['macro','微距（0.5x 以上）',it=>it.mag!=null&&it.mag>=.5],['ultra','✦ 超大光圈',it=>isUltra(it)]];
+const PRESETS=[
+  ['wp','廣角定焦','14–24mm','var(--uw)',it=>it.af&&!it.zoom&&it.fw>=14&&it.fw<=24],
+  ['wz','廣角變焦','16–35mm','var(--w)',it=>it.af&&it.zoom&&it.fw>=12&&it.fw<=17&&it.ft>=24&&it.ft<=40],
+  ['35','35mm','定焦','var(--w)',it=>it.af&&!it.zoom&&it.fw>=33&&it.fw<=36],
+  ['50','50mm','定焦','var(--std)',it=>it.af&&!it.zoom&&it.fw>=45&&it.fw<=58],
+  ['85','85mm','定焦','var(--mt)',it=>it.af&&!it.zoom&&it.fw>=75&&it.fw<=90],
+  ['2470','24-70mm','標準變焦','var(--std)',it=>it.af&&it.zoom&&it.fw>=24&&it.fw<=28&&it.ft>=70&&it.ft<=75],
+  ['70200','70-200mm','望遠變焦','var(--t)',it=>it.af&&it.zoom&&it.fw===70&&it.ft>=180&&it.ft<=200],
+  ['mac','微距','0.5x 以上','var(--acc2)',it=>it.af&&it.mag!=null&&it.mag>=.5]];
 const FEATS=[['ois','防手震','震'],['ip','防塵滴','滴'],['ring','光圈環','環'],['btn','自訂鍵','鍵']];
 const AGES=[['all','不限'],['12','近 12 個月'],['36','近 3 年']];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -57,7 +66,7 @@ const apPill=it=>isUltra(it)?`<span class="pill ultra" title="${it.zoom?'f/2 以
 const subOf=it=>it.cat==='Z'&&it.type?ZTYPE[it.type]:CATN[it.cat];
 
 /* ---------- 狀態 ---------- */
-const S={cat:'all',q:'',band:null,ab:null,pb:null,wmax:11,feat:new Set(),spec:new Set(),age:'all',yr:null,brands:new Set(),sort:'focal',view:null,tsort:null,tdir:1,shown:60,viz:true};
+const S={cat:'all',q:'',band:null,ab:null,pb:null,wmax:11,feat:new Set(),spec:new Set(),preset:null,age:'all',yr:null,brands:new Set(),sort:'focal',view:null,tsort:null,tdir:1,shown:60,viz:true};
 const CMP=new Set();
 try{const v=JSON.parse(localStorage.getItem('lensState2')||'{}');if(v.view)S.view=v.view;(v.cmp||[]).forEach(k=>CMP.add(k))}catch(e){}
 if(!S.view)S.view=innerWidth<760?'card':'table';
@@ -72,6 +81,7 @@ function match(it){
   if(S.pb!=null){const b=PB[S.pb];if(it.price==null||it.price<=b.lo&&b.lo>0||it.price>b.hi)return false}
   if(S.wmax<11&&(it.w==null||it.w>WSTEPS[S.wmax]))return false;
   for(const f of S.feat)if(!it[f])return false;
+  if(S.preset){const pr=PRESETS.find(x=>x[0]===S.preset);if(pr&&!pr[4](it))return false}
   for(const f of S.spec)if(!SPECS.find(x=>x[0]===f)[2](it))return false;
   if(S.age!=='all'&&(it.age==null||it.age>+S.age))return false;
   if(S.yr!=null&&it.y!==S.yr)return false;
@@ -86,6 +96,14 @@ const SORTS={
 };
 
 /* ---------- 頂部數字 ---------- */
+function quick(){
+  $('quick').innerHTML='<span class="qlab">快速比較</span>'+PRESETS.map(([k,n,d,c,fn])=>`<button type="button" class="qchip" data-v="${k}" aria-pressed="${S.preset===k}" style="--qc:${c}"><i></i><b>${n}</b><small>${d}</small><em>${L.filter(fn).length}</em></button>`).join('');
+}
+$('quick').onclick=e=>{const b=e.target.closest('.qchip');if(!b)return;const k=b.dataset.v;
+  if(S.preset===k)S.preset=null;
+  else{Object.assign(S,{cat:'all',q:'',band:null,ab:null,pb:null,wmax:11,age:'all',yr:null,tsort:null,preset:k});S.feat.clear();S.spec.clear();S.brands.clear();$('q').value='';$('wmax').value=11;
+    document.querySelectorAll('#cat button[data-v]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==='all'))}
+  refresh();if(S.preset){const t=$('act').getBoundingClientRect().top+scrollY-150;scrollTo({top:t,behavior:'smooth'})}};
 function kp(){
   const c=k=>L.filter(x=>x.cat===k).length;
   $('kp').innerHTML=[[L.length,'顆鏡頭'],[c('P'),'定焦 AF'],[c('Z'),'變焦 AF'],[c('M'),'手動鏡'],[new Set(L.map(x=>x.brand)).size,'個廠牌'],[L.filter(x=>x.y===CUR_Y).length,CUR_Y+' 年新鏡','hot']]
@@ -146,11 +164,13 @@ function sync(){
   if(S.pb!=null)tags.push(['上市價 '+PB[S.pb].n,()=>S.pb=null]);
   if(S.yr!=null)tags.push([S.yr+' 年發表',()=>S.yr=null]);
   if(S.wmax<11)tags.push(['重量 ≤ '+fW(WSTEPS[S.wmax]),()=>{S.wmax=11;$('wmax').value=11}]);
+  if(S.preset){const pr=PRESETS.find(x=>x[0]===S.preset);tags.push(['快速：'+pr[1]+(pr[0]==='mac'?'':' '+pr[2]),()=>S.preset=null])}
   S.spec.forEach(f=>tags.push([SPECS.find(x=>x[0]===f)[1],()=>S.spec.delete(f)]));
   S.feat.forEach(f=>tags.push(['有'+FEATS.find(x=>x[0]===f)[1],()=>S.feat.delete(f)]));
   if(S.age!=='all')tags.push([AGES.find(a=>a[0]===S.age)[1]+'發表',()=>S.age='all']);
   S.brands.forEach(b=>tags.push([b,()=>S.brands.delete(b)]));
   TAGS=tags;
+  document.querySelectorAll('.qchip').forEach(b=>b.setAttribute('aria-pressed',S.preset===b.dataset.v));
   $('act').innerHTML=`<span>符合 <b>${RES.length}</b> 顆</span>`+tags.map(([t],i)=>`<button class="tag" data-i="${i}" aria-label="移除 ${esc(t)}">${esc(t)}<span>✕</span></button>`).join('')+(tags.length||S.q||S.cat!=='all'?'<button class="linkbtn" id="reset">全部清除</button>':'')+`<button class="sharebtn" id="share" type="button">${ICON.link}分享這組篩選</button>`;
   const n=tags.length;$('fcount').hidden=!n;$('fcount').textContent=n;
   $('viz').hidden=!S.viz;$('vtoggle').setAttribute('aria-expanded',S.viz);
@@ -159,7 +179,7 @@ let TAGS=[];
 $('act').onclick=e=>{
   if(e.target.closest('#share')){shareLink();return}
   const t=e.target.closest('.tag');if(t){TAGS[+t.dataset.i][1]();refresh();return}
-  if(e.target.id==='reset'){Object.assign(S,{cat:'all',q:'',band:null,ab:null,pb:null,wmax:11,age:'all',yr:null});S.feat.clear();S.spec.clear();S.brands.clear();$('q').value='';$('wmax').value=11;refresh()}
+  if(e.target.id==='reset'){Object.assign(S,{cat:'all',q:'',band:null,ab:null,pb:null,wmax:11,age:'all',yr:null});S.feat.clear();S.spec.clear();S.brands.clear();S.preset=null;$('q').value='';$('wmax').value=11;refresh()}
 };
 function seg(id,fn){$(id).onclick=e=>{const b=e.target.closest('button[data-v]');if(b)fn(b.dataset.v)}}
 seg('cat',v=>{S.cat=v;refresh()});
@@ -320,6 +340,7 @@ function encHash(){
   if(S.pb!=null)p.set('price',S.pb);
   if(S.wmax<11)p.set('w',S.wmax);
   if(S.feat.size)p.set('feat',[...S.feat].join('~'));
+  if(S.preset)p.set('set',S.preset);
   if(S.spec.size)p.set('spec',[...S.spec].join('~'));
   if(S.age!=='all')p.set('age',S.age);
   if(S.yr!=null)p.set('yr',S.yr);
@@ -341,6 +362,7 @@ function readHash(){
   S.band=n('band',BANDS.length);S.ab=n('ap',AB.length);S.pb=n('price',PB.length);
   const w=n('w',11);if(w!=null){S.wmax=w;$('wmax').value=w}
   list('feat').forEach(f=>FEATS.some(x=>x[0]===f)&&S.feat.add(f));
+  if(PRESETS.some(x=>x[0]===g('set')))S.preset=g('set');
   list('spec').forEach(f=>SPECS.some(x=>x[0]===f)&&S.spec.add(f));
   if(AGES.some(a=>a[0]===g('age')))S.age=g('age');
   if(/^\d{4}$/.test(g('yr')||''))S.yr=+g('yr');
@@ -565,7 +587,7 @@ async function live(){
   try{const [P,Z,M]=await Promise.all(['P','Z','M'].map(get));if(P.length<50||Z.length<20)return;
     L=build({P,Z,M});srcLabel='即時讀取原始試算表（'+new Date().toLocaleDateString('zh-TW')+'）。';boot()}catch(e){}
 }
-function boot(){kp();buildPanel();refresh();updCmp()}
+function boot(){kp();quick();buildPanel();refresh();updCmp()}
 const H0=readHash();
 boot();
 if(H0){if(H0.t==='lens')openLens(H0.k);else openCmp()}

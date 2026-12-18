@@ -296,6 +296,23 @@ footer li{margin:3px 0}
 .csil span{font-size:11px;line-height:1.25;color:var(--mut);white-space:nowrap;margin-left:auto;text-align:right;flex:none;font-variant-numeric:tabular-nums}
 .csil.none{height:auto;padding:4px 0}
 .csil.none span{margin:0}
+/* 快速比較 */
+.quick{flex-basis:100%;display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:6px 2px 4px;margin:0 -2px}
+.quick::-webkit-scrollbar{display:none}
+.qlab{flex:none;font-size:13px;font-weight:700;color:var(--mut);white-space:nowrap;margin-right:2px}
+@media(min-width:760px){.quick{flex-wrap:wrap;overflow:visible}}
+@media(max-width:759px){.quick{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:24px}}
+.qchip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px 0 12px;border-radius:999px;cursor:pointer;white-space:nowrap;font-size:14px;
+  border:1.5px solid color-mix(in srgb,var(--qc) 45%,var(--line));background:color-mix(in srgb,var(--qc) 8%,var(--card));color:var(--ink);transition:transform .15s,box-shadow .15s,background .15s}
+.qchip:hover{transform:translateY(-1px);box-shadow:0 6px 16px -6px color-mix(in srgb,var(--qc) 60%,transparent)}
+.qchip i{width:9px;height:9px;border-radius:50%;background:var(--qc);box-shadow:0 0 0 3px color-mix(in srgb,var(--qc) 22%,transparent)}
+.qchip b{font-weight:800}
+.qchip small{font-size:12px;color:var(--mut)}
+.qchip em{font-style:normal;font-size:12px;font-weight:700;color:var(--qc);background:color-mix(in srgb,var(--qc) 14%,transparent);padding:1px 7px;border-radius:999px}
+.qchip[aria-pressed=true]{background:var(--qc);border-color:var(--qc);color:#fff;box-shadow:0 8px 20px -8px var(--qc)}
+.qchip[aria-pressed=true] small{color:rgba(255,255,255,.85)}
+.qchip[aria-pressed=true] i{background:#fff;box-shadow:none}
+.qchip[aria-pressed=true] em{background:rgba(255,255,255,.25);color:#fff}
 </style>
 </head>
 <body>
@@ -324,6 +341,7 @@ footer li{margin:3px 0}
   <div class="wrap intro">
     <h1>找鏡頭</h1>
     <div class="kp" id="kp"></div>
+    <div class="quick" id="quick" role="group" aria-label="快速比較"></div>
   </div>
 
   <div class="filters"><div class="wrap">
