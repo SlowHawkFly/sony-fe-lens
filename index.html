@@ -802,7 +802,8 @@ const overlap=(it,b)=>(it.ft||it.fw)>=b.lo&&it.fw<=b.hi;
 const wCol=w=>w<400?'#10b981':w<800?'#84cc16':w<1200?'#f59e0b':'#ef4444';
 const apStyle=i=>['background:var(--acc);color:#fff','background:color-mix(in srgb,var(--acc) 62%,var(--card));color:#fff','background:color-mix(in srgb,var(--acc) 26%,var(--card));color:var(--ink)','background:color-mix(in srgb,var(--acc) 11%,var(--card));color:var(--acc)','background:var(--chip);color:var(--mut)'][i<0?4:i];
 const bandPill=it=>{const b=BANDS[it.band];return `<span class="pill" style="background:color-mix(in srgb,${b.c} 15%,var(--card));color:${b.c}">${fF(it)}</span>`};
-const apPill=it=>it.aw!=null&&it.aw<=1.2?`<span class="pill ultra" title="f/1.2 以下超大光圈"><span>✦ ${fA(it)}</span></span>`:`<span class="pill" style="${apStyle(it.abi)}">${fA(it)}</span>`;
+const isUltra=it=>it.aw!=null&&(it.zoom?it.aw<=2:it.aw<=1.2);
+const apPill=it=>isUltra(it)?`<span class="pill ultra" title="${it.zoom?'f/2 以下超大光圈變焦':'f/1.2 以下超大光圈'}"><span>✦ ${fA(it)}</span></span>`:`<span class="pill" style="${apStyle(it.abi)}">${fA(it)}</span>`;
 const subOf=it=>it.cat==='Z'&&it.type?ZTYPE[it.type]:CATN[it.cat];
 
 /* ---------- 狀態 ---------- */
