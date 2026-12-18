@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sony FE 鏡頭資料庫</title>
+<meta name="claude:search" content="Sony E 接環全幅鏡頭資料庫，收錄定焦、變焦自動對焦鏡與手動鏡的焦段、光圈、重量、尺寸、倍率、功能、上市價與發表日期。以彩色表格依焦段分組呈現，可用廠牌、焦段、光圈、重量、價格、年份篩選，點圖表也能直接篩選，並可勾選最多四顆並排比較。白底為主、右上可切換深色模式的相機鏡頭規格比較網站。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--bg:#fff;--bg2:#f5f6fa;--ink:#0f172a;--mut:#64748b;--line:#e8eaf1;--card:#fff;--chip:#eef0f5;--hov:#f8f9fc;
+--acc:#4f46e5;--acc2:#06b6d4;--ok:#059669;
+--uw:#8b5cf6;--w:#3b82f6;--std:#10b981;--mt:#f59e0b;--t:#ef4444;
+--sigma:#475569;--sh:0 1px 2px rgba(15,23,42,.05),0 10px 30px rgba(15,23,42,.07)}
+:root[data-mode=dark]{color-scheme:dark;
+--bg:#0b0f19;--bg2:#121826;--ink:#e6e8ee;--mut:#94a3b8;--line:#1e2636;--card:#0f1522;--chip:#1a2233;--hov:#141b2a;
+--acc:#818cf8;--acc2:#22d3ee;--ok:#34d399;--sigma:#cbd5e1;--sh:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:140px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Figtree,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip;transition:background .25s,color .25s}
+a{color:var(--acc)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1520px;margin:0 auto;padding-left:max(2.5vw,16px);padding-right:max(2.5vw,16px)}
+header.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:12px;height:58px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;white-space:nowrap}
+.logo small{font-weight:500;color:var(--mut);font-size:13px}
+.sp{flex:1}
+.ibtn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer}
+.ibtn:hover{border-color:var(--mut)}
+.ibtn svg{width:20px;height:20px}
+.moon{display:none}:root[data-mode=dark] .moon{display:block}:root[data-mode=dark] .sun{display:none}
+.toplink{font-size:14px;color:var(--mut);text-decoration:none;padding:8px 10px;border-radius:10px}
+.toplink:hover{color:var(--ink);background:var(--chip)}
+@media(max-width:640px){.toplink,.logo small{display:none}}
+
+.intro{padding-top:22px;padding-bottom:6px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 28px}
+.intro h1{font-size:clamp(32px,4vw,48px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
+.kp{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mut);font-size:14px;padding-bottom:4px}
+.kp b{color:var(--ink);font-size:20px;font-weight:800;margin-right:4px;font-variant-numeric:tabular-nums}
+.kp .hot b{color:var(--acc)}
+
+.filters{position:sticky;top:58px;z-index:20;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.frow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;background:var(--chip);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:0 13px;min-height:38px;border-radius:9px;cursor:pointer;font-size:14px;color:var(--mut);font-weight:600}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+.search{flex:1 1 220px;position:relative}
+.search input{width:100%;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 14px 0 40px;font-size:16px}
+.search svg{position:absolute;left:12px;top:12px;width:20px;height:20px;color:var(--mut)}
+.fbtn{height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.fbtn[aria-expanded=true]{border-color:var(--acc);color:var(--acc)}
+.fbtn .n{background:var(--acc);color:#fff;border-radius:10px;font-size:12px;padding:0 7px;line-height:20px}
+select.fbtn{appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 18px) 19px,calc(100% - 13px) 19px;background-size:5px 5px;background-repeat:no-repeat}
+.panel{display:none;padding:14px 0 4px}
+.panel.open{display:grid;gap:14px 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.fg h4{margin:0 0 8px;font-size:13px;color:var(--mut);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip i{width:9px;height:9px;border-radius:50%}
+.chip em{font-style:normal;color:var(--mut);font-size:12px}
+.chip[aria-pressed=true] em{color:inherit;opacity:.7}
+.rng{display:flex;align-items:center;gap:10px}
+.rng input{flex:1;accent-color:var(--acc);height:28px}
+.rng output{font-weight:700;min-width:84px;text-align:right}
+.act{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-top:12px;font-size:14px;color:var(--mut)}
+.act b{color:var(--ink)}
+.tag{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 6px 0 12px;border-radius:999px;background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc);font-weight:600;border:0;cursor:pointer;font-size:13px}
+.tag span{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 18%,transparent)}
+.linkbtn{border:0;background:none;color:var(--acc);cursor:pointer;padding:6px 2px;font-size:14px;font-weight:600}
+
+/* 圖表篩選 */
+.viz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:10px;margin:12px 0 4px}
+.hint{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--acc);background:color-mix(in srgb,var(--acc) 9%,transparent);border-radius:12px;padding:8px 12px}
+.hint svg{width:18px;height:18px;flex:none}
+.viz[hidden]{display:none}
+.box{background:var(--bg2);border-radius:16px;padding:10px 14px 10px}
+.box h3{margin:0;font-size:15px;font-weight:700;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.box h3 small{font-size:12px;font-weight:500;color:var(--mut)}
+.box h3 .key{margin:0 0 0 auto}
+.box p{display:none}
+.key{display:flex;gap:12px;font-size:12px;color:var(--mut);font-weight:500}
+.key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.cols{display:flex;align-items:stretch;gap:4px;height:118px;overflow-x:auto;padding-top:6px}
+.colb{flex:1 0 36px;display:flex;flex-direction:column;justify-content:flex-end;border:0;background:none;padding:0;cursor:pointer;border-radius:8px}
+.colb .st{display:flex;flex-direction:column-reverse;border-radius:6px 6px 2px 2px;overflow:hidden;transition:filter .15s,transform .15s,opacity .15s}
+.colb .st i{display:block}
+.colb:hover .st{filter:brightness(1.08);transform:translateY(-2px)}
+.colb b{font-size:11px;text-align:center;color:var(--ink);font-weight:700;margin-bottom:3px}
+.colb span{font-size:11px;color:var(--mut);text-align:center;margin-top:3px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.colb[aria-pressed=true] span{color:var(--acc);font-weight:800}
+.colb[aria-pressed=true] .st{box-shadow:0 0 0 3px var(--ink)}
+.dim .colb[aria-pressed=false] .st,.dim .hbb[aria-pressed=false] .t{opacity:.3}
+.hbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 18px}
+@media(max-width:520px){.hbs{grid-template-columns:1fr}}
+.hbb{display:grid;grid-template-columns:92px 1fr 26px;gap:8px;align-items:center;font-size:13px;padding:1px 6px;border:0;background:none;cursor:pointer;border-radius:7px;text-align:left;min-height:23px}
+.hbb:hover{background:var(--card)}
+.hbb[aria-pressed=true]{background:var(--card);box-shadow:inset 0 0 0 2px var(--acc)}
+.hbb .t{height:10px;border-radius:6px;display:flex;overflow:hidden}
+.hbb .t i{display:block;height:100%}
+.hbb em{font-style:normal;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.hm{display:grid;grid-template-columns:84px repeat(5,minmax(0,1fr));gap:3px;font-size:11px;margin-top:6px}
+.hm .h{color:var(--mut);text-align:center;padding-bottom:2px;font-weight:700}
+.hm .r{display:flex;align-items:center;font-weight:700;font-size:12px;white-space:nowrap}
+.hm .r i{width:9px;height:9px;border-radius:50%;margin-right:6px;flex:none}
+.hm button{min-height:21px;border:0;border-radius:6px;cursor:pointer;font-weight:800;font-size:12px;font-variant-numeric:tabular-nums;transition:transform .12s}
+.hm button:hover{transform:scale(1.06)}
+.hm button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.hm button:disabled{cursor:default;opacity:.35;transform:none}
+
+/* 表格 */
+.tblwrap{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 7px;text-align:left;vertical-align:middle}
+td{border-top:1px solid var(--line)}
+th{background:var(--bg2);font-size:12px;color:var(--mut);cursor:pointer;user-select:none;white-space:nowrap;font-weight:700}
+th[aria-sort]{color:var(--acc)}
+th.num,td.num{text-align:right}
+tbody tr:hover td{background:var(--hov)}
+tr.grp td{background:color-mix(in srgb,var(--band) 9%,var(--card));border-top:2px solid var(--band);padding:10px 12px 8px;font-size:13px;color:var(--mut)}
+tr.grp td b{font-size:16px;margin-right:8px;color:var(--band)}
+tr.fsep td{border-top:2px solid color-mix(in srgb,var(--band) 45%,transparent)}
+td.cb{width:34px}
+td.cb input{width:20px;height:20px;accent-color:var(--acc);cursor:pointer}
+.bn{display:flex;align-items:center;gap:7px;font-weight:700}
+.bn i{width:10px;height:10px;border-radius:50%;flex:none}
+.sr{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;margin-top:3px;white-space:nowrap}
+.mdl{font-weight:700;font-size:15px;line-height:1.25}
+td .mdl{min-width:170px}
+.mdl small{display:block;font-weight:500;color:var(--mut);font-size:12px}
+.new{background:linear-gradient(90deg,#ff5a1f,#ec4899);color:#fff;font-weight:800;font-size:10px;padding:2px 6px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-weight:800;font-size:13px;white-space:nowrap}
+.mb{display:inline-flex;flex-direction:column;align-items:flex-end;gap:3px}
+.mb .bar{width:46px;height:5px;border-radius:3px;background:var(--chip);overflow:hidden}
+.mb .bar i{display:block;height:100%;border-radius:3px}
+.mac{font-size:10px;font-weight:800;color:#fff;background:var(--acc2);border-radius:999px;padding:1px 6px;margin-right:4px}
+.ft{display:flex;gap:3px;flex-wrap:nowrap}
+.ft span{font-size:12px;font-weight:800;width:22px;height:22px;display:grid;place-items:center;border-radius:7px;background:var(--chip);color:color-mix(in srgb,var(--mut) 50%,transparent);white-space:nowrap}
+.ft span.y{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.pr{font-weight:800;white-space:nowrap}
+.mut{color:var(--mut)}
+
+/* 卡片 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px;margin-top:12px}
+.gh{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin-top:10px;padding-bottom:6px;border-bottom:2px solid var(--band);font-size:13px;color:var(--mut)}
+.gh b{font-size:17px;color:var(--band)}
+.card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--band);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:9px}
+.card.sel{box-shadow:0 0 0 2px var(--acc)}
+.c1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px}
+.cg div{font-size:12px;color:var(--mut)}
+.cg b{display:block;font-size:15px;color:var(--ink)}
+.cg .bar{height:4px;border-radius:2px;background:var(--chip);margin-top:3px;overflow:hidden}
+.cg .bar i{display:block;height:100%}
+.cf{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.add{margin-left:auto;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:none;cursor:pointer;font-size:13px;font-weight:700}
+.card.sel .add{background:var(--acc);color:#fff;border-color:var(--acc)}
+.more{display:block;margin:18px auto 0;min-height:48px;padding:0 28px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
+.empty{padding:40px 0;text-align:center;color:var(--mut)}
+
+/* 比較 */
+.cmpbar{position:fixed;left:50%;bottom:16px;transform:translate(-50%,160%);z-index:40;background:var(--ink);color:var(--bg);border-radius:18px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 12px 40px rgba(0,0,0,.3);transition:transform .3s cubic-bezier(.2,.8,.2,1);max-width:calc(100vw - 24px)}
+.cmpbar.on{transform:translate(-50%,0)}
+.cmpbar .names{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:50vw}
+.cmpbar button{min-height:40px;border-radius:12px;border:0;padding:0 14px;font-weight:700;cursor:pointer}
+.cmpbar .go{background:var(--acc);color:#fff}
+.cmpbar .clr{background:transparent;color:inherit;opacity:.7}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(8,10,20,.55);display:none;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.sheet{background:var(--bg);width:min(1100px,100%);max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px max(3vw,16px) 28px}
+@media(min-width:800px){.ov{align-items:center}.sheet{border-radius:22px}}
+.sheet header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sheet h2{margin:0;font-size:24px;font-weight:800}
+.cmprow{display:grid;grid-template-columns:110px repeat(var(--n),minmax(0,1fr));gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.cmprow>span:first-child{color:var(--mut);font-size:13px}
+.cmprow .v{font-weight:700}
+.cmprow .v.best{color:var(--ok)}
+.cmprow .bar{height:6px;border-radius:3px;background:var(--chip);margin-top:4px;overflow:hidden}
+.cmprow .bar i{display:block;height:100%;border-radius:3px}
+@media(max-width:600px){.cmprow{grid-template-columns:72px repeat(var(--n),minmax(0,1fr));font-size:13px;gap:6px}}
+
+footer{background:var(--bg2);padding:32px 0 90px;margin-top:40px;font-size:14px;color:var(--mut)}
+footer h3{color:var(--ink);margin:0 0 8px;font-size:16px}
+footer ol{margin:0;padding-left:20px}
+footer li{margin:3px 0}
+.fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="logo"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset=".5" stop-color="#3b82f6"/><stop offset="1" stop-color="#10b981"/></linearGradient></defs><circle cx="15" cy="15" r="13" fill="none" stroke="url(#lg)" stroke-width="3.5"/><circle cx="15" cy="15" r="6.5" fill="var(--ink)"/><circle cx="12.8" cy="12.8" r="1.8" fill="#fff" opacity=".85"/></svg>Sony FE 鏡頭資料庫 <small>by 月月羊</small></div>
+  <div class="sp"></div>
+  <a class="toplink" href="https://docs.google.com/spreadsheets/d/1UW1SsZ180j8JJzsxM9fa47tXQfOjPU1Q25y4lFfQm8w/edit">原始試算表</a>
+  <a class="toplink" href="https://www.instagram.com/moon.sheep.studio/">IG</a>
+  <button class="ibtn" id="theme" aria-label="切換亮暗模式" title="切換亮暗模式">
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+  </button>
+</div></header>
+
+<main id="list">
+  <div class="wrap intro">
+    <h1>找鏡頭</h1>
+    <div class="kp" id="kp"></div>
+  </div>
+
+  <div class="filters"><div class="wrap">
+    <div class="frow">
+      <div class="seg" id="cat" role="group" aria-label="類別">
+        <button data-v="all" aria-pressed="true">全部</button>
+        <button data-v="P" aria-pressed="false">定焦 AF</button>
+        <button data-v="Z" aria-pressed="false">變焦 AF</button>
+        <button data-v="M" aria-pressed="false">手動鏡</button>
+      </div>
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="搜尋型號或廠牌，例如 85 GM、Sigma DN" aria-label="搜尋"></label>
+      <button class="fbtn" id="ftoggle" aria-expanded="false">更多篩選 <span class="n" id="fcount" hidden>0</span></button>
+      <button class="fbtn" id="vtoggle" aria-expanded="true">圖表篩選</button>
+      <select class="fbtn" id="sort" aria-label="排序">
+        <option value="focal">依焦段</option>
+        <option value="new">最新發表</option>
+        <option value="light">最輕</option>
+        <option value="cheap">最便宜</option>
+        <option value="pricey">最貴</option>
+        <option value="bright">光圈最大</option>
+        <option value="brand">依廠牌</option>
+      </select>
+      <div class="seg" id="view" role="group" aria-label="檢視">
+        <button data-v="table" aria-pressed="true">表格</button>
+        <button data-v="card" aria-pressed="false">卡片</button>
+      </div>
+    </div>
+    <div class="panel" id="panel">
+      <div class="fg"><h4>焦段</h4><div class="chips" id="fFocal"></div></div>
+      <div class="fg"><h4>最大光圈</h4><div class="chips" id="fAp"></div></div>
+      <div class="fg"><h4>上市價（新台幣）</h4><div class="chips" id="fPrice"></div></div>
+      <div class="fg"><h4>重量上限</h4><div class="rng"><input type="range" id="wmax" min="0" max="11" step="1" value="11" aria-label="重量上限"><output id="wout">不限</output></div></div>
+      <div class="fg"><h4>功能（手動鏡不適用）</h4><div class="chips" id="fFeat"></div></div>
+      <div class="fg"><h4>發表時間</h4><div class="chips" id="fAge"></div></div>
+      <div class="fg" style="grid-column:1/-1"><h4>廠牌</h4><div class="chips" id="fBrand"></div></div>
+    </div>
+  </div></div>
+
+  <div class="wrap">
+    <div class="viz" id="viz">
+      <div class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 4v9.5l-2.2-2.1a1.6 1.6 0 0 0-2.3 2.2L9 18.5c1 1 2.2 1.5 3.6 1.5H14a5 5 0 0 0 5-5v-4.5a1.5 1.5 0 0 0-3 0V10a1.5 1.5 0 0 0-3 0v-.5a1.5 1.5 0 0 0-3 0V4a1.5 1.5 0 0 0-3 0z"/></svg>點下面任何一根長條、格子或廠牌，就會直接篩選鏡頭列表，再點一次取消。圖表只統計自動對焦鏡。</div>
+      <div class="box"><h3>每年發表數量<span class="key"><span><i style="background:var(--acc)"></i>定焦</span><span><i style="background:var(--acc2)"></i>變焦</span></span></h3><div class="cols" id="yearChart"></div></div>
+      <div class="box"><h3>焦段 × 光圈<small>變焦鏡涵蓋的焦段都算</small></h3><div class="hm" id="heat"></div></div>
+      <div class="box"><h3>廠牌<small>深色定焦、淺色變焦，可多選</small></h3><div class="hbs" id="brandChart"></div></div>
+      <div class="box"><h3>上市價分布<small>新台幣</small></h3><div class="cols" id="priceChart"></div></div>
+    </div>
+    <div class="act" id="act"></div>
+    <div id="out"></div>
+  </div>
+</main>
+
+<footer><div class="wrap fcols">
+  <div>
+    <h3>說明</h3>
+    <ol>
+      <li>只收錄全幅鏡頭，不含 E 接環 APS-C 鏡。定焦與變焦只收自動對焦鏡，手動鏡另列。</li>
+      <li>部分內容參考網路資訊後編修，鏡頭型號的名稱順序為了閱讀方便有調整。</li>
+      <li>中國與韓國廠牌的資訊較難查詢，準確性可能較低。</li>
+      <li>市場價格變動快，只列上市價（新台幣）作參考。</li>
+      <li>如有疏漏或錯誤，歡迎到原始試算表留言告知。</li>
+      <li>樣式與彙整為個人維護，轉載請附網址，請勿商業使用。</li>
+    </ol>
+  </div>
+  <div>
+    <h3>資料來源</h3>
+    <p id="srcnote" style="margin:0 0 8px"></p>
+    <p style="margin:0 0 6px"><a href="https://docs.google.com/spreadsheets/d/1UW1SsZ180j8JJzsxM9fa47tXQfOjPU1Q25y4lFfQm8w/edit">原始 Google 試算表</a>・<a href="https://www.dcfever.com/lens/database.php">DC Fever</a>・<a href="https://docs.google.com/spreadsheets/d/1A2Ul2zFpMF-0EOiYRi9T1HfMe50Nk6z1Sx2qJhhwO3A/edit">Phillip Reeve</a></p>
+    <p style="margin:0">IG 歡迎追蹤 <a href="https://www.instagram.com/moon.sheep.studio/">instagram.com/moon.sheep.studio</a></p>
+  </div>
+</div></footer>
+
+<div class="cmpbar" id="cmpbar" aria-live="polite"><span class="names" id="cmpnames"></span><button class="go" id="cmpgo">比較</button><button class="clr" id="cmpclr">清除</button></div>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="cmpTitle"><div class="sheet"><header><h2 id="cmpTitle">並排比較</h2><div class="sp"></div><button class="ibtn" id="cmpx" aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header><div id="cmp"></div></div></div>
+
+<script>
+const SNAP_DATE='2026/12/18';
+const RAW_P=`7Artisans|MAX|10mm F2.5 AF MAX|x|94|76|504|15||0111|2026/08|14254
+Laowa||10mm F2.8 C&D-Dreamer|77|70.8|82|420|12|0.24|0000|2023/12|26000
+Laowa||12mm F2.8 Lite Zero-D FF|72|78.6|77.2|377|14|0.21|0000|2025/06|24700
+Brightin Star||12mm F2.8 AF|34|96.9|70|550|24||0111|2026/04|26100
+Sigma|DN|14mm F1.4 DG DN Art|x|151.9|101.4|1160|30|0.08|0111|2023/06|50000
+Sigma||14mm F1.8 DG HSM Art|x|126|95.4|1170|27|0.10|0100|2018/02|42800
+Sony|GM|14mm F1.8 GM|x|99.8|83|460|25|0.10|0111|2021/04|40980
+Samyang||14mm F2.8 AF|x|97.5|85.5|505|20|0.12|0000|2016/08|18000
+Viltrox|Air|14mm F4.0 AF Air|58|56|65|170|13|0.23|0000|2025/09|5250
+Sigma|DN|15mm F1.4 DG DN Fisheye Art|x|157.9|104|1360|39|0.06|0111|2024/02|64880
+Sirui|Aurora|15mm F1.6 AF Aurora|77|106.4|82|542|30|0.08|0011|2026/09|
+Sony|G|16mm F1.8 G|67|75|73.5|304|13|0.30|0011|2025/02|25980
+Viltrox||16mm F1.8 AF LED|77|103|85|560|27|0.11|0000|2023/05|18990
+Samyang||16mm F2.8 P FE|62|70.5|69.8|207|12|0.33|0100|2025/07|12990
+Sigma|DN|17mm F4.0 DG DN C|55|64|50.8|220|12|0.28|0000|2023/02|17900
+Samyang||18mm F2.8 AF|58|60.5|63.5|170|25|0.09|0000|2019/08|10000
+Zeiss|Batis|18mm F2.8|77|100|80|330|35|0.11|0100|2016/04|39500
+Yongnuo||18mm F2.8 S DF VCM|58|85|66|375|20|0.15|0000|2026/03|
+Sigma|DN|20mm F1.4 DG DN Art|82|111.2|87.8|635|23|0.16|0111|2022/08|28900
+Sigma||20mm F1.4 DG HSM Art|x|129.8|90.7|950|28|0.14|0100|2018/02|28900
+Sony|G|20mm F1.8 G|67|84.7|73.5|373|18|0.22|0111|2020/02|27980
+Samyang|V-AF|20mm T1.9 V-AF|x|72.2|76.9|296|19|0.17|0111|2024/05|21200
+Sigma|DN|20mm F2.0 DG DN C|62|74.4|70|370|22|0.15|0000|2022/01|17900
+Tokina||20mm F2.0 AF FiRIN|62|81.5|73.4|464|28|0.10|0000|2018/02|28900
+Sirui|Swift|20mm F2.4 AF Swift|58|62.3|69.5|207|20|0.14|0011|2026/10|
+Viltrox||20mm F2.8 AF Air|52|59.5|65|157|19|0.17|0000|2023/10|4800
+Tamron||20mm F2.8 Di III OSD F050|67|64|73|220|11|0.50|0100|2020/02|10000
+Sigma|DN|24mm F1.4 DG DN Art|72|95.5|75.7|520|25|0.14|0111|2022/08|24900
+Sigma||24mm F1.4 DG HSM Art|77|90.2|85|665|25|0.19|0100|2018/02|27600
+Sony|GM|24mm F1.4 GM|67|92.4|75.4|445|24|0.17|0111|2018/09|44980
+Meike|MIX|24mm F1.4 AF MIX|72|107|79|556|28|0.10|0111|2025/08|18698
+Sirui|Aurora|24mm F1.4 AF Aurora|62|106.6|76|550|26|0.15|0011|2026/09/17|
+7Artisans||24mm F1.8 AF|62|92|72|424|32|0.09|0010|2025/04|9900
+Brightin Star||24mm F1.8 AF|62|90|75|448|32||0001|2025/12|10476
+Samyang||24mm F1.8 AF|58|72|65|230|19|0.21|0011|2021/05|15000
+Viltrox||24mm F1.8 AF STM|55|85|70|340|30|0.10|0000|2020/12|11800
+Rollei|VAF|24mm F1.8 FE|62|92|80|477|32|0.10|0011|2026/01|12840
+Samyang|V-AF|24mm T1.9 V-AF|58|72.2|72.1|280|19|0.17|0111|2022/10|21900
+Sigma|DN|24mm F2.0 DG DN C|62|74|70|365|25|0.15|0010|2021/08|19170
+Sony|G|24mm F2.8 G|49|45|68|162|18|0.19|0111|2021/03|18980
+Samyang||24mm F2.8 AF|49|37|61.8|93|24|0.13|0000|2018/06|11000
+Tamron||24mm F2.8 Di III OSD F051|67|64|73|215|12|0.50|0100|2019/10|10000
+Sigma|DN|24mm F3.5 DG DN C|55|48.8|64|225|11|0.50|0010|2020/12|16470
+Kase||24mm F3.8 AF|x|16|60|60|30|0.10|0000|2026/07|3740
+TTArtisan|mini|24mm F3.8 AF mini|x|16|60|57|30||0000|2026/10|
+Zeiss|Batis|25mm F2.0|67|78|78|335|20|0.19|0100|2015/04|33500
+Viltrox|EVO|26mm F2.8 AF EVO|43|23.8|66|130|20|0.20|0110|2026/07|6950
+Sigma||28mm F1.4 DG HSM Art|77|107.7|82.8|865|28|0.18|0100|2019/09|35500
+Viltrox||28mm F1.8 AF STM|55|88.2|70|367|37|0.10|0000|2023/05|12000
+Sony||28mm F2.0|49|60|64|200|29|0.13|0100|2015/03|12980
+Viltrox||28mm F4.5 AF Chip|x|15.3|60.3|60|32|0.11|0000|2025/02|2480
+TTArtisan||32mm F2.8 AF|27|50|63|196|50||0000|2021/09|4698
+Sigma|DN|35mm F1.2 DG DN Art|82|136|88|1090|30|0.20|0111|2019/07|43500
+Sigma|DN|35mm F1.2 DG DN Art II|72|111.4|81|755|28|0.19|0111|2025/09|49880
+Viltrox|LAB|35mm F1.2 AF LAB|77|121.8|89.2|920|34|0.10|0111|2025/04|24988
+Viltrox|LAB|35mm F1.2 AF LAB N|77|121.8|89.2|910|34|0.17|0000|2026/04|
+Sigma|DN|35mm F1.4 DG DN Art|67|111.5|75.5|645|30|0.18|0011|2021/04|27000
+Sigma|DN|35mm F1.4 DG Art II|67|96|73|525|28|0.19|0011|2026/02|33000
+Sigma||35mm F1.4 DG HSM Art|67|120|77|755|30|0.19|0000|2018/02|20900
+Sony|GM|35mm F1.4 GM|67|96|76|524|27|0.26|0111|2021/01|44980
+Sony|ZA|35mm F1.4 ZA|72|112|78.5|630|30|0.18|0110|2015/03|30980
+Samyang||35mm F1.4 AF|67|115|75.9|645|30|0.17|0100|2017/10|20900
+Samyang||35mm F1.4 AF II|67|115|75|659|29|0.18|0111|2022/04|22200
+Samyang||35mm F1.4 AF P|67|99.2|75|470|30|0.17|0110|2024/12|22200
+Viltrox|Pro|35mm F1.4 AF Pro|77|111|84.5|760|30|0.18|0111|2026/10/29|
+Sirui|Aurora|35mm F1.4 AF Aurora|62|102.9|76|490|35|0.14|0111|2025/09|19500
+7Artisans||35mm F1.8 AF|62|94|72|426|40|0.12|0111|2025/09|9000
+Brightin Star||35mm F1.8 AF|62|88|75|420|40|0.13|0011|2025/09|7936
+Sony||35mm F1.8|55|73|65.6|280|22|0.24|0101|2019/08|18980
+Samyang||35mm F1.8 AF|58|63.5|73|210|29|0.17|0010|2020/09|12000
+Samyang||35mm F1.8 P FE|62|71.5|69.8|216|27|0.19|0100|2026/03|14000
+Viltrox||35mm F1.8 AF|55|88.2|70|340|40|0.10|0000|2020/12|10800
+Viltrox|EVO|35mm F1.8 AF EVO APO|58|76|69|355|34|0.15|0111|2026/04|9150
+Meike|Pro|35mm F1.8 AF Pro|58|93|74|400|35|0.13|0110|2025/07|12032
+Rollei|VAF|35mm F1.8 FE|62|93|80|476|40|0.11|0011|2026/01|12840
+Samyang|V-AF|35mm T1.9 V-AF|58|72.2|72.1|280|29|0.17|0111|2022/10|20700
+Sigma|DN|35mm F2.0 DG DN C|58|67.4|70|325|27|0.18|0010|2020/12|19170
+Yongnuo||35mm F2.0 S DF DSM|52|72|67|295|35|0.13|0000|2020/07|6000
+Meike||35mm F2.0 AF|58|91|73|298|45|0.09|0000|2024/09|6349
+Blazar|Talon AF|35mm T2.1 Talon 1.5X|77|118|80|675|37||0000|2026/02|35048
+SG-image||35mm F2.2 AF|52|36.2|69|163|35|0.13|0000|2026/03|4590
+SG-image|CE|35mm F2.2 AF CE|52|37|69|173|35|0.13|0000|2026/09|
+Laowa|Acris|35mm F2.8 Acris Macro APO|72|114|79|560|18|1.00|0100|2026/10|
+Sony|ZA|35mm F2.8 ZA|49|36.5|61.5|120|35|0.12|0100|2013/10|23980
+Samyang||35mm F2.8 AF|49|33|61.8|108|35|0.12|0000|2017/06|10580
+Tamron||35mm F2.8 Di III OSD F053|67|64|73|210|30|0.50|0100|2019/10|10000
+Sigma||40mm F1.4 DG HSM Art|82|131|87.8|1200|40|0.15|0100|2019/09|35500
+Zeiss|Batis|40mm F2.0 CF|67|93|78|361|24|0.30|0100|2018/10|38000
+TTArtisan||40mm F2.0 AF|52|43|59|171|40|0.13|0010|2025/08|4280
+Sirui|Swift|40mm F2.2 AF Swift|58|62.3|69.4|210|40|0.14|0011|2026/10/29|
+7Artisans|LITE|40mm F2.5 AF LITE|46|40|63|90|40|0.13|0011|2026/02|5048
+Sony|G|40mm F2.5 G|49|45|68|173|25|0.23|0111|2021/03|18980
+Viltrox||40mm F2.5 AF Air|52|55.9|68|180|34|0.14|0000|2024/08|4150
+Samyang||45mm F1.8 AF|49|56.1|61.8|162|45|0.12|0000|2019/05|13000
+Samyang|V-AF|45mm T1.9 V-AF|58|72.2|72.1|280|29|0.17|0111|2023/05|20999
+Sigma|DN|45mm F2.8 DG DN C|55|46|64|215|24|0.25|0110|2019/07|16200
+Sigma|DN|50mm F1.2 DG DN Art|72|110|81|740|40|0.16|0111|2024/03|46980
+Sony|GM|50mm F1.2 GM|72|108|87|778|40|0.17|0111|2021/03|59980
+SongRaw|Moonlit|50mm F1.2 AF Moonlit|72|129|90|900|52|0.13|0111|2025/04|31714
+Sigma|DN|50mm F1.4 DG DN Art|72|111.5|78.2|660|45|0.15|0100|2023/02|27800
+Sigma||50mm F1.4 DG HSM Art|77|99.9|85.4|815|40|0.18|0100|2018/02|24900
+Sigma|CL|50mm F1.4 CL DG C|52|56|64.7|375|45|0.15|0110|2026/10|
+Sony|GM|50mm F1.4 GM|67|96|80.6|516|41|0.16|0111|2023/02|41980
+Sony|ZA|50mm F1.4 ZA|72|108|83.5|778|45|0.15|0110|2016/07|52980
+Samyang||50mm F1.4 AF|67|97.7|73.5|585|45|0.15|0000|2016/05|19980
+Samyang||50mm F1.4 AF II|72|88.9|80.1|420|40|0.16|0011|2021/11|21000
+Viltrox|Pro|50mm F1.4 Pro|72|111|84.5|800|45|0.15|0111|2025/10|13200
+7Artisans||50mm F1.8 AF|62|88.2|70|421|50|0.14|0010|2023/12|6000
+Sony||50mm F1.8 AF|49|59.5|68.6|186|45|0.14|0100|2016/03|7480
+Viltrox||50mm F1.8 AF|55|88.2|70|350|50|0.10|0000|2020/12|9400
+Yongnuo||50mm F1.8 S DF DSM|58|85|68|395|45|0.15|0000|2021/11|8600
+Meike||50mm F1.8 AF|58|73|73|382|63|0.10|0000|2024/03|6290
+TTArtisan|Neo|50mm F1.8 AF Neo|52|51|60|167|48||0000|2026/04|2825
+Sirui|Astra|50mm T1.8 1.33x|67|131|72|620|50|0.14|0111|2025/11|24000
+Sigma|DN|50mm F2.0 DG DN C|58|70|70|345|45|0.14|0000|2023/02|19800
+Viltrox||50mm F2.0 AF Air|58|56.5|65|205|51|0.11|0000|2025/04|5250
+Blazar|Talon AF|50mm T2.1 Talon 1.5X|77|119.6|80|664|65||0000|2026/02|35048
+Sony|G|50mm F2.5 G|49|45|68|174|31|0.21|0111|2021/03|18980
+Sony||50mm F2.8 Marcro|55|71|70.8|236|16|1.00|0101|2016/09|14980
+Sony|ZA|55mm F1.8 ZA|49|70.5|64.4|281|50|0.14|0101|2013/10|29980
+Viltrox|EVO|55mm F1.8 AF EVO APO|58|76|69|365|43|0.16|0111|2026/04|8690
+Meike|Pro|55mm F1.8 AF Pro|58|97|74|364|55|0.12|0110|2024/10|10476
+SG-image||55mm F1.8 AF|58|78|69|365|50||0000|2024/07|5400
+Sigma|DN|65mm F2.0 DG DN C|62|74.7|72|405|55|0.15|0010|2020/12|20970
+Sigma||70mm F2.8 DG Macro Art|49|105.8|70.8|515|26|1.00|0100|2018/02|15900
+Samyang||75mm F1.8 AF|58|69|65|230|69|0.13|0010|2020/04|13800
+Sirui|Astra|75mm T1.8 1.33x|67|131|72|650|60|0.17|0111|2025/11|24000
+Samyang|V-AF|75mm T1.9 V-AF|58|72.2|72.1|280|69|0.17|0111|2022/09|19900
+TTArtisan||75mm F2.0 AF|62|74|67|328|75|0.13|0010|2024/09|5880
+Sigma|DN|85mm F1.2 DG Art|82|121.7|87.2|905|84|0.11|0111|2026/09|52880
+SongRaw|Moonlit|85mm F1.2 AF Moonlit|86|139|106|1500|85|0.13|0010|2025/09|41238
+SongRaw|MS|85mm F1.2 AF MS|86|||1120|85|0.13|0000|2026/06|18068
+Sigma|DN|85mm F1.4 DG DN Art|77|94.1|82.8|630|85|0.12|0111|2020/08|31000
+Sigma||85mm F1.4 DG HSM Art|86|126.2|94.7|1130|85|0.12|0100|2018/02|29900
+Sony|GM|85mm F1.4 GM|77|107.5|89.5|820|80|0.12|0111|2016/03|49980
+Sony|GM|85mm F1.4 GM II|77|107|85|642|80|0.12|0111|2024/08|56980
+Samyang||85mm F1.4 AF|77|99.5|88|568|90|0.11|0000|2018/06|21000
+Samyang||85mm F1.4 AF II|72|99.5|83.4|509|85|0.12|0011|2022/07|24999
+Viltrox|Pro|85mm F1.4 Pro|77|108.5|84.5|800|79|0.13|0111|2025/06|14300
+Meike||85mm F1.4 AF STM|77|114|87|750|98|0.11|0011|2023/09|15000
+Meike|MIX|85mm F1.4 AF MIX II|77|110|85|650|81|0.13|0010|2026/05|18064
+Kase||85mm F1.4 AF|72|99|82|580|70|0.16|0011|2025/06|15872
+Sirui|Aurora|85mm F1.4 AF Aurora|67|102|80.3|540|85|0.11|0111|2024/10|19500
+Brightin Star||85mm F1.8 AF|62|89|79|510|80|0.13|0111|2025/05|9492
+Sony||85mm F1.8|67|82|78|371|80|0.13|0101|2017/02|16980
+Samyang||85mm F1.8 P FE|62|71.5|69.8|272|80|0.12|0100|2025/07|13990
+Viltrox||85mm F1.8 AF STM|72|92|80|626|80|0.13|0100|2018/09|10800
+Viltrox||85mm F1.8 AF STM II|72|92|80|484|80|0.13|0100|2020/07|10800
+Zeiss|Batis|85mm F1.8|67|92|78|475|71|0.13|1100|2015/04|32500
+Yongnuo||85mm F1.8 S DF DSM|58|88|67|346|80|0.13|0000|2020/07|9899
+Tokina||85mm F1.8 FE ATX-M|72|93|80|645|80|0.13|0000|2020/04|15000
+Meike||85mm F1.8 STM|67|79.5|79.5|386|85|0.13|0000|2018/04|6378
+Meike|Pro|85mm F1.8 AF Pro|62|95|76|389|85|0.11|0110|2024/11|10794
+Meike|SE|85mm F1.8 AF SE Mark II|62|100.2|76|369|65||0000|2025/11|7270
+Rollei|VAF|85mm F1.8 FE|62|96|80|477|85|0.12|0011|2025/06|12840
+TTArtisan|Neo|85mm F1.8 AF Neo|62|90.5|70|332|80|0.14|0000|2026/06|3150
+AstrHori||85mm F1.8 AF|72|93.5|80|626|79|0.14|0000|2022/12|8762
+AstrHori||85mm F1.8 AF II|62|96|72|441|80|0.14|0000|2025/10|10444
+Viltrox|EVO|85mm F2.0 EVO|58|72|69|340|74|0.14|0111|2025/10|8500
+Sigma|DN|90mm F2.8 DG DN C|55|64|59.7|295|50|0.20|0010|2021/08|19170
+Sony|G|90mm F2.8 G Macro OSS|62|130.5|79|602|28|1.00|1111|2015/03|28980
+Tamron||90mm F2.8 Di III Macro VXD|67|126.5|79.2|630|23|1.00|0100|2024/09|21000
+Sirui|Astra|100mm T1.8 1.33x|67|135.3|72|700|70|0.13|0111|2025/11|24000
+Samyang|V-AF|100mm T2.3 V-AF|58|85.3|72.2|280|70|0.17|0111|2023/12|23200
+Sony|GM|100mm F2.8 GM OSS STF|72|118.1|85.2|700|57|0.25|1111|2017/02|44980
+Sony|GM|100mm F2.8 GM OSS Marco|67|147.9|81.4|646|26|1.40|1111|2025/10|41980
+Tokina||100mm F2.8 FE Macro FiRIN|55|123|74|570|30|1.00|0000|2019/04|19800
+Sigma||105mm F1.4 DG HSM Art|105|131.5|115.9|1645|100|0.12|0100|2018/02|45900
+Sigma|DN|105mm F2.8 DG DN Macro Art|62|134|74|710|30|1.00|0111|2020/10|23900
+Sigma|DN|135mm F1.4 DG DN Art|105|135.5|111.7|1430|110|0.12|0111|2025/09|58000
+7Artisans|MAX|135mm F1.8 AF MAX|82|130|91.2|1014|68|0.25|0111|2026/07|25000
+Sigma||135mm F1.8 DG HSM Art|82|114.9|91.4|1130|88|0.20|0100|2018/02|33900
+Sony|GM|135mm F1.8 GM|82|127|89.5|950|70|0.25|0111|2019/02|52980
+Samyang||135mm F1.8 AF|82|129.6|93.4|772|69|0.24|0111|2022/01|32800
+Viltrox|LAB|135mm F1.8 AF LAB|82|145.7|93|1235|72|0.25|0111|2024/10|25200
+Zeiss|Batis|135mm F2.8 APO|67|120|81|614|87|0.19|1100|2017/04|52500
+Kase|REFLEX|150mm F5.6 AF REFLEX|67|105|82|529|150||0000|2026/03|20000
+Laowa||180mm F4.5 CA-Dreamer Macro|62|134.4|67.6|521|300|1.50|0010|2025/09|14000
+Laowa||200mm F2.0 C-Dreamer|43|174.8|118|1760|150|0.15|0111|2025/10|62000
+Sigma|DN|200mm F2.0 DG OS Sports|105|203|118.9|1800|170|0.13|1111|2025/08|99800
+Sony|GM|300mm F2.8 GM OSS|41|265|124|1470|200|0.16|1111|2023/11|174980
+Sony|GM|400mm F2.8 GM OSS|41|359|158.1|2895|270|0.16|1111|2018/06|359980
+Sony|GM|400mm F4.5 GM OSS|95|242|108|994|250|0.18|1111|2026/09|82980
+Sigma|DN|500mm F5.6 DG DN OS Sport|95|236.6|107.6|1365|320|0.17|0111|2024/02|97880
+Sony|GM|600mm F4.0 GM OSS|41|449|163.6|3040|450|0.14|1111|2019/06|419980
+Sony|GM|600mm F6.3 GM OSS|95|263|108|995|250|0.25|1111|2026/09|115980`;
+const RAW_Z=`Sony|G|8-14mm F3.5 Fisheye G|x|82.8|63.1|314|15|0.22|0111|2026/09|44980|1
+Tamron||12-20mm F2.8 Di III VXD A084|x|119.3|90|570|18|0.17|0100|2026/07|55900|1
+Sony|GM|12-24mm F2.8 GM|x|137|97.6|847|28|0.14|0111|2020/07|85980|1
+Sony|G|12-24mm F4 G|x|117.4|87|565|28|0.14|0101|2017/05|51980|1
+Samyang||14-24mm F2.8 AF|77|88.8|84|445|18|0.26|0001|2025/05|42990|1
+Sigma|DN|14-24mm F2.8 DG DN Art|x|131|85|795|28|0.14|0111|2019/09|43500|1
+Sony|G|16-25mm F2.8 G|67|91.4|74.8|409|17|0.23|0111|2024/04|38980|1
+Sigma|DN|16-28mm F2.8 DG DN C|72|100.6|77.2|450|25|0.18|0000|2022/06|27800|1
+Tamron||16-30mm F2.8 Di III VXD G2 A064|67|101.8|74.8|440|19|0.19|0010|2025/07|29900|1
+Sony|GM|16-35mm F2.8 GM|82|121.6|88.5|680|28|0.19|0111|2017/05|67980|1
+Sony|GM|16-35mm F2.8 GM II|82|111.5|87.8|547|22|0.32|0111|2023/08|69980|1
+Sony|G|16-35mm T3.1 G|x|146.6|118.4|1390|28|0.19|0100|2019/09|179980|1
+Sony|ZA|16-35mm F4 ZA OSS|72|98.5|78|518|28|0.19|1100|2014/09|36980|1
+Sony|G|16-35mm F4 G PZ|72|88.1|80.5|353|20|0.23|0111|2022/03|36980|1
+Tamron||17-28mm F2.8 Di III RXD A046|67|99|73|420|19|0.19|0100|2019/02|29200|1
+Tamron||17-50mm F4 Di III RXD A068|67|114.4|74.8|460|19|0.26|0000|2023/09|24800|2
+Tamron||20-40mm F2.8 Di III VXD A062|67|86.5|74.7|365|17|0.26|0000|2022/08|24800|2
+Sigma|DN|20-60mm F2.8-4 DG C|67|88|72.2|375|15.8|0.43|0100|2026/09|26880|2
+Sony|G|20-70mm F4 G|72|99|73|470|25|0.39|0111|2023/01|33980|2
+Sigma|DN|20-200mm F3.5-6.3 DG C|72|115.5|77.2|550|16.5|0.50|0110|2025/09|29800|6
+Sony|G|24-50mm F2.8 G|67|92.3|74.8|440|19|0.30|0111|2024/02|35000|3
+Thypoch||24-50mm F2.8 AF|67|92.9|73.6|432|30|0.22|0100|2026/05|19740|3
+Samyang||24-60mm F2.8 AF|72|102|78|494|18|0.27|0101|2025/09|23900|3
+Samyang||24-70mm F2.8 AF|82|128.5|88|1027|95|0.27|0100|2021/10|23500|3
+Sigma|DN|24-70mm F2.8 DG DN Art|82|124.9|87.8|830|18|0.34|0100|2019/11|33900|3
+Sigma|DN|24-70mm F2.8 DG DN Art II|82|122.2|87.8|735|17|0.37|0111|2024/05|39880|3
+Sony|GM|24-70mm F2.8 GM|82|136|87.6|886|38|0.24|0111|2016/03|61980|3
+Sony|GM|24-70mm F2.8 GM II|82|119.9|87.8|695|21|0.32|0111|2022/04|55980|3
+Sony|ZA|24-70mm F4 ZA OSS|67|94.5|73|426|40|0.20|1101|2013/10|28980|3
+Sony|G|24-105mm F4 G|77|113.3|83.4|663|38|0.31|1111|2017/10|41980|3
+Sony||24-240mm F3.5-6.3 OSS|72|118.5|80.5|780|50|0.27|1100|2015/03|29980|6
+Tamron||25-200mm F2.8-5.6 G2 VXD A075|67|121.5|76.2|575|16|0.53|0101|2025/10|27500|6
+Sigma|DN|28-45mm F1.8 DG DN Art|82|153.4|87.8|950|30|0.25|0111|2024/06|45880|3
+Sigma|AF Cine|28-45mm T2 FF|82|153.3|96|1200|30|0.25|0010|2025/06|108397|3
+Sony||28-60mm F4-5.6|41|45|64|167|30|0.16|0100|2020/09|9000|3
+Sony|GM|28-70mm F2.0 GM|86|92.9|139.8|918|38|0.23|0111|2024/11|92980|3
+Sigma|DN|28-70mm F2.8 DG DN C|67|101.5|72.2|470|19|0.30|0000|2021/02|23500|3
+Sony||28-70mm F3.5-5.6 OSS|55|83|72.5|295|30|0.19|1100|2013/10|14980|3
+Sony||28-70mm F3.5-5.6 OSS II|55|83|72.5|293|30|0.19|1100|2025/12|12980|3
+Tamron||28-75mm F2.8 Di III RXD A036|67|117.8|73|550|19|0.34|0100|2018/04|26000|3
+Tamron||28-75mm F2.8 Di III VXD A063 G2|67|117.6|75.8|540|18|0.37|0101|2021/10|23500|3
+Sigma|DN|28-105mm F2.8 DG DN Art|82|157.9|87.8|990|40|0.32|0111|2024/09|52600|3
+Sigma|AF Cine|28-105mm T3 FF|82|159.9|96|1300|40|0.32|0010|2026/02|108397|3
+Samyang||28-135mm F2.8 AF|82||88|854|||0100|2026/09||4
+Sony|G|28-135mm F4 G OSS PZ|95|162.5|105|1215|40|0.15|1111|2014/09|74980|4
+Tamron||28-200mm F2.8-5.6 Di III RXD A071|67|117|74|575|19|0.32|0100|2020/06|20800|6
+Tamron||28-300mm F4.0-7.1 Di III VXD A074|67|126|77|610|19|0.36|1001|2024/07|29800|6
+Tamron||35-100mm F2.8 Di III VXD A078|67|119.2|80.6|565|22|0.30|0011|2026/02|34000|3
+Samyang||35-150mm F2.0-2.8 AF|82|157.4|92.8|1224|35|0.18|0101|2023/04|34600|4
+Tamron||35-150mm F2.0-2.8 Di III VXD A058|82|158|89.2|1165|33|0.18|0101|2021/10|45800|4
+Sony|GM|50-150mm F2.0 GM|95|200|102.8|1340|40|0.50|0111|2025/04|116980|4
+Tamron||50-300mm F4.5-6.3 Di III VC VXD A069|67|150|80|665|22|0.50|1100|2024/06|26800|4
+Tamron||50-400mm F4.5-6.3 Di III VC VXD A067|67|183.4|88.5|1155|25|0.50|1001|2022/08|40800|4
+Samyang||60-180mm F2.8 AF|77|149|86.7|730|35|0.26|0100|2026/06|36755|5
+Sigma|DN|60-600mm F4.5-6.3 DG DN OS Sport|105|268.9|120.4|2700|60|0.30|1101|2023/01|64900|5
+Tamron||70-180mm F2.8 Di III VXD A056|67|149|81|810|85|0.22|0100|2019/10|35800|5
+Tamron||70-180mm F2.8 Di III VXD A065 G2|67|156.5|83|855|30|0.38|1100|2023/09|41000|5
+Sigma|DN|70-200mm F2.8 DG DN Sport|77|207|90.6|1335|65|0.19|1101|2023/11|49800|5
+Sony|GM|70-200mm F2.8 GM OSS|77|200|88|1480|96|0.25|1111|2016/02|76980|5
+Sony|GM|70-200mm F2.8 GM OSS II|77|200|88|1045|40|0.30|1111|2021/12|76980|5
+Sony|G|70-200mm F4 G OSS|72|175|80|840|100|0.13|1111|2013/10|42980|5
+Sony|G|70-200mm F4 G OSS II|72|149|82|749|26|0.50|1111|2023/07|47980|5
+Sony|G|70-300mm F4.5-5.6 G OSS|72|143.5|84|854|90|0.31|1111|2016/03|35980|5
+Tamron||70-300mm F4.5-6.3 Di III RXD A047|67|148|77|545|80|0.20|0100|2020/09|13600|5
+Sony|GM|100-400mm F4.5 GM OSS|95|328|119.8|1840|64|0.25|1111|2026/05|129980|5
+Sony|GM|100-400mm F4.5-5.6 GM OSS|77|205|93.9|1395|98|0.35|1111|2017/04|75980|5
+Sigma|DN|100-400mm F5-6.3 DG DN OS C|67|199.2|86|1140|112|0.24|1100|2020/06|27800|5
+Sony||100-400mm F5.6-8 OSS|67|164.5|78.2|654|86|0.41|1101|2026/08|24980|5
+Tamron||150-500mm F5-6.7 Di III VC VXD|82|209.6|93|1725|60|0.32|1101|2021/04|36800|5
+Sigma|DN|150-600mm F5-6.3 DG DN OS|95|263.6|109.4|2100|58|0.34|1101|2021/08|39900|5
+Sony|G|200-600mm F5.6-6.3 G OSS|95|318|111.5|2115|240|0.20|1111|2019/06|57980|5
+Sigma|DN|300-600mm F4.0 DG DN OS Sport|67|467|167|3970|280|0.17|1111|2025/02|208000|5
+Sony|G|400-800mm F6.3-8.0 G OSS|105|346|119.8|2470|170|0.23|1111|2025/02|85980|5`;
+const RAW_M=`AstrHori||6mm F2.8 Fisheye|x|52|69|340|8|0.10|2025/08|13037
+7Artisans||9mm F5.6|x|86|70|463|20|0.07|2023/10|15206
+Brightin Star||9mm F5.6|34|87.8|64|424|20|0.07|2023/10|12063
+Laowa|W-Dreamer|9mm F5.6|x|62.4|66|350|12|0.21|2020/07|25365
+7Artisans||10mm F2.8 II Fisheye|x|95|75|570|17|0.10|2024/11|8825
+Voigtlander||10mm F5.6|x|67.4|68.5|375|30|0.07|2016/03|34889
+Brightin Star||11mm F2.8 II Fisheye|x|83|71|550|17||2026/04|8571
+TTArtisan||11mm F2.8|x|82|62|439|17|0.13|2019/12|6984
+Irix|Cine|11mm T4.3 Cine|x|131|95|1170|27||2019/09|
+Laowa|C-Dreamer|11mm F4.5|62|65|58|282|19|0.10|2018/11|22191
+AstrHori||12mm F2.8 Fisheye|34|100|90|758|20||2022/12|12324
+Brightin Star||12mm F2.8|34|96.6|70|550|24||2025/04|19435
+Laowa|ZERO-D|12mm F2.8|x|74.8|82.2|609|18|0.20|2017/01|29990
+Samyang||12mm F2.8 Fisheye|x|99|77|565|20|0.36|2014/11|19017
+Voigtlander||12mm F5.6 Aspherical|x|67.4|68.3|350|30|0.05|2013/01|34992
+7Artisans||14mm F2.8|77|87|79|504|43|0.03|2025/07|9492
+Samyang||14mm F2.8 MK2|x|122.1|87|708|28|0.09|2020/05|14254
+TTArtisan||14mm F2.8|77|80|65|441|20|0.10|2025/08|6222
+Laowa||14mm F4|52|59|58|228|27|0.07|2020/09|17429
+Laowa|ZERO-D|15mm F2|72|82|77.2|500|15|0.25|2017/01|25780
+Irix||15mm F2.4 Dragonfly|95|135|102|662|25|0.11|2023/06|21429
+Irix|Cine|15mm T2.6 Cine|86|115|95|960|25||2020/05|
+Laowa||15mm F4.0 Wide Macro 1:1|77|64.7|83.8|410|12|1.00|2017/01|11500
+NiSi||15mm F4|72|80.5|75.6|470|20|0.13|2021/01|15841
+Laowa|Shift|15mm F4.5 Shift|x|103|79|597|20|0.18|2022/07|38064
+Voigtlander||15mm F4.5 III|58|55.4|62.3|298|30|0.13|2017/01|26000
+Lomography|Atoll|17mm F2.8|67|89|73|174|10||2021/02|17428
+TTArtisan||17mm F4 Tilt-Shift|x|107|88|1051|30||2025/10|16159
+DZOFilm|Vespid Prime 2|18mm T1.9 Vespid Prime 2|77|80|80|766|25|0.13|2025/09|
+7Artisans||18mm F5.6|49|29|29|146|30|0.07|2025/01|2825
+Funleader|CAPLENS|18mm F8.0 CAPLENS|x|10||63|80||2021/05|
+Funleader|CAPLENS|18mm F8.0 CAPLENS Pro|x|12|59|71|30||2023/01|
+Samyang||20mm F1.8|62|81.5|69|490|28|0.10|2016/08|12666
+Viltrox|PFU RBMH|20mm F1.8 MF|82|102|76.8|775|25|0.12|2018/10|12666
+Mitakon||20mm F2 4.5X Macro|x|60|62|230|2|4.50|2016/11|6317
+Tokina||20mm F2 MF|62|69|81.5|490|28|0.10|2016/01|25000
+Voigtlander||21mm F1.4 Aspherical|52|70.5|79.5|560|45|0.16|2017/01|34889
+TTArtisan||21mm F1.5|72|76|56|422|50|0.04|2021/04|7778
+Irix|Cine|21mm T1.5 Cine|x|127|97|1179|30||2022/01|
+Zeiss|Loxia|21mm F2.8|52|62|72|394|25|0.13|2015/09|52880
+Voigtlander||21mm F3.5 Aspherical|52|62.8|39.9|230|20|0.16|2017/01|22191
+DZOFilm|Vespid Prime 2|24mm T1.9 Vespid Prime 2|77|80|80|776|30|0.13|2025/09|
+Kipon|IBERIT|24mm F2.4|x|87|65|505|30|0.10|2015/12|20920
+Samyang||24mm F3.5 Tilt-Shift|82|139|86|734|20|0.16|2012/09|31714
+Laowa|Macro Probe|24mm F14 2X|x|38|408|474|47|2.00|2018/01|52000
+Zeiss|Loxia|25mm F2.4|52|62|74.5|393|25|0.16|2015/09|45880
+AstrHori||25mm F2.8 2–5X Macro|x|174|61|475|11|5.00|2024/01|8706
+Laowa|Ultra Macro|25mm F2.8 2.5–5X|x|82|65|400|40|5.00|2017/01|12667
+Laowa|Argus|28mm F1.2 Argus|62|106|68.5|562|50|0.07|2023/05|19016
+Thypoch|Simera|28mm F1.4 E|49|72.1|54|344|40|0.08|2024/05|22191
+Voigtlander|NOKTON|28mm F1.5|49|55|62.6|320|28|0.15|2024/12|28540
+Voigtlander|APO-LANTHAR|28mm F2|49|58.8|62.6|325|28|0.15|2025/11|38064
+Lensbaby|Trio28|28mm F3.5|46|50.8|69.9|139|20||2016/10|8887
+Lensbaby|Twist28|28mm F3.5|x|56|48|140|20|0.14|2026/02|6030
+AstrHori||28mm F13 Macro Probe|x|452|60|698|48|2.00|2022/10|23459
+AstrHori||28mm F13 Periprobe|x|470|30|760|8|2.00|2023/11|23459
+Meyer-Optik Görlitz|Lydith|30mm F3.5 II|52||61.5|250|15||2020/08|18400
+Irix|Cine|30mm T1.5 Cine|86|133|97|1191|34||2021/09|
+DZOFilm|Arcana 1.5X|32mm T2.1 Arcana 1.5X|77|80|80|709|48|0.09|2026/04|
+Laowa||35mm F0.95 FF II Argus|72|76.8|103|755|50|0.10|2021/01|27900
+Voigtlander||35mm F1.2 Aspherical SE|58|66.5|59.9|387|30|0.17|2019/01|31714
+7Artisans||35mm F1.4 III|52|60|55|274|30|0.16|2024/08|6000
+Brightin Star||35mm F1.4|49|42|55|218|30||2025/12|5397
+Pergear||35mm F1.4|43|49|60|245|30|0.16|2022/11|4095
+Samyang||35mm F1.4 AS UMC|77|111.5|83|735|30|0.16|2011/03|15841
+Thypoch|Simera|35mm F1.4 E|49|64.6|54|296|45|0.10|2024/05|22191
+Voigtlander||35mm F1.4|58|67|39.6|262|30|0.15|2014/01|25365
+Zeiss|Otus ML|35mm F1.4|67|101|77|698|30|0.18|2026/02|72984
+AstrHori||35mm F1.8|58|60|60|400|29||2022/05|6633
+DZOFilm|Vespid Prime 2|35mm T1.9 Vespid Prime 2|77|80|80|800|30|0.18|2025/09|
+Voigtlander||35mm F2|49|63|67|352|35|0.15|2017/01|22191
+Voigtlander|APO-LANTHAR|35mm F2|49|67.3|62.6|352|35|0.15|2021/02|25365
+Zeiss|Loxia|35mm F2|52|62.1|59.2|340|30|0.17|2014/09|38880
+KIPON / HandeVision|IBERIT|35mm F2.4|49|45|58|280|35||2015/12|12974
+Laowa|Shift|35mm F2.8 Tilt-Shift Macro|77|150|79|1350|23|0.50|2025/11|39651
+Lensbaby|Burnside35|35mm F2.8|62|66.7|69.9|374|15|0.56|2018/02|15871
+Meyer-Optik Görlitz|Trioplan|35mm F2.8 II|52|78|65|300|20|0.21|2022/01|20246
+7Artisans||35mm F5.6|x|13|60|128|30||2021/03|4413
+Voigtlander||40mm F1.2 Aspherical SE|58|66.5|51.9|340|35|0.16|2017/01|31714
+Voigtlander||40mm F1.2 Aspherical|58|70.1|59.3|420|35|0.16|2017/01|31714
+Voigtlander|SEPTON|40mm F2|52|30|62.6|165|30|0.19|2026/02|22191
+Laowa|Argus|45mm F0.95 Argus|72|110|76.8|835|50|0.12|2021/12|25365
+Irix|Cine|45mm T1.5 Cine|86|138|97|1190|40||2019/10|
+DZOFilm|Arcana 1.5X|45mm T2.1 Arcana 1.5X|77|80|80|695|53|0.11|2026/04|
+Lensbaby|Sol45|45mm F3.5|46|64|73|272|36|0.16|2018/08|6348
+Brightin Star||50mm F0.95 II|62|84|72|757|50||2024/12|12698
+Mitakon||50mm F0.95 III|67|74|85|775|50|0.13|2020/07|23200
+Voigtlander|NOKTON|50mm F1|67|69.3|79.3|590|45|0.14|2024/02|57111
+7Artisans||50mm F1.05|58|86|61|606|57|0.13|2020/10|15429
+Brightin Star||50mm F1.05|58|80|68|606|57|0.13|2026/01|9524
+Meike||50mm F1.2|67|72|61|620|60|0.11|2020/07|7937
+Voigtlander||50mm F1.2 Aspherical SE|58|66.5|58.5|383|45|0.14|2019/01|34889
+Voigtlander||50mm F1.2 Aspherical|58|70.1|58.8|434|45|0.14|2019/01|34889
+AstrHori|Tilt|50mm F1.4 Tilt|46|75|50|339|50|0.13|2022/03|8222
+Pergear||50mm F1.4|52|43.5|66|255|60||2026/08|4095
+Samyang||50mm F1.4 AS UMC|77|100.7|81.6|565|45|0.17|2011/01|15841
+TTArtisan||50mm F1.4|49|68|57|430|50|0.13|2021/08|7460
+TTArtisan||50mm F1.4 Tilt|62|86|72|452|50|0.12|2022/10|7270
+Zeiss|Otus ML|50mm F1.4|67|100|77.4|677|50|0.14|2025/02|79334
+Meike||50mm F1.7|52|55|61|310|50|0.11|2018/05|4127
+DZOFilm|Vespid Prime 2|50mm T1.9 Vespid Prime 2|77|80|80|836|50|0.13|2025/09|
+AstrHori||50mm F2|52|52|58|310|50|0.13|2022/05|2540
+Brightin Star|Tri-Sight|50mm F2 Tri-Sight|37.5|68|71.5|440|||2026/09|
+TTArtisan||50mm F2|43|35|60|200|50|0.13|2022/07|2508
+Voigtlander|APO-LANTHAR|50mm F2|49|62.6|61.3|364|45|0.15|2019/01|33302
+Zeiss|Loxia|50mm F2|52|62.1|59.2|320|45|0.14|2015/09|29880
+KIPON / HandeVision|IBERIT|50mm F2.4|49|65|58|310|60||2015/12|12974
+Meyer-Optik Görlitz|Trioplan|50mm F2.8 II|52|58|60|225|40||2020/09|18399
+Lensbaby|Velvet56|56mm F1.6|62|95|72|400|13|0.50|2015/06|15871
+Meyer-Optik Görlitz|Biotar|58mm F1.5 II|52|88||416|70||2022/09|44212
+Meyer-Optik Görlitz|Primoplan|58mm F1.9 II|52|71|60|250|50||2021/03|25772
+Laowa|Macro|58mm F2.8 2X Macro|67|117|74|595|19|2.00|2022/09|15841
+Lensbaby|Twist60|60mm F2.5|46|56|48|96|48||2016/04|8887
+7Artisans||60mm F2.8 2X Macro|67|109|70|550|17|2.00|2024/09|10635
+Laowa||60mm F2.8 Macro 2:1|62|95|70|503|19|2.00|2017/01|12667
+Irix|Cine|65mm T1.5 Cine|86|140|97|1361|60||2023/05|
+Voigtlander|APO-LANTHAR|65mm F2 Macro|67|78|91.3|625|31|0.50|2018/01|31714
+7Artisans||75mm F1.4|62|77|62|408|80|0.15|2025/07|6000
+Meyer-Optik Görlitz|Biotar|75mm F1.5 II|62|95|65|600|75|0.13|2023/08|44212
+Voigtlander|NOKTON|75mm F1.5|62|73.9|74|515|55|0.18|2024/06|28540
+Voigtlander|Portrait Heliar|75mm F1.8|62|88|70|560|70|0.14|2025/05|34889
+Meyer-Optik Görlitz|Primoplan|75mm F1.9 II|52|85|60|330|75||2020/11|36836
+DZOFilm|Arcana 1.5X|75mm T2.1 Arcana 1.5X|77|80|80|709|78|0.12|2026/04|
+Kipon|IBERIT|75mm F2.4|49|75|58|270|70||2015/12|12597
+Mitakon||85mm F1.2|77|83|96|921|100|0.09|2015/04|25365
+Samyang||85mm F1.4 MK2|72|97.4|78|599|110|0.09|2020/05|11079
+Samyang||85mm F1.4 AS IF UMC|72|100.7|78|570|110|0.09|2013/01|12667
+Zeiss|Otus ML|85mm F1.4|77|113|87.9|1033|80|0.12|2025/02|95207
+Lensbaby|Velvet85|85mm F1.8|67|89|76|530|23|0.50|2017/06|15871
+Viltrox|PFU RBMH|85mm F1.8 MF|72|92|80|626|80|0.12|2018/10|12666
+DZOFilm|Vespid Prime 2|85mm T1.9 Vespid Prime 2|77|80|80|865|74|0.13|2025/09|
+Zeiss|Loxia|85mm F2.4|52|62.5|94.8|594|80|0.14|2015/09|45800
+AstrHori||85mm F2.8 Tilt Macro|55|110|63|720|25|1.00|2022/08|10444
+Meike||85mm F2.8 Macro|55|117|64|500|25|1.50|2017/09|8571
+Laowa|Ultra-Macro APO|85mm F5.6 2X|46|53|81|291|16|2.00|2021/01|13800
+TTArtisan||90mm F1.25|77|107|81|1043|100|0.11|2021/12|15841
+Kipon|IBERIT|90mm F2.4|49|79|58|340|70||2015/12|12597
+Laowa|Ultra-Macro APO|90mm F2.8 2X|67|120|74|620|21|2.00|2022/06|17500
+Laowa|Ultra-Macro|100mm F2.8|67|72|125|638|25|2.00|2018/01|15700
+Meyer-Optik Görlitz|Trioplan|100mm F2.8 II|52||60|390|90||2020/06|36836
+Samyang||100mm F2.8 ED UMC Macro|67|149.1|72.5|730|31|1.00|2015/04|20243
+TTArtisan||100mm F2.8 2X Macro|67|149|72|724|25|2.00|2024/08|10762
+TTArtisan||100mm F2.8 2X Macro Tilt-Shift|67|149|72|845|25|2.00|2023/05|12349
+DZOFilm|Vespid Prime 2|105mm T1.9 Vespid Prime 2|77|80|80|833|90|0.13|2025/09|
+Laowa|STF|105mm F2.0 (T3.2) MF|67|76|98.9|745|90|0.16|2018/01|22000
+Voigtlander|Macro|110mm F2.5|58|78.4|99.7|771|35|1.00|2018/01|34889
+AstrHori||120mm F2.8 2X Macro|72|165|77|930|30|2.00|2024/08|15031
+Samyang||135mm F2.0 ED UMC|82|82|148|840|31|0.19|2015/04|19505
+Irix||150mm F2.8 Macro Dragonfly|77|170|89|876|35|1.00|2023/06|22064
+Irix|Cine|150mm T3.0 Cine Macro 1:1|86|161|97|1175|35|1.00|2019/07|
+Irix|Cine|150mm T3.0 Cine Tele|86|161|97|1175|67||2022/12|
+Kase||200mm F5.6 Reflex|67|116|71|424|200|0.11|2024/03|19046
+NiSi||250mm F5.6 Reflex|62|100|70|407|200|0.14|2024/03|15871
+TTArtisan||500mm F6.3|82|317|88|1605|330|0.16|2023/09|11714
+Laowa|Fisheye|8–15mm F2.8 FF Zoom Fisheye|x|94.5|76.4|650|16|0.23|2025/07|22191
+Laowa|Cine|8–15mm T2.9 FF Zoom Fisheye Cine|x|62.5|84.8|590|16|0.23|2025/06|44300
+Laowa||10–18mm F4.5–5.6 Zoom|37|70|90.9|496|15|0.25|2018/11|29300
+Laowa||12–24mm F5.6 Zoom|77|84|69.4|497|15|0.40|2022/07|27500
+Zeiss|CZ.2|15–30mm T2.9 CZ.2|x|198|114|2600|55|0.10|2014/03|757000
+Laowa|Probe Zoom|15–24mm T8 Macro Probe Zoom|x|545.1|68.8|1400|1|1.60|2025/04|110900
+Laowa|Probe Zoom|15–35mm T12 Macro Probe Zoom|x|545.1|68.8|1400|1|2.30|2025/04|126800
+Laowa|Ranger FF|16–30mm T2.9 Ranger FF|77|107.4|80|799|33|0.15|2024/10|138000
+Tokina|Cinema|16–28mm T3.0 Cinema|112|166.2|114|1890|28|0.19|2017/02|63300
+Tokina|Cinema MKII|16–28mm T3.0 MKII|112|161|114|1890|28|0.19|2019/01|142600
+CHIOPT|XTREME Zoom|16–35mm T3.2 XTREME Zoom|x|254.5|114|2600|34|0.10|2026/08|104500
+DZOFilm|Catta Zoom|18–35mm T2.9 Catta Zoom|77|214.4|80|1680|51|0.17|2023/01|102300
+Angénieux|Type EZ-2 FF/VV|22–60mm T3.0 EZ-2 FF/VV|x|210|114|2100|60|0.11|2017/04|317000
+Sigma|FF Zoom|24–35mm T2.2 FF Zoom|82|148.7|95|1600|28|0.23|2017/06|158400
+DZOFilm|Arles Zoom|25–75mm T2.6 Arles Zoom|86|178|95|1767|51||2026/09|
+Laowa|Ranger FF|28–75mm T2.9 Ranger FF|77|179.3|80|1400|49|0.23|2023/06|111300
+Zeiss|CZ.2|28–80mm T2.9 CZ.2|x|196|95|2500|83|0.12|2012/09|634000
+CHIOPT|XTREME Zoom|28–85mm T3.2 XTREME Zoom|x|254.5|114|2800|40|0.15|2022/02|91900
+DZOFilm|Catta Zoom|35–80mm T2.9 Catta Zoom|77|214.4|80|1532|74|0.15|2021/11|78200
+Laowa|Sunlight|40–80mm T4.5 2X Anamorphic Zoom|95|242|110.4|2800|61|0.10|2025/09|190100
+Angénieux|Type EZ-1 FF/VV|45–135mm T3.0 EZ-1 FF/VV|x|226|114|2100|60|0.10|2017/04|317000
+DZOFilm|Arles Zoom|65–180mm T2.6 Arles Zoom|86|190.8|95|1782|89||2026/09|
+Angénieux|Type EZ-3 FF/VV|68–250mm T3.5–4.5 EZ-3 FF/VV|x|265|114|2600|120|0.08|2023/09|631000
+DZOFilm|Catta Zoom|70–135mm T2.9 Catta Zoom|77|214.4|80|1597|76|0.21|2021/11|78200
+Zeiss|CZ.2|70–200mm T2.9 CZ.2|x|250|95|2800|152|0.10|2012/04|634000
+Laowa|Sunlight|70–135mm T4.5 2X Anamorphic Zoom|95|242|110.4|2600|78|0.10|2025/09|190100
+Laowa|Ranger FF|75–180mm T2.9 Ranger FF|77|189.5|80|1400|89|0.22|2023/06|111300
+CHIOPT|XTREME Zoom|75–250mm T3.2 XTREME Zoom|x|254.5|122|3100|150|0.18|2022/02|104500`;
+</script>
+<script>
+{
+/* ---------- 資料 ---------- */
+const SHEET_ID='1UW1SsZ180j8JJzsxM9fa47tXQfOjPU1Q25y4lFfQm8w';
+const GIDS={P:'1775509400',Z:'854737221',M:'681321451'};
+const NOW=new Date(),CUR_Y=NOW.getFullYear();
+const CATN={P:'定焦 AF',Z:'變焦 AF',M:'手動鏡'};
+const ZTYPE={1:'超廣角變焦',2:'廣角變焦',3:'標準變焦',4:'大範圍標準',5:'望遠變焦',6:'旅遊鏡'};
+const BC={Sony:'#ff5a1f',Sigma:'var(--sigma)',Tamron:'#16a34a',Samyang:'#eab308',Viltrox:'#2563eb',Zeiss:'#7c3aed',Laowa:'#0891b2',Sirui:'#db2777',Meike:'#65a30d','7Artisans':'#b45309',TTArtisan:'#c026d3',Voigtlander:'#0f766e'};
+const col=b=>BC[b]||'#94a3b8';
+const BANDS=[{k:'uw',n:'超廣角',d:'≤20mm',lo:0,hi:20},{k:'w',n:'廣角',d:'21–35mm',lo:21,hi:35},{k:'std',n:'標準',d:'36–70mm',lo:36,hi:70},{k:'mt',n:'中望遠',d:'71–135mm',lo:71,hi:135},{k:'t',n:'望遠',d:'超過 135mm',lo:136,hi:1e4}];
+BANDS.forEach(b=>b.c=`var(--${b.k})`);
+const AB=[{n:'f/1.4 以上',s:'≤1.4',lo:0,hi:1.4},{n:'f/1.6–2',s:'1.6–2',lo:1.41,hi:2},{n:'f/2.2–2.8',s:'2.2–2.8',lo:2.01,hi:2.8},{n:'f/3.5–4',s:'3.5–4',lo:2.81,hi:4},{n:'f/4.5 以下',s:'4.5+',lo:4.01,hi:99}];
+const PB=[{n:'1 萬以下',lo:0,hi:10000},{n:'1–2 萬',lo:10000,hi:20000},{n:'2–3 萬',lo:20000,hi:30000},{n:'3–5 萬',lo:30000,hi:50000},{n:'5–8 萬',lo:50000,hi:80000},{n:'8 萬以上',lo:80000,hi:1e9}];
+const WSTEPS=[200,300,400,500,600,800,1000,1300,1600,2000,3000,Infinity];
+const FEATS=[['ois','防手震','震'],['ip','防塵滴','滴'],['ring','光圈環','環'],['btn','自訂鍵','鍵']];
+const AGES=[['all','不限'],['12','近 12 個月'],['36','近 3 年']];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{v=String(v??'').trim();if(!v||/^(x|—|-|–)$/i.test(v))return null;const m=v.replace(/,/g,'').match(/\d+(\.\d+)?/);return m?+m[0]:null};
+
+function mk(cat,a,id){
+  const model=String(a[2]||'').split(/[\r\n]/)[0].replace(/\s+/g,' ').trim();
+  const fm=model.match(/^(\d+(?:\.\d+)?)\s*(?:[-–]\s*(\d+(?:\.\d+)?))?\s*mm/i);
+  if(!fm)return null;
+  const am=model.slice(fm[0].length).match(/\b([FT])\s?(\d+(?:\.\d+)?)(?:\s*[-–]\s*(\d+(?:\.\d+)?))?/);
+  const isM=cat==='M',fl=isM?'0000':String(a[9]||'0000');
+  const dm=String(a[isM?9:10]||'').match(/(\d{4})\/(\d{1,2})/);
+  const y=dm?+dm[1]:null,mo=dm?+dm[2]:null,fw=+fm[1];
+  const it={id,cat,brand:String(a[0]||'').trim(),series:String(a[1]||'').trim(),model,fw,ft:fm[2]?+fm[2]:null,
+    kind:am?am[1]:'F',aw:am?+am[2]:null,at:am&&am[3]?+am[3]:null,filter:num(a[3]),L:num(a[4]),D:num(a[5]),w:num(a[6]),close:num(a[7]),mag:num(a[8]),
+    ois:fl[0]==='1',ip:fl[1]==='1',ring:fl[2]==='1',btn:fl[3]==='1',y,mo,ym:y?y*12+mo:0,
+    age:y?(CUR_Y-y)*12+(NOW.getMonth()+1-mo):null,price:num(a[isM?10:11]),type:cat==='Z'?+a[12]||null:null};
+  it.zoom=!!it.ft;it.af=cat!=='M';
+  it.band=BANDS.findIndex(b=>fw<=b.hi);
+  it.abi=it.aw==null?-1:AB.findIndex(b=>it.aw<=b.hi);
+  it.key=it.brand+'|'+model;
+  return it;
+}
+function build(src){const out=[];let i=0;for(const c of ['P','Z','M'])for(const a of src[c]){const r=mk(c,a,i);if(r){out.push(r);i++}}return out}
+const pipe=t=>t.trim().split('\n').map(l=>l.split('|'));
+let L=build({P:pipe(RAW_P),Z:pipe(RAW_Z),M:pipe(RAW_M)});
+let srcLabel='資料快照 '+SNAP_DATE+'，取自原始試算表。';
+
+/* ---------- 格式 ---------- */
+const fF=it=>it.zoom?`${it.fw}–${it.ft}mm`:`${it.fw}mm`;
+const fA=it=>it.aw==null?'—':(it.kind==='T'?'T':'f/')+it.aw+(it.at&&it.at!==it.aw?'–'+it.at:'');
+const fW=v=>v==null?'—':v>=1000?(v/1000).toFixed(2).replace(/\.?0+$/,'')+'kg':v+'g';
+const fP=v=>v==null?'—':'$'+v.toLocaleString('en-US');
+const fD=it=>it.y?`${it.y}/${String(it.mo).padStart(2,'0')}`:'—';
+const isNew=it=>it.age!=null&&it.age<=6;
+const overlap=(it,b)=>(it.ft||it.fw)>=b.lo&&it.fw<=b.hi;
+const wCol=w=>w<400?'#10b981':w<800?'#84cc16':w<1200?'#f59e0b':'#ef4444';
+const apStyle=i=>['background:var(--acc);color:#fff','background:color-mix(in srgb,var(--acc) 62%,var(--card));color:#fff','background:color-mix(in srgb,var(--acc) 26%,var(--card));color:var(--ink)','background:color-mix(in srgb,var(--acc) 11%,var(--card));color:var(--acc)','background:var(--chip);color:var(--mut)'][i<0?4:i];
+const bandPill=it=>{const b=BANDS[it.band];return `<span class="pill" style="background:color-mix(in srgb,${b.c} 15%,var(--card));color:${b.c}">${fF(it)}</span>`};
+const apPill=it=>`<span class="pill" style="${apStyle(it.abi)}">${fA(it)}</span>`;
+const subOf=it=>it.cat==='Z'&&it.type?ZTYPE[it.type]:CATN[it.cat];
+
+/* ---------- 狀態 ---------- */
+const S={cat:'all',q:'',band:null,ab:null,pb:null,wmax:11,feat:new Set(),age:'all',yr:null,brands:new Set(),sort:'focal',view:null,tsort:null,tdir:1,shown:60,viz:true};
+const CMP=new Set();
+try{const v=JSON.parse(localStorage.getItem('lensState2')||'{}');if(v.view)S.view=v.view;(v.cmp||[]).forEach(k=>CMP.add(k))}catch(e){}
+if(!S.view)S.view=innerWidth<760?'card':'table';
+const save=()=>{try{localStorage.setItem('lensState2',JSON.stringify({view:S.view,viz:S.viz,cmp:[...CMP]}))}catch(e){}};
+const $=id=>document.getElementById(id);
+
+function match(it){
+  if(S.cat!=='all'&&it.cat!==S.cat)return false;
+  if(S.q){const h=(it.brand+' '+it.series+' '+it.model+' '+subOf(it)).toLowerCase();if(!S.q.toLowerCase().split(/\s+/).every(t=>h.includes(t)))return false}
+  if(S.band!=null&&!overlap(it,BANDS[S.band]))return false;
+  if(S.ab!=null&&it.abi!==S.ab)return false;
+  if(S.pb!=null){const b=PB[S.pb];if(it.price==null||it.price<=b.lo&&b.lo>0||it.price>b.hi)return false}
+  if(S.wmax<11&&(it.w==null||it.w>WSTEPS[S.wmax]))return false;
+  for(const f of S.feat)if(!it[f])return false;
+  if(S.age!=='all'&&(it.age==null||it.age>+S.age))return false;
+  if(S.yr!=null&&it.y!==S.yr)return false;
+  if(S.brands.size&&!S.brands.has(it.brand))return false;
+  return true;
+}
+const SORTS={
+  focal:(a,b)=>a.fw-b.fw||(a.ft||a.fw)-(b.ft||b.fw)||(a.aw??99)-(b.aw??99)||a.brand.localeCompare(b.brand),
+  new:(a,b)=>b.ym-a.ym,light:(a,b)=>(a.w??1e9)-(b.w??1e9),cheap:(a,b)=>(a.price??1e9)-(b.price??1e9),
+  pricey:(a,b)=>(b.price??-1)-(a.price??-1),bright:(a,b)=>(a.aw??99)-(b.aw??99)||a.fw-b.fw,
+  brand:(a,b)=>a.brand.localeCompare(b.brand)||a.fw-b.fw
+};
+
+/* ---------- 頂部數字 ---------- */
+function kp(){
+  const c=k=>L.filter(x=>x.cat===k).length;
+  $('kp').innerHTML=[[L.length,'顆鏡頭'],[c('P'),'定焦 AF'],[c('Z'),'變焦 AF'],[c('M'),'手動鏡'],[new Set(L.map(x=>x.brand)).size,'個廠牌'],[L.filter(x=>x.y===CUR_Y).length,CUR_Y+' 年新鏡','hot']]
+    .map(([v,t,h])=>`<span class="${h||''}"><b>${v}</b>${t}</span>`).join('');
+  $('srcnote').textContent=srcLabel;
+}
+
+/* ---------- 圖表篩選 ---------- */
+function charts(){
+  const AF=L.filter(x=>x.af);
+  // 年份
+  const y0=Math.min(...AF.map(x=>x.y||CUR_Y)),ys=[];for(let y=y0;y<=CUR_Y;y++)ys.push(y);
+  const by=ys.map(y=>({y,P:AF.filter(x=>x.y===y&&x.cat==='P').length,Z:AF.filter(x=>x.y===y&&x.cat==='Z').length}));
+  const my=Math.max(...by.map(b=>b.P+b.Z));
+  $('yearChart').classList.toggle('dim',S.yr!=null);
+  $('yearChart').innerHTML=by.map(b=>`<button class="colb" data-y="${b.y}" aria-pressed="${S.yr===b.y}" title="${b.y}：定焦 ${b.P}、變焦 ${b.Z}"><b>${b.P+b.Z||''}</b><div class="st">${b.P?`<i style="height:${b.P/my*74}px;background:var(--acc)"></i>`:''}${b.Z?`<i style="height:${b.Z/my*74}px;background:var(--acc2)"></i>`:''}</div><span>${b.y}</span></button>`).join('');
+  // 焦段×光圈
+  const cnt=BANDS.map(b=>AB.map((a,j)=>AF.filter(x=>overlap(x,b)&&x.abi===j).length));
+  const mh=Math.max(...cnt.flat());
+  $('heat').innerHTML=`<span></span>${AB.map(a=>`<span class="h">${a.s}</span>`).join('')}`+BANDS.map((b,i)=>`<span class="r"><i style="background:${b.c}"></i>${b.n}</span>`+AB.map((a,j)=>{const n=cnt[i][j],p=n?14+Math.round(n/mh*76):0;return `<button data-b="${i}" data-a="${j}" aria-pressed="${S.band===i&&S.ab===j}" ${n?'':'disabled'} title="${b.n} ${a.n}：${n} 顆" style="background:${n?`color-mix(in srgb,${b.c} ${p}%,var(--card))`:'var(--chip)'};color:${p>48?'#fff':'var(--ink)'}">${n||''}</button>`}).join('')).join('');
+  // 廠牌
+  const bc={};AF.forEach(x=>{bc[x.brand]=bc[x.brand]||{P:0,Z:0};bc[x.brand][x.cat]++});
+  const bs=Object.entries(bc).map(([b,v])=>[b,v,v.P+v.Z]).sort((a,b)=>b[2]-a[2]||a[0].localeCompare(b[0])).slice(0,10);
+  const mb=bs[0][2];
+  $('brandChart').classList.toggle('dim',S.brands.size>0);
+  $('brandChart').innerHTML=bs.map(([b,v,t])=>`<button class="hbb" data-v="${esc(b)}" aria-pressed="${S.brands.has(b)}"><span class="bn"><i style="background:${col(b)}"></i>${esc(b)}</span><div class="t" style="width:${Math.max(6,t/mb*100)}%">${v.P?`<i style="width:${v.P/t*100}%;background:${col(b)}"></i>`:''}${v.Z?`<i style="width:${v.Z/t*100}%;background:color-mix(in srgb,${col(b)} 40%,var(--card))"></i>`:''}</div><em>${t}</em></button>`).join('');
+  // 價格
+  const pc=PB.map(b=>AF.filter(x=>x.price!=null&&(x.price>b.lo||b.lo===0)&&x.price<=b.hi).length);
+  const mp=Math.max(...pc);
+  $('priceChart').classList.toggle('dim',S.pb!=null);
+  $('priceChart').innerHTML=PB.map((b,i)=>`<button class="colb" data-p="${i}" aria-pressed="${S.pb===i}"><b>${pc[i]}</b><div class="st"><i style="height:${pc[i]/mp*74}px;background:linear-gradient(180deg,var(--acc),var(--acc2))"></i></div><span>${b.n}</span></button>`).join('');
+}
+$('yearChart').onclick=e=>{const b=e.target.closest('[data-y]');if(!b)return;const y=+b.dataset.y;S.yr=S.yr===y?null:y;refresh()};
+$('heat').onclick=e=>{const b=e.target.closest('button[data-b]');if(!b)return;const i=+b.dataset.b,j=+b.dataset.a;if(S.band===i&&S.ab===j){S.band=null;S.ab=null}else{S.band=i;S.ab=j}refresh()};
+$('brandChart').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=b.dataset.v;S.brands.has(v)?S.brands.delete(v):S.brands.add(v);refresh()};
+$('priceChart').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const i=+b.dataset.p;S.pb=S.pb===i?null:i;refresh()};
+
+/* ---------- 篩選面板 ---------- */
+function chips(el,list,on,click){el.innerHTML=list.map(([v,t])=>`<button class="chip" data-v="${esc(v)}" aria-pressed="${on(v)}">${t}</button>`).join('');el.onclick=e=>{const b=e.target.closest('.chip');if(b)click(b.dataset.v)}}
+function buildPanel(){
+  chips($('fFocal'),BANDS.map((b,i)=>[i,`<i style="background:${b.c}"></i>${b.n} <em>${b.d}</em>`]),v=>S.band===+v,v=>{S.band=S.band===+v?null:+v;refresh()});
+  chips($('fAp'),AB.map((a,i)=>[i,a.n]),v=>S.ab===+v,v=>{S.ab=S.ab===+v?null:+v;refresh()});
+  chips($('fPrice'),PB.map((p,i)=>[i,p.n]),v=>S.pb===+v,v=>{S.pb=S.pb===+v?null:+v;refresh()});
+  chips($('fFeat'),FEATS.map(f=>[f[0],f[1]]),v=>S.feat.has(v),v=>{S.feat.has(v)?S.feat.delete(v):S.feat.add(v);refresh()});
+  chips($('fAge'),AGES,v=>S.age===v,v=>{S.age=v;refresh()});
+  const cnt={};L.forEach(x=>cnt[x.brand]=(cnt[x.brand]||0)+1);
+  chips($('fBrand'),Object.entries(cnt).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([b,n])=>[b,`<i style="background:${col(b)}"></i>${esc(b)} <em>${n}</em>`]),v=>S.brands.has(v),v=>{S.brands.has(v)?S.brands.delete(v):S.brands.add(v);refresh()});
+}
+function sync(){
+  const set=(id,fn)=>$(id).querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',fn(b.dataset.v)));
+  set('fFocal',v=>S.band===+v);set('fAp',v=>S.ab===+v);set('fPrice',v=>S.pb===+v);set('fFeat',v=>S.feat.has(v));set('fAge',v=>S.age===v);set('fBrand',v=>S.brands.has(v));
+  set('cat',v=>S.cat===v);set('view',v=>S.view===v);
+  $('wout').textContent=S.wmax<11?'≤ '+fW(WSTEPS[S.wmax]):'不限';
+  const tags=[];
+  if(S.band!=null)tags.push([BANDS[S.band].n+' '+BANDS[S.band].d,()=>S.band=null]);
+  if(S.ab!=null)tags.push(['光圈 '+AB[S.ab].n,()=>S.ab=null]);
+  if(S.pb!=null)tags.push(['上市價 '+PB[S.pb].n,()=>S.pb=null]);
+  if(S.yr!=null)tags.push([S.yr+' 年發表',()=>S.yr=null]);
+  if(S.wmax<11)tags.push(['重量 ≤ '+fW(WSTEPS[S.wmax]),()=>{S.wmax=11;$('wmax').value=11}]);
+  S.feat.forEach(f=>tags.push(['有'+FEATS.find(x=>x[0]===f)[1],()=>S.feat.delete(f)]));
+  if(S.age!=='all')tags.push([AGES.find(a=>a[0]===S.age)[1]+'發表',()=>S.age='all']);
+  S.brands.forEach(b=>tags.push([b,()=>S.brands.delete(b)]));
+  TAGS=tags;
+  $('act').innerHTML=`<span>符合 <b>${RES.length}</b> 顆</span>`+tags.map(([t],i)=>`<button class="tag" data-i="${i}" aria-label="移除 ${esc(t)}">${esc(t)}<span>✕</span></button>`).join('')+(tags.length||S.q||S.cat!=='all'?'<button class="linkbtn" id="reset">全部清除</button>':'');
+  const n=tags.length;$('fcount').hidden=!n;$('fcount').textContent=n;
+  $('viz').hidden=!S.viz;$('vtoggle').setAttribute('aria-expanded',S.viz);
+}
+let TAGS=[];
+$('act').onclick=e=>{
+  const t=e.target.closest('.tag');if(t){TAGS[+t.dataset.i][1]();refresh();return}
+  if(e.target.id==='reset'){Object.assign(S,{cat:'all',q:'',band:null,ab:null,pb:null,wmax:11,age:'all',yr:null});S.feat.clear();S.brands.clear();$('q').value='';$('wmax').value=11;refresh()}
+};
+function seg(id,fn){$(id).onclick=e=>{const b=e.target.closest('button[data-v]');if(b)fn(b.dataset.v)}}
+seg('cat',v=>{S.cat=v;refresh()});
+seg('view',v=>{S.view=v;save();refresh(true)});
+$('q').addEventListener('input',e=>{S.q=e.target.value.trim();refresh()});
+$('sort').onchange=e=>{S.sort=e.target.value;S.tsort=null;refresh(true)};
+$('wmax').oninput=e=>{S.wmax=+e.target.value;refresh()};
+$('ftoggle').onclick=()=>{const o=$('panel').classList.toggle('open');$('ftoggle').setAttribute('aria-expanded',o)};
+$('vtoggle').onclick=()=>{S.viz=!S.viz;save();sync()};
+
+/* ---------- 列表 ---------- */
+let RES=[];
+const grouped=()=>!S.tsort&&S.sort==='focal';
+const bar=(p,c)=>`<div class="bar"><i style="width:${Math.max(3,Math.min(100,p))}%;background:${c}"></i></div>`;
+function feats(it){return it.af?`<div class="ft">${FEATS.map(([f,n,s])=>`<span class="${it[f]?'y':''}" title="${n}：${it[f]?'有':'無'}">${s}</span>`).join('')}</div>`:'<span class="mut">手動鏡</span>'}
+function rowHTML(it,sep){
+  const b=BANDS[it.band],c=col(it.brand);
+  return `<tr class="${sep?'fsep':''}" style="--band:${b.c}">
+  <td class="cb"><input type="checkbox" data-k="${esc(it.key)}" ${CMP.has(it.key)?'checked':''} aria-label="加入比較"></td>
+  <td><div class="bn"><i style="background:${c}"></i>${esc(it.brand)}</div>${it.series?`<span class="sr" style="background:color-mix(in srgb,${c} 14%,var(--card));color:${c}">${esc(it.series)}</span>`:''}</td>
+  <td><div class="mdl">${esc(it.model)}${isNew(it)?'<span class="new">NEW</span>':''}<small>${subOf(it)}</small></div></td>
+  <td>${bandPill(it)}</td>
+  <td>${apPill(it)}</td>
+  <td class="num"><div class="mb"><b>${fW(it.w)}</b>${it.w!=null?bar(Math.sqrt(it.w/4000)*100,wCol(it.w)):''}</div></td>
+  <td class="num"><div class="mb"><b>${it.L!=null?it.L+'mm':'—'}</b>${it.L!=null?bar(it.L/300*100,'var(--w)'):''}</div></td>
+  <td class="num">${it.filter!=null?it.filter+'mm':'<span class="mut">無</span>'}</td>
+  <td class="num">${it.close!=null?it.close+'cm':'—'}</td>
+  <td class="num"><div class="mb"><b>${it.mag!=null&&it.mag>=.5?'<span class="mac">微距</span>':''}${it.mag!=null?it.mag.toFixed(2)+'x':'—'}</b>${it.mag!=null?bar(it.mag/1*100,'var(--acc2)'):''}</div></td>
+  <td>${feats(it)}</td>
+  <td class="num">${fD(it)}</td>
+  <td class="num pr">${fP(it.price)}</td></tr>`;
+}
+const TCOLS=[['','cb'],['廠牌','brand'],['型號','model'],['焦段','fw'],['光圈','aw'],['重量','w',1],['長度','L',1],['濾鏡','filter',1],['對焦','close',1],['倍率','mag',1],['震/滴/環/鍵','feat'],['發表','ym',1],['上市價','price',1]];
+function tableHTML(){
+  const th=TCOLS.map(([t,k,n])=>`<th class="${n?'num':''}" data-k="${k}"${S.tsort===k?` aria-sort="${S.tdir>0?'ascending':'descending'}"`:''}>${t}${S.tsort===k?(S.tdir>0?' ▲':' ▼'):''}</th>`).join('');
+  let body='',pb=-1,pf=null;
+  const g=grouped(),bc=g?BANDS.map(b=>RES.filter(x=>x.band===BANDS.indexOf(b)).length):null;
+  for(const it of RES){
+    if(g&&it.band!==pb){const b=BANDS[it.band];body+=`<tr class="grp" style="--band:${b.c}"><td colspan="${TCOLS.length}"><b>${b.n}</b>${b.d}・${bc[it.band]} 顆</td></tr>`;pb=it.band;pf=it.fw;body+=rowHTML(it,false);continue}
+    body+=rowHTML(it,g&&it.fw!==pf);pf=it.fw;
+  }
+  return `<div class="tblwrap"><table><thead><tr>${th}</tr></thead><tbody>${body}</tbody></table></div>`;
+}
+function cardHTML(it){
+  const b=BANDS[it.band],c=col(it.brand),sel=CMP.has(it.key);
+  return `<article class="card${sel?' sel':''}" style="--band:${b.c}" data-k="${esc(it.key)}">
+  <div class="c1"><span class="bn"><i style="background:${c}"></i>${esc(it.brand)}</span>${it.series?`<span class="sr" style="background:color-mix(in srgb,${c} 14%,var(--card));color:${c};margin:0">${esc(it.series)}</span>`:''}${isNew(it)?'<span class="new" style="margin:0">NEW</span>':''}<span class="sp"></span><span class="mut" style="font-size:12px">${subOf(it)}</span></div>
+  <div class="mdl">${esc(it.model)}</div>
+  <div class="c1">${bandPill(it)}${apPill(it)}${it.mag!=null&&it.mag>=.5?'<span class="mac">微距</span>':''}</div>
+  <div class="cg"><div><b>${fW(it.w)}</b>重量${it.w!=null?bar(Math.sqrt(it.w/4000)*100,wCol(it.w)):''}</div><div><b>${it.L!=null?it.L+'mm':'—'}</b>長度${it.L!=null?bar(it.L/300*100,'var(--w)'):''}</div><div><b>${fP(it.price)}</b>上市價</div><div><b>${it.filter!=null?it.filter+'mm':'無'}</b>濾鏡</div><div><b>${it.close!=null?it.close+'cm':'—'}</b>最近對焦</div><div><b>${it.mag!=null?it.mag.toFixed(2)+'x':'—'}</b>倍率${it.mag!=null?bar(it.mag*100,'var(--acc2)'):''}</div></div>
+  <div class="cf">${feats(it)}<span class="mut" style="font-size:12px">${fD(it)}</span><button class="add" type="button" data-k="${esc(it.key)}" aria-pressed="${sel}">${sel?'已加入':'＋ 比較'}</button></div></article>`;
+}
+function cardsHTML(){
+  const n=Math.min(S.shown,RES.length),g=grouped();let h='',pb=-1;
+  const bc=BANDS.map((b,i)=>RES.filter(x=>x.band===i).length);
+  for(const it of RES.slice(0,n)){if(g&&it.band!==pb){const b=BANDS[it.band];h+=`<div class="gh" style="--band:${b.c}"><b>${b.n}</b>${b.d}・${bc[it.band]} 顆</div>`;pb=it.band}h+=cardHTML(it)}
+  return `<div class="grid">${h}</div>`+(n<RES.length?`<button class="more" id="more" type="button">顯示更多（還有 ${RES.length-n} 顆）</button>`:'');
+}
+function render(){
+  $('out').innerHTML=!RES.length?'<div class="empty">沒有符合條件的鏡頭，試著放寬篩選。</div>':S.view==='table'?tableHTML():cardsHTML();
+}
+$('out').addEventListener('click',e=>{
+  const a=e.target.closest('.add');if(a){toggleCmp(a.dataset.k);return}
+  if(e.target.id==='more'){S.shown+=60;render();return}
+  const th=e.target.closest('th[data-k]');
+  if(th&&!['cb','feat'].includes(th.dataset.k)){const k=th.dataset.k;if(S.tsort===k)S.tdir*=-1;else{S.tsort=k;S.tdir=1}sortRes();render()}
+});
+$('out').addEventListener('change',e=>{if(e.target.matches('input[type=checkbox][data-k]'))toggleCmp(e.target.dataset.k)});
+function sortRes(){
+  if(S.tsort){const k=S.tsort,d=S.tdir;RES.sort((a,b)=>{const x=a[k],y=b[k];if(x==null)return 1;if(y==null)return -1;return (typeof x==='string'?x.localeCompare(y):x-y)*d})}
+  else RES.sort(SORTS[S.sort]);
+}
+function refresh(keep){
+  RES=L.filter(match);sortRes();
+  if(!keep)S.shown=60;
+  sync();charts();render();
+}
+
+/* ---------- 比較 ---------- */
+function toggleCmp(k){
+  if(CMP.has(k))CMP.delete(k);else{if(CMP.size>=4)CMP.delete([...CMP][0]);CMP.add(k)}
+  save();updCmp();
+  document.querySelectorAll('.card[data-k]').forEach(c=>{const s=CMP.has(c.dataset.k);c.classList.toggle('sel',s);const b=c.querySelector('.add');b.textContent=s?'已加入':'＋ 比較';b.setAttribute('aria-pressed',s)});
+  document.querySelectorAll('#out input[type=checkbox][data-k]').forEach(c=>c.checked=CMP.has(c.dataset.k));
+}
+const cmpItems=()=>[...CMP].map(k=>L.find(it=>it.key===k)).filter(Boolean);
+function updCmp(){
+  const it=cmpItems();
+  $('cmpbar').classList.toggle('on',it.length>0);
+  $('cmpnames').textContent=it.length?`${it.length}/4：`+it.map(x=>x.brand+' '+x.model).join('、'):'';
+  $('cmpgo').disabled=it.length<2;$('cmpgo').style.opacity=it.length<2?.5:1;
+}
+function openCmp(){
+  const it=cmpItems();if(it.length<2)return;const n=it.length;
+  const row=(lab,cells)=>`<div class="cmprow" style="--n:${n}"><span>${lab}</span>${cells}</div>`;
+  const metric=(lab,get,fmt,better)=>{const vs=it.map(get),ok=vs.filter(v=>v!=null),mx=Math.max(...ok,0),best=ok.length>1?(better==='low'?Math.min(...ok):Math.max(...ok)):null;
+    return row(lab,it.map((x,i)=>{const v=vs[i];return `<div><span class="v${v!=null&&v===best?' best':''}">${v==null?'—':fmt(v)}</span>${mx&&v!=null?`<div class="bar"><i style="width:${v/mx*100}%;background:${col(x.brand)}"></i></div>`:''}</div>`}).join(''))};
+  const txt=(lab,f)=>row(lab,it.map(x=>`<div class="v">${f(x)}</div>`).join(''));
+  const yn=f=>x=>x.af?(x[f]?'有':'無'):'—';
+  $('cmp').innerHTML=row('',it.map(x=>`<div class="v"><span class="bn"><i style="background:${col(x.brand)}"></i>${esc(x.brand)}</span>${esc(x.model)}</div>`).join(''))+
+    txt('焦段',bandPill)+txt('光圈',apPill)+metric('重量',x=>x.w,fW,'low')+metric('長度',x=>x.L,v=>v+'mm','low')+metric('直徑',x=>x.D,v=>v+'mm','low')+
+    txt('濾鏡',x=>x.filter!=null?x.filter+'mm':'無法裝')+metric('最近對焦',x=>x.close,v=>v+'cm','low')+metric('放大倍率',x=>x.mag,v=>v.toFixed(2)+'x','high')+
+    FEATS.map(([f,t])=>txt(t,yn(f))).join('')+txt('發表',fD)+metric('上市價',x=>x.price,fP,'low');
+  $('ov').classList.add('on');$('cmpx').focus();
+}
+$('cmpgo').onclick=openCmp;
+$('cmpclr').onclick=()=>{CMP.clear();save();updCmp();render()};
+$('cmpx').onclick=()=>$('ov').classList.remove('on');
+$('ov').onclick=e=>{if(e.target.id==='ov')$('ov').classList.remove('on')};
+addEventListener('keydown',e=>{if(e.key==='Escape')$('ov').classList.remove('on')});
+
+/* ---------- 匯出、主題 ---------- */
+addEventListener('claude:export',e=>e.detail.setRows('#list',RES.map(it=>({廠牌:it.brand,系列:it.series,型號:it.model,類別:subOf(it),焦段:fF(it),光圈:fA(it),重量:fW(it.w),長度:it.L??'',直徑:it.D??'',濾鏡:it.filter??'',最近對焦:it.close??'',倍率:it.mag??'',防手震:it.af?(it.ois?'有':'無'):'',防塵滴:it.af?(it.ip?'有':'無'):'',光圈環:it.af?(it.ring?'有':'無'):'',自訂鍵:it.af?(it.btn?'有':'無'):'',發表:fD(it),上市價:fP(it.price)}))));
+$('theme').onclick=()=>{const d=document.documentElement;d.dataset.mode=d.dataset.mode==='dark'?'light':'dark'};
+
+/* ---------- 即時資料（部署在一般網站時才會成功） ---------- */
+function csv(t){const R=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'){r.push(f);R.push(r);r=[];f=''}else if(c!=='\r')f+=c}if(f||r.length){r.push(f);R.push(r)}return R}
+const flag=v=>/^(o|v|✓|●)$/i.test(String(v||'').trim())?1:0;
+const fromCsv={
+  P:r=>[r[0],r[1],r[2],r[5],r[6],r[7],r[8],r[9],r[10],[r[11],r[12],r[13],r[14]].map(flag).join(''),r[15],r[18]],
+  Z:r=>[r[0],r[1],r[2],r[7],r[8],r[9],r[10],r[11],r[12],[r[13],r[14],r[15],r[16]].map(flag).join(''),r[17],r[20],parseInt(r[3])],
+  M:r=>[r[0],r[1],r[2],r[5],r[6],r[7],r[8],r[9],r[10],r[11],r[14]]
+};
+async function live(){
+  const get=async c=>{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),6000);
+    const res=await fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=0&gid=${GIDS[c]}&range=B4:V400`,{signal:ctl.signal});clearTimeout(t);
+    if(!res.ok)throw 0;return csv(await res.text()).filter(r=>/^\d+(\.\d+)?\s*([-–]\s*\d+(\.\d+)?)?\s*mm/i.test(String(r[2]||'').trim())).map(fromCsv[c])};
+  try{const [P,Z,M]=await Promise.all(['P','Z','M'].map(get));if(P.length<50||Z.length<20)return;
+    L=build({P,Z,M});srcLabel='即時讀取原始試算表（'+new Date().toLocaleDateString('zh-TW')+'）。';boot()}catch(e){}
+}
+function boot(){kp();buildPanel();refresh();updCmp()}
+boot();live();
+}
+
+</script>
+</body>
+</html>
