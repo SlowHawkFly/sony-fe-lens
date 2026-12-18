@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sony FE 鏡頭資料庫</title>
+<title>Sony FE 鏡頭資料庫｜月月羊</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Sony E 接環全幅鏡頭資料庫：定焦、變焦、手動鏡規格一次看，可篩選、排序、找同級對手、並排比較並產生 IG 圖卡。by 月月羊 @moon.sheep.studio">
+<meta property="og:title" content="Sony FE 鏡頭資料庫｜月月羊">
+<meta property="og:description" content="定焦、變焦、手動鏡規格一次看，可篩選、找同級對手、並排比較。">
+<meta property="og:image" content="https://slowhawkfly.github.io/sony-fe-lens/logo.png">
+<meta property="og:type" content="website">
 <meta name="claude:search" content="Sony E 接環全幅鏡頭資料庫，收錄定焦、變焦自動對焦鏡與手動鏡的焦段、光圈、重量、尺寸、倍率、功能、上市價與發表日期。以彩色表格依焦段分組呈現，可用廠牌、焦段、光圈、重量、價格、年份篩選，點圖表也能直接篩選，並可勾選最多四顆並排比較。白底為主、右上可切換深色模式的相機鏡頭規格比較網站。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -213,6 +220,76 @@ footer ol{margin:0;padding-left:20px}
 footer li{margin:3px 0}
 .fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* IG 推薦 */
+@property --ga{syntax:'<angle>';initial-value:0deg;inherits:false}
+.igp{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);padding:3px 4px 3px 3px;border-radius:999px;border:1px solid var(--line);background:var(--card);box-shadow:var(--sh);transition:transform .2s,box-shadow .2s;flex:none}
+.igp:hover{transform:translateY(-1px);box-shadow:0 0 0 3px color-mix(in srgb,#d62976 18%,transparent),var(--sh)}
+.igring{width:42px;height:42px;border-radius:50%;padding:2.5px;background:conic-gradient(from var(--ga),#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75);animation:igspin 3.5s linear infinite;flex:none}
+.igring img{display:block;width:100%;height:100%;border-radius:50%;background:#fff;border:2px solid var(--card)}
+@keyframes igspin{to{--ga:360deg}}
+.igt{display:flex;flex-direction:column;line-height:1.15;white-space:nowrap}
+.igt small{font-size:11px;color:var(--mut);font-weight:600}
+.igt b{font-size:14px;font-weight:800;background:linear-gradient(90deg,#d62976,#962fbf,#4f5bd5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.igf{display:inline-flex;align-items:center;gap:5px;color:#fff;font-weight:800;font-size:13px;padding:0 13px;height:34px;border-radius:999px;background:linear-gradient(45deg,#fa7e1e,#d62976 50%,#962fbf);white-space:nowrap}
+.igf svg{width:16px;height:16px}
+@media(max-width:760px){.igt{display:none}}
+@media(max-width:520px){.logo{font-size:16px}.igf{padding:0 9px}.igf>span{display:none}}
+@media(prefers-reduced-motion:reduce){.igring{animation:none}}
+/* 分享、提示 */
+.sharebtn{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 13px;border-radius:999px;border:1px solid color-mix(in srgb,var(--acc) 35%,var(--line));background:color-mix(in srgb,var(--acc) 8%,var(--card));color:var(--acc);font-weight:700;font-size:13px;cursor:pointer}
+.sharebtn:hover{background:color-mix(in srgb,var(--acc) 15%,var(--card))}
+.sharebtn svg,.gbtn svg,.pbtn svg{width:16px;height:16px;flex:none}
+.toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,16px);opacity:0;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:12px;font-weight:600;font-size:14px;z-index:70;transition:opacity .25s,transform .25s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.gbtn,.pbtn{min-height:38px;padding:0 13px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.gbtn{border:1px solid var(--line);background:var(--card)}
+.gbtn:hover{border-color:var(--mut)}
+.pbtn{border:0;background:var(--acc);color:#fff}
+.pbtn.ig{background:linear-gradient(45deg,#fa7e1e,#d62976 50%,#962fbf)}
+.pbtn:disabled{opacity:.6;cursor:wait}
+.sheet header{flex-wrap:wrap}
+#sheetAct{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:600px){.sheet header{position:relative;padding-right:52px}.sheet header .ibtn{position:absolute;right:0;top:0}#sheetAct{order:3;width:100%}.sheet header .sp{display:none}}
+/* 型號可點 */
+.mbtn{all:unset;cursor:pointer;font-weight:700;border-radius:4px;overflow-wrap:anywhere}
+.mbtn:hover{color:var(--acc);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+.mbtn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+/* 鏡頭詳情與同級對手 */
+.lhead{border:1px solid var(--line);border-left:5px solid var(--band);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;background:var(--card)}
+.lname{font-size:clamp(20px,3vw,26px);font-weight:800;line-height:1.2}
+.lspec{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px}
+.lspec div{display:flex;flex-direction:column}
+.lspec b{font-size:17px;font-variant-numeric:tabular-nums}
+.lspec span{font-size:12px;color:var(--mut)}
+.rvh{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:22px 0 10px}
+.rvh h3{margin:0;font-size:19px}
+.rvh h3 em{font-style:normal;color:var(--acc)}
+.rvh .mut{font-size:13px}
+.rvl{display:flex;flex-direction:column;gap:8px}
+.rv{display:grid;grid-template-columns:26px minmax(180px,1.5fr) auto minmax(0,2.6fr);gap:10px 14px;align-items:center;padding:10px 14px 10px 10px;border:1px solid var(--line);border-left:4px solid var(--band);border-radius:12px;background:var(--card)}
+.rvcb input{width:20px;height:20px;accent-color:var(--acc);cursor:pointer;display:block}
+.rvm{display:flex;flex-direction:column;gap:2px}
+.rvp{display:flex;gap:6px;flex-wrap:wrap}
+.rvds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.rvd{display:flex;flex-direction:column;text-align:right;font-variant-numeric:tabular-nums;line-height:1.3}
+.rvd span{font-size:11px;color:var(--mut)}
+.rvd b{font-size:15px}
+.rvd em{font-style:normal;font-size:12px}
+.gd{color:var(--ok);font-weight:700}
+.bd{color:#e11d48;font-weight:700}
+:root[data-mode=dark] .bd{color:#fb7185}
+@media(max-width:760px){.rv{grid-template-columns:26px 1fr}.rvp,.rvds{grid-column:2}.rvd{text-align:left}}
+@media(max-width:420px){.rvds{grid-template-columns:repeat(2,1fr)}}
+/* 等比例剪影 */
+.cmprow.sil{align-items:end}
+.cmprow.sil>span:first-child small{display:block;font-size:11px;margin-top:4px}
+.silc{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.silc svg{display:block;width:100%;max-width:220px;height:auto}
+/* IG 圖卡預覽 */
+.igprev{display:flex;flex-direction:column;align-items:center;gap:10px}
+.igprev img{width:min(100%,460px);height:auto;border-radius:14px;box-shadow:0 20px 50px rgba(15,23,42,.25);border:1px solid var(--line)}
+.igprev p{font-size:13px;margin:0;text-align:center}
 </style>
 </head>
 <body>
@@ -220,7 +297,11 @@ footer li{margin:3px 0}
   <div class="logo"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset=".5" stop-color="#3b82f6"/><stop offset="1" stop-color="#10b981"/></linearGradient></defs><circle cx="15" cy="15" r="13" fill="none" stroke="url(#lg)" stroke-width="3.5"/><circle cx="15" cy="15" r="6.5" fill="var(--ink)"/><circle cx="12.8" cy="12.8" r="1.8" fill="#fff" opacity=".85"/></svg>Sony FE 鏡頭資料庫 <small>by 月月羊</small></div>
   <div class="sp"></div>
   <a class="toplink" href="https://docs.google.com/spreadsheets/d/1UW1SsZ180j8JJzsxM9fa47tXQfOjPU1Q25y4lFfQm8w/edit">原始試算表</a>
-  <a class="toplink" href="https://www.instagram.com/moon.sheep.studio/">IG</a>
+  <a class="igp" href="https://www.instagram.com/moon.sheep.studio/" target="_blank" rel="noopener" aria-label="追蹤月月羊的 Instagram：@moon.sheep.studio">
+    <span class="igring"><img src="logo.png" alt="" width="36" height="36"></span>
+    <span class="igt"><small>IG 追蹤月月羊</small><b>@moon.sheep.studio</b></span>
+    <span class="igf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><span>追蹤</span></span>
+  </a>
   <button class="ibtn" id="theme" aria-label="切換亮暗模式" title="切換亮暗模式">
     <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
     <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
@@ -303,8 +384,9 @@ footer li{margin:3px 0}
   </div>
 </div></footer>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="cmpbar" id="cmpbar" aria-live="polite"><span class="names" id="cmpnames"></span><button class="go" id="cmpgo">比較</button><button class="clr" id="cmpclr">清除</button></div>
-<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="cmpTitle"><div class="sheet"><header><h2 id="cmpTitle">並排比較</h2><div class="sp"></div><button class="ibtn" id="cmpx" aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header><div id="cmp"></div></div></div>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="cmpTitle"><div class="sheet"><header><h2 id="cmpTitle">並排比較</h2><div class="sp"></div><div id="sheetAct"></div><button class="ibtn" id="cmpx" aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header><div id="cmp"></div></div></div>
 
 <script>
 const SNAP_DATE='2026/12/18';
@@ -904,12 +986,13 @@ function sync(){
   if(S.age!=='all')tags.push([AGES.find(a=>a[0]===S.age)[1]+'發表',()=>S.age='all']);
   S.brands.forEach(b=>tags.push([b,()=>S.brands.delete(b)]));
   TAGS=tags;
-  $('act').innerHTML=`<span>符合 <b>${RES.length}</b> 顆</span>`+tags.map(([t],i)=>`<button class="tag" data-i="${i}" aria-label="移除 ${esc(t)}">${esc(t)}<span>✕</span></button>`).join('')+(tags.length||S.q||S.cat!=='all'?'<button class="linkbtn" id="reset">全部清除</button>':'');
+  $('act').innerHTML=`<span>符合 <b>${RES.length}</b> 顆</span>`+tags.map(([t],i)=>`<button class="tag" data-i="${i}" aria-label="移除 ${esc(t)}">${esc(t)}<span>✕</span></button>`).join('')+(tags.length||S.q||S.cat!=='all'?'<button class="linkbtn" id="reset">全部清除</button>':'')+`<button class="sharebtn" id="share" type="button">${ICON.link}分享這組篩選</button>`;
   const n=tags.length;$('fcount').hidden=!n;$('fcount').textContent=n;
   $('viz').hidden=!S.viz;$('vtoggle').setAttribute('aria-expanded',S.viz);
 }
 let TAGS=[];
 $('act').onclick=e=>{
+  if(e.target.closest('#share')){shareLink();return}
   const t=e.target.closest('.tag');if(t){TAGS[+t.dataset.i][1]();refresh();return}
   if(e.target.id==='reset'){Object.assign(S,{cat:'all',q:'',band:null,ab:null,pb:null,wmax:11,age:'all',yr:null});S.feat.clear();S.spec.clear();S.brands.clear();$('q').value='';$('wmax').value=11;refresh()}
 };
@@ -932,7 +1015,7 @@ function rowHTML(it,sep){
   return `<tr class="${sep?'fsep':''}" style="--band:${b.c}">
   <td class="cb"><input type="checkbox" data-k="${esc(it.key)}" ${CMP.has(it.key)?'checked':''} aria-label="加入比較"></td>
   <td><div class="bn"><i style="background:${c}"></i>${esc(it.brand)}</div>${it.series?`<span class="sr" style="background:color-mix(in srgb,${c} 14%,var(--card));color:${c}">${esc(it.series)}</span>`:''}</td>
-  <td><div class="mdl">${esc(it.model)}${isNew(it)?'<span class="new">NEW</span>':''}<small>${subOf(it)}</small></div></td>
+  <td><div class="mdl"><button type="button" class="mbtn" data-lens="${esc(it.key)}" title="看同級對手">${esc(it.model)}</button>${isNew(it)?'<span class="new">NEW</span>':''}<small>${subOf(it)}</small></div></td>
   <td>${bandPill(it)}</td>
   <td>${apPill(it)}</td>
   <td class="num"><div class="mb"><b>${fW(it.w)}</b>${it.w!=null?bar(Math.sqrt(it.w/4000)*100,wCol(it.w)):''}</div></td>
@@ -953,7 +1036,7 @@ function tableHTML(){
   const th=TCOLS.map(([t,k,n])=>{if(k==='cb')return '<th data-k="cb"></th>';const on=S.tsort===k,lab=TLAB[k]||t;
     return `<th class="${n?'num':''}${on?' on':''}" data-k="${k}"${on?` aria-sort="${S.tdir>0?'ascending':'descending'}"`:''}><button type="button" class="thb" title="依${lab}排序">${t}<span class="si" aria-hidden="true">${on?(S.tdir>0?'▲':'▼'):'⇅'}</span></button></th>`}).join('');
   const k=S.tsort,hint=k?`<div class="thint on"><span>目前依 <b>${TLAB[k]}</b> ${TDESC[k]?TDESC[k][S.tdir>0?0:1]:(S.tdir>0?'由小到大':'由大到小')}排序。再點一次同欄位反向，第三次恢復焦段分組。</span><button type="button" class="linkbtn" id="tsreset">恢復焦段分組</button></div>`
-    :`<div class="thint"><span>點任一欄位標題就能排序，再點一次反向。</span></div>`;
+    :`<div class="thint"><span>點任一欄位標題就能排序，再點一次反向。點<b>型號</b>可以看同級對手。</span></div>`;
   let body='',pb=-1,pf=null;
   const g=grouped(),bc=g?BANDS.map(b=>RES.filter(x=>x.band===BANDS.indexOf(b)).length):null;
   for(const it of RES){
@@ -966,7 +1049,7 @@ function cardHTML(it){
   const b=BANDS[it.band],c=col(it.brand),sel=CMP.has(it.key);
   return `<article class="card${sel?' sel':''}" style="--band:${b.c}" data-k="${esc(it.key)}">
   <div class="c1"><span class="bn"><i style="background:${c}"></i>${esc(it.brand)}</span>${it.series?`<span class="sr" style="background:color-mix(in srgb,${c} 14%,var(--card));color:${c};margin:0">${esc(it.series)}</span>`:''}${isNew(it)?'<span class="new" style="margin:0">NEW</span>':''}<span class="sp"></span><span class="mut" style="font-size:12px">${subOf(it)}</span></div>
-  <div class="mdl">${esc(it.model)}</div>
+  <div class="mdl"><button type="button" class="mbtn" data-lens="${esc(it.key)}" title="看同級對手">${esc(it.model)}</button></div>
   <div class="c1">${bandPill(it)}${apPill(it)}${it.mag!=null&&it.mag>=.5?'<button type="button" class="mac" data-spec="macro" title="只看微距鏡">微距</button>':''}</div>
   <div class="cg"><div><b>${fW(it.w)}</b>重量${it.w!=null?bar(Math.sqrt(it.w/4000)*100,wCol(it.w)):''}</div><div><b>${it.L!=null?it.L+'mm':'—'}</b>長度${it.L!=null?bar(it.L/300*100,'var(--w)'):''}</div><div><b>${fP(it.price)}</b>上市價</div><div><b>${it.filter!=null?it.filter+'mm':'無'}</b>濾鏡</div><div><b>${it.close!=null?it.close+'cm':'—'}</b>最近對焦</div><div><b>${it.mag!=null?it.mag.toFixed(2)+'x':'—'}</b>倍率${it.mag!=null?bar(it.mag*100,'var(--acc2)'):''}</div></div>
   <div class="cf">${feats(it)}<span class="mut" style="font-size:12px">${fD(it)}</span><button class="add" type="button" data-k="${esc(it.key)}" aria-pressed="${sel}">${sel?'已加入':'＋ 比較'}</button></div></article>`;
@@ -982,6 +1065,7 @@ function render(){
 }
 $('out').addEventListener('click',e=>{
   const a=e.target.closest('.add');if(a){toggleCmp(a.dataset.k);return}
+  const lb=e.target.closest('[data-lens]');if(lb){openLens(lb.dataset.lens);return}
   if(e.target.id==='more'){S.shown+=60;render();return}
   const sp=e.target.closest('[data-spec]');if(sp){const v=sp.dataset.spec;S.spec.has(v)?S.spec.delete(v):S.spec.add(v);refresh();return}
   const th=e.target.closest('th[data-k]');
@@ -998,7 +1082,7 @@ function sortRes(){
 function refresh(keep){
   RES=L.filter(match);sortRes();
   if(!keep)S.shown=60;
-  sync();charts();render();
+  sync();charts();render();writeHash();
 }
 
 /* ---------- 比較 ---------- */
@@ -1006,7 +1090,7 @@ function toggleCmp(k){
   if(CMP.has(k))CMP.delete(k);else{if(CMP.size>=4)CMP.delete([...CMP][0]);CMP.add(k)}
   save();updCmp();
   document.querySelectorAll('.card[data-k]').forEach(c=>{const s=CMP.has(c.dataset.k);c.classList.toggle('sel',s);const b=c.querySelector('.add');b.textContent=s?'已加入':'＋ 比較';b.setAttribute('aria-pressed',s)});
-  document.querySelectorAll('#out input[type=checkbox][data-k]').forEach(c=>c.checked=CMP.has(c.dataset.k));
+  document.querySelectorAll('input[type=checkbox][data-k]').forEach(c=>c.checked=CMP.has(c.dataset.k));
 }
 const cmpItems=()=>[...CMP].map(k=>L.find(it=>it.key===k)).filter(Boolean);
 function updCmp(){
@@ -1022,17 +1106,266 @@ function openCmp(){
     return row(lab,it.map((x,i)=>{const v=vs[i];return `<div><span class="v${v!=null&&v===best?' best':''}">${v==null?'—':fmt(v)}</span>${mx&&v!=null?`<div class="bar"><i style="width:${v/mx*100}%;background:${col(x.brand)}"></i></div>`:''}</div>`}).join(''))};
   const txt=(lab,f)=>row(lab,it.map(x=>`<div class="v">${f(x)}</div>`).join(''));
   const yn=f=>x=>x.af?(x[f]?'有':'無'):'—';
-  $('cmp').innerHTML=row('',it.map(x=>`<div class="v"><span class="bn"><i style="background:${col(x.brand)}"></i>${esc(x.brand)}</span>${esc(x.model)}</div>`).join(''))+
+  SHEET={t:'cmp'};
+  showSheet('並排比較',row('',it.map(x=>`<div class="v"><span class="bn"><i style="background:${col(x.brand)}"></i>${esc(x.brand)}</span>${esc(x.model)}</div>`).join(''))+silHTML(it)+
     txt('焦段',bandPill)+txt('光圈',apPill)+metric('重量',x=>x.w,fW,'low')+metric('長度',x=>x.L,v=>v+'mm','low')+metric('直徑',x=>x.D,v=>v+'mm','low')+
     txt('濾鏡',x=>x.filter!=null?x.filter+'mm':'無法裝')+metric('最近對焦',x=>x.close,v=>v+'cm','low')+metric('放大倍率',x=>x.mag,v=>v.toFixed(2)+'x','high')+
-    FEATS.map(([f,t])=>txt(t,yn(f))).join('')+txt('發表',fD)+metric('上市價',x=>x.price,fP,'low');
-  $('ov').classList.add('on');$('cmpx').focus();
+    FEATS.map(([f,t])=>txt(t,yn(f))).join('')+txt('發表',fD)+metric('上市價',x=>x.price,fP,'low'),
+    `<button class="gbtn" id="cmpshare" type="button">${ICON.link}分享比較</button><button class="pbtn ig" id="igmake" type="button">${ICON.ig}產生 IG 圖卡</button>`);
+  $('cmpshare').onclick=()=>shareLink('鏡頭比較');$('igmake').onclick=igCard;
 }
 $('cmpgo').onclick=openCmp;
 $('cmpclr').onclick=()=>{CMP.clear();save();updCmp();render()};
-$('cmpx').onclick=()=>$('ov').classList.remove('on');
-$('ov').onclick=e=>{if(e.target.id==='ov')$('ov').classList.remove('on')};
-addEventListener('keydown',e=>{if(e.key==='Escape')$('ov').classList.remove('on')});
+$('cmpx').onclick=closeSheet;
+$('ov').onclick=e=>{if(e.target.id==='ov')closeSheet()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('ov').classList.contains('on'))closeSheet()});
+$('cmp').addEventListener('change',e=>{if(e.target.matches('input[type=checkbox][data-k]'))toggleCmp(e.target.dataset.k)});
+$('cmp').addEventListener('click',e=>{const lb=e.target.closest('[data-lens]');if(lb)openLens(lb.dataset.lens)});
+
+/* ---------- 共用：圖示、提示 ---------- */
+const ICON={
+  link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>',
+  ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>',
+  dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>'
+};
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)}
+
+/* ---------- 分享連結：篩選條件寫進網址 ---------- */
+let SHEET=null;
+function encHash(){
+  const p=new URLSearchParams();
+  if(S.cat!=='all')p.set('cat',S.cat);
+  if(S.q)p.set('q',S.q);
+  if(S.band!=null)p.set('band',S.band);
+  if(S.ab!=null)p.set('ap',S.ab);
+  if(S.pb!=null)p.set('price',S.pb);
+  if(S.wmax<11)p.set('w',S.wmax);
+  if(S.feat.size)p.set('feat',[...S.feat].join('~'));
+  if(S.spec.size)p.set('spec',[...S.spec].join('~'));
+  if(S.age!=='all')p.set('age',S.age);
+  if(S.yr!=null)p.set('yr',S.yr);
+  if(S.brands.size)p.set('brand',[...S.brands].join('~'));
+  if(S.sort!=='focal')p.set('sort',S.sort);
+  if(S.tsort){p.set('col',S.tsort);p.set('dir',S.tdir)}
+  if(SHEET&&SHEET.t==='lens')p.set('lens',SHEET.k);
+  if(SHEET&&SHEET.t==='cmp')p.set('cmp',[...CMP].join('~'));
+  return p.toString();
+}
+function writeHash(){const h=encHash();try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(e){}}
+function readHash(){
+  const h=location.hash.slice(1);if(!h)return null;
+  const p=new URLSearchParams(h),g=k=>p.get(k);
+  const n=(k,max)=>{const v=g(k);return v!=null&&/^\d+$/.test(v)&&+v<max?+v:null};
+  const list=k=>(g(k)||'').split('~').filter(Boolean);
+  if(['P','Z','M'].includes(g('cat'))){S.cat=g('cat');document.querySelectorAll('#cat button[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.cat))}
+  if(g('q')){S.q=g('q');$('q').value=S.q}
+  S.band=n('band',BANDS.length);S.ab=n('ap',AB.length);S.pb=n('price',PB.length);
+  const w=n('w',11);if(w!=null){S.wmax=w;$('wmax').value=w}
+  list('feat').forEach(f=>FEATS.some(x=>x[0]===f)&&S.feat.add(f));
+  list('spec').forEach(f=>SPECS.some(x=>x[0]===f)&&S.spec.add(f));
+  if(AGES.some(a=>a[0]===g('age')))S.age=g('age');
+  if(/^\d{4}$/.test(g('yr')||''))S.yr=+g('yr');
+  list('brand').forEach(b=>S.brands.add(b));
+  if(SORTS[g('sort')]){S.sort=g('sort');$('sort').value=S.sort}
+  if(TLAB[g('col')]){S.tsort=g('col');S.tdir=g('dir')==='-1'?-1:1}
+  if(g('lens'))return {t:'lens',k:g('lens')};
+  const c=list('cmp');if(c.length>=2){CMP.clear();c.slice(0,4).forEach(k=>CMP.add(k));save();return {t:'cmp'}}
+  return null;
+}
+async function shareLink(title){
+  writeHash();const url=location.href;
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:(title||'Sony FE 鏡頭資料庫')+'｜月月羊',url});return}catch(e){if(e&&e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);toast('已複製連結，貼到 IG、LINE 都能直接打開同樣的結果')}catch(e){prompt('複製這個連結：',url)}
+}
+
+/* ---------- 共用彈出視窗 ---------- */
+function showSheet(title,html,acts){
+  $('cmpTitle').textContent=title;$('sheetAct').innerHTML=acts||'';$('cmp').innerHTML=html;
+  $('ov').classList.add('on');$('ov').querySelector('.sheet').scrollTop=0;writeHash();
+}
+function closeSheet(){$('ov').classList.remove('on');SHEET=null;writeHash()}
+
+/* ---------- 同級對手 ---------- */
+const stops=(a,b)=>Math.abs(2*Math.log2(a/b));
+const RIV_F=Math.log(1.17),RIV_A=0.67;
+function rivals(it){
+  if(it.aw==null)return [];
+  return L.filter(x=>x!==it&&x.aw!=null&&x.zoom===it.zoom&&(it.af?x.af:true)).map(x=>{
+    const fd=it.zoom?Math.max(Math.abs(Math.log(x.fw/it.fw)),Math.abs(Math.log(x.ft/it.ft))):Math.abs(Math.log(x.fw/it.fw));
+    const ad=Math.max(stops(x.aw,it.aw),it.zoom?stops(x.at||x.aw,it.at||it.aw):0);
+    return {x,fd,ad,s:fd/RIV_F+ad/RIV_A};
+  }).filter(r=>r.fd<=RIV_F&&r.ad<=RIV_A).sort((a,b)=>a.s-b.s||b.x.ym-a.x.ym);
+}
+const dlt=(a,b,fmt,lowGood)=>{if(a==null||b==null)return '<em class="mut">—</em>';const d=a-b;if(Math.abs(d)<1e-9)return '<em class="mut">相同</em>';const good=lowGood?d<0:d>0;return `<em class="${good?'gd':'bd'}">${d>0?'+':'−'}${fmt(Math.abs(d))}</em>`};
+const macB=it=>it.mag!=null&&it.mag>=.5?'<span class="mac" style="cursor:default">微距</span>':'';
+function openLens(k){
+  const it=L.find(x=>x.key===k);if(!it)return;
+  const R=rivals(it),top=R.slice(0,12),c=col(it.brand);
+  SHEET={t:'lens',k};
+  const sp=(lab,v)=>`<div><b>${v}</b><span>${lab}</span></div>`;
+  let h=`<div class="lhead" style="--band:${BANDS[it.band].c}">
+    <div class="c1"><span class="bn"><i style="background:${c}"></i>${esc(it.brand)}</span>${it.series?`<span class="sr" style="background:color-mix(in srgb,${c} 14%,var(--card));color:${c};margin:0">${esc(it.series)}</span>`:''}${isNew(it)?'<span class="new" style="margin:0">NEW</span>':''}<span class="sp"></span><span class="mut" style="font-size:13px">${subOf(it)}</span></div>
+    <div class="lname">${esc(it.model)}</div>
+    <div class="c1">${bandPill(it)}${apPill(it)}${macB(it)}</div>
+    <div class="lspec">${sp('重量',fW(it.w))}${sp('長度',it.L!=null?it.L+'mm':'—')}${sp('直徑',it.D!=null?it.D+'mm':'—')}${sp('濾鏡',it.filter!=null?it.filter+'mm':'無')}${sp('最近對焦',it.close!=null?it.close+'cm':'—')}${sp('倍率',it.mag!=null?it.mag.toFixed(2)+'x':'—')}${sp('發表',fD(it))}${sp('上市價',fP(it.price))}</div>
+    ${it.af?feats(it):''}
+  </div>`;
+  h+=`<div class="rvh"><h3>同級對手 <em>${R.length}</em></h3><span class="mut">${it.zoom?'兩端焦段':'焦段'}相差 17% 內、光圈相差 2/3 級內${it.af?'，只比自動對焦鏡':''}。綠色代表比這顆好，紅色代表比較差。</span></div>`;
+  h+=top.length?'<div class="rvl">'+top.map(({x})=>`<div class="rv" style="--band:${BANDS[x.band].c}">
+    <label class="rvcb"><input type="checkbox" data-k="${esc(x.key)}" ${CMP.has(x.key)?'checked':''} aria-label="加入比較"></label>
+    <div class="rvm"><span class="bn"><i style="background:${col(x.brand)}"></i>${esc(x.brand)}${isNew(x)?'<span class="new">NEW</span>':''}</span><button type="button" class="mbtn" data-lens="${esc(x.key)}" title="看這顆的同級對手">${esc(x.model)}</button></div>
+    <div class="rvp">${bandPill(x)}${apPill(x)}</div>
+    <div class="rvds">
+      <div class="rvd"><span>重量</span><b>${fW(x.w)}</b>${dlt(x.w,it.w,fW,1)}</div>
+      <div class="rvd"><span>長度</span><b>${x.L!=null?x.L+'mm':'—'}</b>${dlt(x.L,it.L,v=>+v.toFixed(1)+'mm',1)}</div>
+      <div class="rvd"><span>倍率</span><b>${x.mag!=null?x.mag.toFixed(2)+'x':'—'}</b>${dlt(x.mag,it.mag,v=>v.toFixed(2)+'x',0)}</div>
+      <div class="rvd"><span>上市價</span><b>${fP(x.price)}</b>${dlt(x.price,it.price,v=>'$'+Math.round(v).toLocaleString('en-US'),1)}</div>
+    </div></div>`).join('')+'</div>'+(R.length>top.length?`<p class="mut" style="font-size:13px">只列出最接近的 ${top.length} 顆。</p>`:'')
+    :'<div class="empty">找不到焦段和光圈都接近的對手，這顆目前是獨一無二的。</div>';
+  showSheet('鏡頭詳情',h,
+    (top.length?`<button class="pbtn" id="rvcmp" type="button">和最接近的 ${Math.min(3,top.length)} 顆一起比較</button>`:'')+`<button class="gbtn" id="lshare" type="button">${ICON.link}分享</button>`);
+  $('lshare').onclick=()=>shareLink(it.brand+' '+it.model+' 同級對手');
+  if(top.length)$('rvcmp').onclick=()=>{CMP.clear();CMP.add(it.key);top.slice(0,3).forEach(r=>CMP.add(r.x.key));save();updCmp();document.querySelectorAll('input[type=checkbox][data-k]').forEach(c=>c.checked=CMP.has(c.dataset.k));openCmp()};
+}
+
+/* ---------- 等比例鏡身剪影（直立，下方是接環） ---------- */
+function silHTML(items){
+  const ok=items.filter(x=>x.L!=null&&x.D!=null);
+  if(!ok.length)return '';
+  const VW=200,VH=250,MT=6,base=VH-4,maxL=Math.max(...ok.map(x=>x.L))+MT,maxD=Math.max(...ok.map(x=>x.D));
+  const s=Math.min((VH-14)/maxL,(VW-24)/maxD);
+  const step=maxL>260?100:maxL>110?50:maxL>45?20:10;
+  const ticks=[];for(let m=step;m<=maxL-MT+.1;m+=step)ticks.push(m);
+  const defs=`<defs><linearGradient id="sgb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#050608"/><stop offset=".28" stop-color="#3b414d"/><stop offset=".55" stop-color="#1b1f27"/><stop offset="1" stop-color="#050608"/></linearGradient>
+    <linearGradient id="sgm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4b5563"/><stop offset=".4" stop-color="#e5e7eb"/><stop offset="1" stop-color="#4b5563"/></linearGradient>
+    <radialGradient id="sgg" cx=".38" cy=".3" r=".9"><stop offset="0" stop-color="#c7d2fe"/><stop offset=".35" stop-color="#6366f1"/><stop offset=".8" stop-color="#1e1b4b"/><stop offset="1" stop-color="#050608"/></radialGradient>
+    <pattern id="srib" width="10" height="4.5" patternUnits="userSpaceOnUse"><rect width="10" height="1.8" fill="#fff" opacity=".2"/></pattern></defs>`;
+  const cells=items.map((x,i)=>{
+    const grid=ticks.map(m=>`<line x1="0" x2="${VW}" y1="${base-(m+MT)*s}" y2="${base-(m+MT)*s}" stroke="var(--line)" stroke-width="1.2" stroke-dasharray="3 5"/>`).join('')+`<line x1="0" x2="${VW}" y1="${base}" y2="${base}" stroke="var(--line)" stroke-width="1.5"/>`;
+    if(x.L==null||x.D==null)return `<div class="silc"><svg viewBox="0 0 ${VW} ${VH}">${i?'':defs}${grid}<text x="${VW/2}" y="${base-20}" text-anchor="middle" font-size="13" fill="var(--mut)">無尺寸資料</text></svg><span class="mut">—</span></div>`;
+    const w=x.D*s,h=x.L*s,mt=MT*s,mw=Math.min(x.D,62)*s*.92,c=VW/2,l=c-w/2,top=base-mt-h;
+    return `<div class="silc"><svg viewBox="0 0 ${VW} ${VH}" role="img" aria-label="${esc(x.model)} 長 ${x.L}mm、直徑 ${x.D}mm">${i?'':defs}${grid}
+      <rect x="${c-mw/2}" y="${base-mt}" width="${mw}" height="${mt}" rx="${Math.min(2,mt/3)}" fill="url(#sgm)"/>
+      <rect x="${l}" y="${top}" width="${w}" height="${h}" rx="${Math.min(6,w/6)}" fill="url(#sgb)" stroke="rgba(255,255,255,.14)"/>
+      <rect x="${l+1}" y="${top+h*.3}" width="${w-2}" height="${h*.26}" fill="url(#srib)"/>
+      <rect x="${l}" y="${top+h*.82}" width="${w}" height="${Math.max(2.5,1.8*s)}" fill="${col(x.brand)}"/>
+      <ellipse cx="${c}" cy="${top}" rx="${w*.42}" ry="${Math.max(2.5,Math.min(3*s,h*.06))}" fill="url(#sgg)"/>
+    </svg><span>${x.L} × ${x.D} mm</span></div>`});
+  return `<div class="cmprow sil" style="--n:${items.length}"><span>實際尺寸<br>等比例<small>虛線每 ${step}mm</small></span>${cells.join('')}</div>`;
+}
+
+/* ---------- IG 圖卡 1080×1350 ---------- */
+const LOGO=new Image();LOGO.src='logo.png';
+async function igCard(){
+  const it=cmpItems();if(it.length<2)return;
+  const btn=$('igmake');if(btn){btn.disabled=true;btn.textContent='產生中…'}
+  const dark=document.documentElement.dataset.mode==='dark',cs=getComputedStyle(document.documentElement);
+  const C={bg:dark?'#0b0f19':'#ffffff',card:dark?'#121826':'#f5f6fa',ink:dark?'#e6e8ee':'#0f172a',mut:dark?'#94a3b8':'#64748b',line:dark?'#232c3f':'#e3e6ee',ok:dark?'#34d399':'#059669',chip:dark?'#1a2233':'#eef0f5'};
+  const cv0=v=>{v=String(v);return v.startsWith('var(')?cs.getPropertyValue(v.slice(4,-1)).trim():v};
+  const bcol=b=>cv0(col(b));
+  const F='Figtree,"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif';
+  try{await Promise.all(['900 58px "Noto Sans TC"','700 24px "Noto Sans TC"','800 28px Figtree','700 24px Figtree'].map(f=>document.fonts.load(f)))}catch(e){}
+  const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+  const rr=(x,y,w,h,r)=>{g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h)};
+  const font=(w,sz)=>g.font=`${w} ${sz}px ${F}`;
+  const wrap=(t,maxW,maxLines)=>{const out=[];let line='';for(const w of t.split(/(\s+)/)){const tt=line+w;if(g.measureText(tt.trim()).width>maxW&&line.trim()){out.push(line.trim());line=w.trimStart()}else line=tt}if(line.trim())out.push(line.trim());if(out.length>maxLines){out.length=maxLines;out[maxLines-1]+='…'}return out};
+  // 背景
+  g.fillStyle=C.bg;g.fillRect(0,0,W,H);
+  const glow=(x,y,r,c)=>{const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,c);gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,W,H)};
+  glow(90,40,560,dark?'rgba(129,140,248,.30)':'rgba(79,70,229,.13)');glow(1040,160,500,dark?'rgba(34,211,238,.22)':'rgba(6,182,212,.12)');glow(540,1400,640,dark?'rgba(236,72,153,.14)':'rgba(236,72,153,.07)');
+  // 標題
+  const kg=g.createLinearGradient(60,0,420,0);kg.addColorStop(0,'#8b5cf6');kg.addColorStop(.5,'#3b82f6');kg.addColorStop(1,'#06b6d4');
+  font(800,26);g.fillStyle=kg;g.fillText('SONY FE 鏡頭比較',60,88);
+  const allP=it.every(x=>!x.zoom),sameF=allP&&it.every(x=>x.fw===it[0].fw);
+  const title=sameF?`${it[0].fw}mm 定焦對決`:`${it.length} 顆鏡頭對決`;
+  font(900,60);g.fillStyle=C.ink;g.fillText(title,60,158);
+  // 欄位
+  const LX=60,LW=150,X0=LX+LW,CW=(W-60-X0)/it.length;
+  const cx=i=>X0+i*CW+CW/2;
+  let y=212;
+  it.forEach((x,i)=>{
+    const l=X0+i*CW+10,mw=CW-20;
+    g.fillStyle=bcol(x.brand);g.beginPath();g.arc(l+8,y+12,8,0,7);g.fill();
+    font(700,22);g.fillStyle=C.mut;g.fillText(x.brand,l+24,y+20);
+    font(800,it.length>3?23:26);g.fillStyle=C.ink;
+    wrap(x.model,mw,3).forEach((t,j)=>g.fillText(t,l,y+58+j*32));
+    // 光圈膠囊
+    font(800,22);const at=(isUltra(x)?'✦ ':'')+fA(x),tw=g.measureText(at).width+28;
+    rr(l,y+150,tw,38,19);
+    if(isUltra(x)){const pg=g.createLinearGradient(l,0,l+tw,0);pg.addColorStop(0,'#f59e0b');pg.addColorStop(.4,'#ec4899');pg.addColorStop(1,'#8b5cf6');g.fillStyle=pg;g.fill();g.fillStyle='#fff'}
+    else{g.fillStyle=C.chip;g.fill();g.fillStyle=C.ink}
+    g.fillText(at,l+14,y+177);
+  });
+  // 剪影（直立，下方是接環）
+  y=430;const SH=250,base=y+SH;
+  font(700,20);g.fillStyle=C.mut;g.fillText('實際尺寸',LX,y+20);g.fillText('等比例',LX,y+46);
+  const ok=it.filter(x=>x.L!=null&&x.D!=null);
+  if(ok.length){
+    const maxL=Math.max(...ok.map(x=>x.L+6)),maxD=Math.max(...ok.map(x=>x.D));
+    const s=Math.min(SH/maxL,(CW-40)/maxD);
+    g.strokeStyle=C.line;g.lineWidth=2;g.setLineDash([6,8]);g.beginPath();g.moveTo(X0,base+.5);g.lineTo(W-60,base+.5);g.stroke();g.setLineDash([]);
+    it.forEach((x,i)=>{
+      const c0=cx(i);
+      if(x.L==null||x.D==null){font(600,20);g.fillStyle=C.mut;g.textAlign='center';g.fillText('無尺寸資料',c0,base-20);g.textAlign='left';return}
+      const w=x.D*s,h=x.L*s,mt=6*s,mw=Math.min(x.D,62)*s*.92,l=c0-w/2,top=base-mt-h;
+      let gr=g.createLinearGradient(c0-mw/2,0,c0+mw/2,0);gr.addColorStop(0,'#4b5563');gr.addColorStop(.4,'#e5e7eb');gr.addColorStop(1,'#4b5563');
+      g.fillStyle=gr;rr(c0-mw/2,base-mt,mw,mt,3);g.fill();
+      gr=g.createLinearGradient(l,0,l+w,0);gr.addColorStop(0,'#050608');gr.addColorStop(.28,'#3b414d');gr.addColorStop(.55,'#1b1f27');gr.addColorStop(1,'#050608');
+      g.fillStyle=gr;rr(l,top,w,h,Math.min(10,w/6));g.fill();
+      g.strokeStyle='rgba(255,255,255,.14)';g.lineWidth=1.5;g.stroke();
+      g.fillStyle='rgba(255,255,255,.16)';for(let yy=top+h*.3;yy<top+h*.56;yy+=5)g.fillRect(l+2,yy,w-4,2);
+      g.fillStyle=bcol(x.brand);g.fillRect(l,top+h*.82,w,Math.max(3,1.8*s));
+      gr=g.createRadialGradient(c0-w*.12,top,1,c0,top,w*.5);gr.addColorStop(0,'#c7d2fe');gr.addColorStop(.35,'#6366f1');gr.addColorStop(.8,'#1e1b4b');gr.addColorStop(1,'#050608');
+      g.fillStyle=gr;g.beginPath();g.ellipse(c0,top,w*.42,Math.max(4,Math.min(3*s,h*.06)),0,0,7);g.fill();
+    });
+    font(600,19);g.fillStyle=C.mut;g.textAlign='center';
+    it.forEach((x,i)=>{if(x.L!=null&&x.D!=null)g.fillText(`${x.L} × ${x.D} mm`,cx(i),base+32)});g.textAlign='left';
+  }
+  // 規格列
+  y=base+64;
+  const rows=[
+    ['重量',x=>x.w,fW,'low'],['長度',x=>x.L,v=>v+'mm','low'],['最近對焦',x=>x.close,v=>v+'cm','low'],['放大倍率',x=>x.mag,v=>v.toFixed(2)+'x','high'],
+    ['濾鏡',x=>x.filter,v=>v+'mm',null],['上市價',x=>x.price,fP,'low'],['發表',x=>x.ym||null,(v,x)=>fD(x),null],['功能',null,null,null]];
+  const RH=Math.min(58,(H-170-y)/rows.length);
+  rows.forEach(([lab,get,fmt,better])=>{
+    g.strokeStyle=C.line;g.lineWidth=1.5;g.beginPath();g.moveTo(LX,y+.5);g.lineTo(W-60,y+.5);g.stroke();
+    font(700,21);g.fillStyle=C.mut;g.fillText(lab,LX,y+RH/2+8);
+    if(!get){
+      it.forEach((x,i)=>{const l=X0+i*CW+10;if(!x.af){font(600,19);g.fillStyle=C.mut;g.fillText('手動鏡',l,y+RH/2+7);return}
+        FEATS.forEach(([f,,t],j)=>{const bx=l+j*34;rr(bx,y+RH/2-14,28,28,7);g.fillStyle=x[f]?(dark?'rgba(52,211,153,.18)':'rgba(5,150,105,.12)'):C.chip;g.fill();font(800,16);g.fillStyle=x[f]?C.ok:(dark?'#3b4558':'#c3c9d4');g.textAlign='center';g.fillText(t,bx+14,y+RH/2+6);g.textAlign='left'})});
+      y+=RH;return}
+    const vs=it.map(get),okv=vs.filter(v=>v!=null),mx=Math.max(...okv,0),best=better&&okv.length>1?(better==='low'?Math.min(...okv):Math.max(...okv)):null;
+    it.forEach((x,i)=>{const l=X0+i*CW+10,v=vs[i];
+      const isB=v!=null&&v===best;font(800,isB?26:24);g.fillStyle=isB?C.ok:C.ink;
+      g.fillText(v==null?(lab==='濾鏡'?'無':'—'):fmt(v,x)+(isB?' ★':''),l,y+RH/2+(better?2:8));
+      if(better&&v!=null&&mx){rr(l,y+RH/2+12,CW-30,7,4);g.fillStyle=C.chip;g.fill();rr(l,y+RH/2+12,Math.max(7,(CW-30)*v/mx),7,4);g.fillStyle=bcol(x.brand);g.fill()}});
+    y+=RH;
+  });
+  g.strokeStyle=C.line;g.beginPath();g.moveTo(LX,y+.5);g.lineTo(W-60,y+.5);g.stroke();
+  font(600,17);g.fillStyle=C.mut;g.fillText('★ 該項最優：最輕、最短、對焦最近、倍率最大、最便宜',LX,y+32);
+  // 頁尾
+  const fy=H-96;
+  const fg=g.createLinearGradient(0,fy-10,W,H);fg.addColorStop(0,dark?'rgba(129,140,248,.14)':'rgba(79,70,229,.07)');fg.addColorStop(1,dark?'rgba(236,72,153,.14)':'rgba(236,72,153,.07)');
+  g.fillStyle=fg;g.fillRect(0,fy-16,W,H-fy+16);
+  const ax=60+34,ay=fy+40;
+  const rg=g.createLinearGradient(ax-34,ay-34,ax+34,ay+34);['#feda75','#fa7e1e','#d62976','#962fbf','#4f5bd5'].forEach((c,j)=>rg.addColorStop(j/4,c));
+  g.fillStyle=rg;g.beginPath();g.arc(ax,ay,34,0,7);g.fill();
+  g.fillStyle='#fff';g.beginPath();g.arc(ax,ay,30,0,7);g.fill();
+  if(LOGO.complete&&LOGO.naturalWidth){g.save();g.beginPath();g.arc(ax,ay,28,0,7);g.clip();g.drawImage(LOGO,ax-28,ay-28,56,56);g.restore()}
+  font(800,30);const ig=g.createLinearGradient(140,0,440,0);ig.addColorStop(0,'#d62976');ig.addColorStop(.5,'#962fbf');ig.addColorStop(1,'#4f5bd5');g.fillStyle=ig;g.fillText('@moon.sheep.studio',140,ay-2);
+  font(600,19);g.fillStyle=C.mut;g.fillText('月月羊・Sony FE 鏡頭資料庫',140,ay+26);
+  g.textAlign='right';font(600,19);g.fillStyle=C.mut;g.fillText('slowhawkfly.github.io/sony-fe-lens',W-60,ay-2);g.fillText('規格以原廠公布為準・上市價為新台幣',W-60,ay+26);g.textAlign='left';
+  // 輸出
+  let blob;try{blob=await new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(),'image/png'))}catch(e){if(btn){btn.disabled=false;btn.innerHTML=ICON.ig+'產生 IG 圖卡'}toast('這個瀏覽器無法產生圖片');return}
+  const url=URL.createObjectURL(blob),name='lens-compare-'+it.map(x=>x.fw+(x.ft?'-'+x.ft:'')).join('_')+'.png';
+  const file=typeof File==='function'?new File([blob],name,{type:'image/png'}):null;
+  const canShare=!!(file&&navigator.canShare&&navigator.canShare({files:[file]}));
+  showSheet('IG 圖卡',`<div class="igprev"><img src="${url}" alt="IG 比較圖卡預覽" width="540" height="675"><p class="mut">1080 × 1350（IG 直式貼文尺寸），配色跟著目前的亮暗模式。手機也可以長按圖片儲存。</p></div>`,
+    `<button class="gbtn" id="igback" type="button">← 回比較</button>${canShare?`<button class="gbtn" id="igshare" type="button">${ICON.ig}分享</button>`:''}<button class="pbtn" id="igdl" type="button">${ICON.dl}下載圖片</button>`);
+  $('igdl').onclick=()=>{const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove()};
+  if(canShare)$('igshare').onclick=async()=>{try{await navigator.share({files:[file],title:'鏡頭比較'})}catch(e){}};
+  $('igback').onclick=openCmp;
+}
 
 /* ---------- 匯出、主題 ---------- */
 addEventListener('claude:export',e=>e.detail.setRows('#list',RES.map(it=>({廠牌:it.brand,系列:it.series,型號:it.model,類別:subOf(it),焦段:fF(it),光圈:fA(it),重量:fW(it.w),長度:it.L??'',直徑:it.D??'',濾鏡:it.filter??'',最近對焦:it.close??'',倍率:it.mag??'',防手震:it.af?(it.ois?'有':'無'):'',防塵滴:it.af?(it.ip?'有':'無'):'',光圈環:it.af?(it.ring?'有':'無'):'',自訂鍵:it.af?(it.btn?'有':'無'):'',發表:fD(it),上市價:fP(it.price)}))));
@@ -1054,7 +1387,10 @@ async function live(){
     L=build({P,Z,M});srcLabel='即時讀取原始試算表（'+new Date().toLocaleDateString('zh-TW')+'）。';boot()}catch(e){}
 }
 function boot(){kp();buildPanel();refresh();updCmp()}
-boot();live();
+const H0=readHash();
+boot();
+if(H0){if(H0.t==='lens')openLens(H0.k);else openCmp()}
+live();
 }
 
 </script>
